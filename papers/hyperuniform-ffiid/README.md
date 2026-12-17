@@ -2,7 +2,7 @@
 
 We determine the critical coding-radius exponent for hyperuniform binary factors of independent labels. We give finite-support covariance constructions, a quantitative absolute-sum closure theorem, and a spectral criterion for cyclic factors.
 
-[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257389) · [Citation](CITATION.cff)
+[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334365) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257389) · [Citation](CITATION.cff)
 
 From the [shared Lean project](../../formalization/README.md), run `lake build Pilot.Manuscripts.Hyperuniform` and `lake env lean Pilot/Manuscripts/Hyperuniform.lean`.
 The [proof index](proof-index.json) records the paper labels, Lean declarations and source provenance.

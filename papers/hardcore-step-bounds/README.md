@@ -2,7 +2,7 @@
 
 We construct Poisson blocking processes with exact hard-core step pair correlation and give all-dimensional lower bounds, the asymptotic optimum inside the blocking class, and an unrestricted upper bound on the line.
 
-[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394) · [Citation](CITATION.cff)
+[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334368) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394) · [Citation](CITATION.cff)
 
 From the [shared Lean project](../../formalization/README.md), run `lake build Pilot.Manuscripts.HardCoreStep` and `lake env lean Pilot/Manuscripts/HardCoreStep.lean`.
 The [proof index](proof-index.json) records the paper labels, Lean declarations and source provenance.

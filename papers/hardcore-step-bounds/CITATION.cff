@@ -17,6 +17,7 @@ preferred-citation:
   year: 2026
   license: CC-BY-4.0
   url: https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds
+  doi: 10.5281/zenodo.25334368
   identifiers:
     - type: doi
       value: 10.5281/zenodo.25257394

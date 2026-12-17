@@ -2,7 +2,7 @@
 
 We prove approximation of orthogonally averaged stationary point processes by ergodic radial Gibbs states at exact intensity. We give an allowed-distance rigidity theorem and moment classes with strictly positive spectrum that exclude both grand canonical and fixed-count Gibbs specifications.
 
-[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392) · [Citation](CITATION.cff)
+[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334366) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392) · [Citation](CITATION.cff)
 
 From the [shared Lean project](../../formalization/README.md), run `lake build Pilot.Manuscripts.RadialGibbs` and `lake env lean Pilot/Manuscripts/RadialGibbs.lean`.
 The [proof index](proof-index.json) records the paper labels, Lean declarations and source provenance.
