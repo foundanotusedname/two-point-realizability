@@ -1,0 +1,2 @@
+*.lean -text
+B2_sharp_verify.py -text

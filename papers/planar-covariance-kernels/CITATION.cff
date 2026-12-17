@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and its finite verification files."
+title: "Critical coding tails for prescribed planar binary covariance kernels"
+type: software
+authors:
+  - family-names: foundanotusedname
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: https://github.com/foundanotusedname/two-point-realizability
+url: https://github.com/foundanotusedname/two-point-realizability/tree/planar-covariance-v1.0.0/papers/planar-covariance-kernels
+preferred-citation:
+  type: unpublished
+  title: "Critical coding tails for prescribed planar binary covariance kernels"
+  authors:
+    - family-names: foundanotusedname
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: https://github.com/foundanotusedname/two-point-realizability/tree/planar-covariance-v1.0.0/papers/planar-covariance-kernels

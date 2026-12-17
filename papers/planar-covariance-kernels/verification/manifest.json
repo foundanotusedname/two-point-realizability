@@ -1,0 +1,17 @@
+{
+  "leanVersion": "4.19.0",
+  "upstreamFrozenManifestSHA256": "c3721e0548b5d696ddc13f2cd722a99f9d06528fa9c68b198ef254a3578fa98c",
+  "sha256": {
+    "B2Grid.lean": "f5c4ddfdbf3ea8a0dfa9c66265a4ab740e1d8fc00d65509fd3a4fea357369d4a",
+    "B2Relay.lean": "be736e17ad91177eb67188148b37eccfc430529c06c45b9a67544c994bb78be7",
+    "B2Repair.lean": "923fa149e22ea5af66ac91dc53019182a0bcecaa8bbaa269ea0088332513f606",
+    "B2Weights.lean": "90a684f217a39da62ce8c974a1d7ac95c38816694026e72789495abc11b3b57b",
+    "B2_sharp_verify.py": "660bd75b0beda39dd2b2738402867d04dfdefafd53078b7242d6d80b30ee8b0d"
+  },
+  "declarations": {
+    "B2Grid.lean": 16,
+    "B2Repair.lean": 19,
+    "B2Relay.lean": 15,
+    "B2Weights.lean": 14
+  }
+}

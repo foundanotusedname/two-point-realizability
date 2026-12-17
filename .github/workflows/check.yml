@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check manuscript references and Lean entry points
-        run: python3 scripts/check_manuscripts.py
+        run: |
+          python3 scripts/check_manuscripts.py
+          python3 papers/planar-covariance-kernels/verification/check.py --sources-only
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formalization
