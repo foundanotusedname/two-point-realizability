@@ -5,6 +5,8 @@ We prove approximation of orthogonally averaged stationary point processes by er
 [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334366) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392) · [Citation](CITATION.cff)
 
 From the [shared Lean project](../../formalization/README.md), run `lake build Pilot.Manuscripts.RadialGibbs` and `lake env lean Pilot/Manuscripts/RadialGibbs.lean`.
+[Shared source DOI](https://doi.org/10.5281/zenodo.25334579)
+
 The [proof index](proof-index.json) records the paper labels, Lean declarations and source provenance.
 
 The original finite certificates and numerical reproductions are in [lean](lean) and [scripts](scripts). The manuscript uses CC BY 4.0 and the code uses MIT. [License](LICENSE)

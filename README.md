@@ -2,6 +2,8 @@
 
 Three preprints study which second moments occur for lattice fields and continuum point processes. Each manuscript has its own Lean entry point. The proofs share one Mathlib dependency lock and one copy of each local module.
 
+[Shared source DOI for v2.0.0](https://doi.org/10.5281/zenodo.25334579)
+
 | Preprint | Manuscript and reproduction | Zenodo versions |
 | --- | --- | --- |
 | Sharp coding-radius exponents, finite-support hyperuniformity, and ℓ¹ closure | [Paper and proof index](papers/hyperuniform-ffiid/README.md) · [PDF](papers/hyperuniform-ffiid/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334365) · [All versions](https://doi.org/10.5281/zenodo.25257389) |
