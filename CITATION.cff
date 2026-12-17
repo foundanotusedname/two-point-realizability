@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the corresponding preprint and the versioned source when using this work."
+type: software
+title: "Two-Point Realizability"
+authors:
+  - family-names: foundanotusedname
+version: "2.0.0"
+license: MIT
+repository-code: https://github.com/foundanotusedname/two-point-realizability
+url: https://github.com/foundanotusedname/two-point-realizability/releases/tag/v2.0.0

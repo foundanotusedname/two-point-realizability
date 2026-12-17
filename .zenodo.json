@@ -1,0 +1,32 @@
+{
+  "title": "Two-Point Realizability: Lean 4 Formalizations and Reproduction Code",
+  "version": "2.0.0",
+  "creators": [
+    {
+      "name": "foundanotusedname"
+    }
+  ],
+  "upload_type": "software",
+  "license": "mit",
+  "description": "<p>Versioned research repository for three preprints on hyperuniform lattice factors, radial Gibbs closure, and continuum hard-core step correlations. One pinned Lean 4 and Mathlib4 project contains their shared proof dependencies and separate theorem entry points.</p><p>The code uses the MIT license. Each included preprint uses CC BY 4.0.</p><p><strong>AI-assisted research disclosure.</strong> Large language model agents under the author's direction assisted with mathematical exploration, proof drafting, literature auditing, manuscript revision, and generation of Lean and Python code.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25257389",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25257392",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25257394",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}

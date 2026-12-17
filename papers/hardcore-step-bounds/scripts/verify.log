@@ -1,0 +1,29 @@
+stepA.py (exit 0)
+A_2 > 58650/100000 by Machin interval and squared comparison
+k=8 log_upper=2079441542/1000000000 m_upper=9789720771/24500000000 A_lower=0 V/B=13134/21875 slack=199229/24500000000 eta=6567/12500
+k=9 log_upper=2197224578/1000000000 m_upper=13098612289/32000000000 A_lower=15/32 V/B=543339/800000 slack=231944096885110507/131072000000000000000000 eta=60371/100000
+k=10 log_upper=2302585094/1000000000 m_upper=16901292547/40500000000 A_lower=1173/2000 V/B=31679/45000 slack=195033139957063957/54675000000000000000000 eta=31679/50000
+0.5253752166 < c_star < 0.5253752167
+OK
+
+fps.py (exit 0)
+q_2 > 3633/8800, q_3 = 17/32
+FPS criterion < 0.524 < 0.52536 for d >= 2 using the monotonicity proof.
+Dimension-free slack with A=0 exceeds 40349038112591661647/4961881249472384249512500.
+OK
+
+strictA.py (exit 0)
+N=66 p=1/6 dual=3055/6
+N=97 p=1/6 dual=4195/9
+N=512 p=1/6 dual=-1985/18
+N=311 p=1/6 dual=1520/9
+N=8192 p=1/6 dual=-193985/18
+N=8192 p=1/7 dual=5491730/7
+N=8192 p=0 dual=19824640
+N=8192 p=1/9 dual=235050110/81
+N=8192 p=9967/60000 dual=-25756745773/360000000
+N=433 p=1/6 dual=-5/9
+delta_root in (0.00350233360755,0.00350233360756)
+Integer certificate matches all 62 lags. Seam coefficient = 21630.
+Exact target moments and 925 direct cyclic word checks passed.
+OK

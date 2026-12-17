@@ -1,0 +1,4 @@
+*.lean -text
+formalization/lake-manifest.json -text
+formalization/lakefile.toml -text
+formalization/lean-toolchain -text

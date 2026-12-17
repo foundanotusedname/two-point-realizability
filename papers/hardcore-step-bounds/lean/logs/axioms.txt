@@ -1,0 +1,46 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'TP.BandA.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.BandA.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.BandA.below' depends on axioms: [propext, Quot.sound]
+'TP.BandA.total' depends on axioms: [propext, Quot.sound]
+'TP.BandA.scale' depends on axioms: [propext]
+'TP.BandA.restrict' depends on axioms: [propext, Quot.sound]
+'TP.BandA.cumul_eq' depends on axioms: [propext, Quot.sound]
+'TP.BandA.gram' depends on axioms: [propext, Quot.sound]
+'TP.BandA.telescoping' depends on axioms: [propext, Quot.sound]
+'TP.BandA.signed' depends on axioms: [propext, Quot.sound]
+'TP.BandA.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.BandA.sum_cost' depends on axioms: [propext, Quot.sound]
+'TP.BandA.sum_band' depends on axioms: [propext, Quot.sound]
+'TP.BandA.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.EuclidA.preserve' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.iterate' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.reciprocal' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.compensate' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.mgf_majorant' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.integrated_upper' depends on axioms: [propext, Quot.sound]
+'TP.EuclidA.any_dimension' does not depend on any axioms
+'TP.EuclidA.plane' does not depend on any axioms
+'TP.EuclidA.space' does not depend on any axioms
+'TP.FiniteLaw.mul' depends on axioms: [propext]
+'TP.FiniteLaw.plus' depends on axioms: [propext, Quot.sound]
+'TP.FiniteLaw.mono' depends on axioms: [propext]
+'TP.FiniteLaw.const' depends on axioms: [propext, Quot.sound]
+'TP.twice' depends on axioms: [propext, Quot.sound]
+'TP.four' depends on axioms: [propext, Quot.sound]
+'TP.LineA.algebra' depends on axioms: [propext, Quot.sound]
+'TP.LineA.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.LineA.rational_gap' depends on axioms: [propext, Quot.sound]
+'TP.LineA.finite_gap' depends on axioms: [propext, Quot.sound]
+'TP.LineA.seam' does not depend on any axioms
+'TP.LineA.exact_deficit' does not depend on any axioms
+'TP.LineA.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.OrderA.unit' does not depend on any axioms
+'TP.OrderA.limit' does not depend on any axioms
+'TP.OrderA.odd_step' depends on axioms: [propext, Quot.sound]
+'TP.OrderA.bilinear' depends on axioms: [propext, Quot.sound]
+'TP.OrderA.norm' depends on axioms: [propext, Quot.sound]
+'TP.OrderA.eleven' depends on axioms: [propext, Quot.sound]
+'TP.OrderA.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.OrderA.residual' depends on axioms: [propext, Quot.sound]
+'TP.OrderA.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]

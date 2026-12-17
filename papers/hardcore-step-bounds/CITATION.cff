@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite the corresponding preprint and the versioned source when using this work."
+type: software
+title: "Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation"
+authors:
+  - family-names: foundanotusedname
+version: "2.0.0"
+license: MIT
+repository-code: https://github.com/foundanotusedname/two-point-realizability
+url: https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds
+preferred-citation:
+  type: unpublished
+  title: "Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation"
+  authors:
+    - family-names: foundanotusedname
+  version: "2.0.0"
+  year: 2026
+  license: CC-BY-4.0
+  url: https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds
+  identifiers:
+    - type: doi
+      value: 10.5281/zenodo.25257394
+      description: "Zenodo concept DOI for all versions of the preprint."

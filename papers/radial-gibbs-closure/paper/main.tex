@@ -1,0 +1,1258 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum},pdfauthor={foundanotusedname}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Weak Closure of Radial Pair-Potential Gibbs States\\[3pt]
+and Obstructions to Exact Realizability\\[3pt]
+at Strictly Positive Spectrum\par}
+\vspace{1em}
+{foundanotusedname}\\
+{\small Preprint v2.0.0 \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+In $d\ge2$, the orthogonal average of any stationary simple point
+process with positive finite intensity and finite local second
+moments is a weak limit of translation-ergodic grand canonical Gibbs
+states with exactly that intensity. The approximants use smooth
+nonnegative finite-range radial pair potentials, and their second
+factorial moment measures converge vaguely. The construction uses
+the fact that a set of positive upper density whose pair distances
+are allowed by a generic periodic template lies in an isometric
+copy of that template. For exact representation, we give smooth
+isotropic pair correlations with structure factor $S\ge1$ for which
+every stationary realization violates both grand canonical and
+fixed-count pair Boltzmann specifications with integrable negative
+part. The moment classes include interior points of the fixed-intensity
+realizable set, and each has specific relative entropy infimum zero
+against Poisson, with the infimum unattained. Lean 4 with Mathlib
+verifies these results and a fixed-range lattice obstruction.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Inverse statistical mechanics, point processes,
+Gibbs specifications, periodic sets, pair correlations, specific entropy.
+
+\section{Introduction}
+
+We prove weak approximation at exact intensity and an obstruction to
+exact pair-potential representation. In dimension at least two,
+smooth repulsive radial potentials produce translation-ergodic Gibbs
+states converging to the orthogonal average of any stationary simple
+target with finite local second moments. Both the law and its second
+factorial moments converge, in the weak and vague topologies
+respectively. For a particular family with structure factor at least
+one, the same intensity and pair correlation are realizable by a
+finitely dependent process and incompatible with both pair Boltzmann
+specifications considered here.
+
+The distinction concerns the inverse problem posed by Zhang and
+Torquato \cite[Sec.~VII]{ZT}. Approximation uses a sequence of varying
+potentials and activities. Exact representation asks whether a
+single potential can generate a stationary law with the prescribed
+two moments. In the exact problem the potential may be any even
+measurable pair interaction with integrable negative part.
+
+Approximation proceeds through periodic templates. A radial potential
+penalizes distances away from the template distances up to a chosen
+cutoff, and the activity rewards occupation. A geometric rigidity
+theorem recovers containment from the allowed distance set and
+positive upper density. Saturation at the template intensity then
+selects its isometry orbit. We pass to infinite volume at a fixed
+interaction, strengthen the repulsion at a fixed template, and choose
+a diagonal sequence of templates. A dilation fixes each intensity.
+
+The exact obstruction uses the distribution of a displacement
+between two independent offspring of the same Poisson parent.
+The insertion identity for a grand canonical candidate forces
+negative average pair energy under that displacement distribution.
+Independent samples of the offspring locations would then give a
+negative quadratic term in the energy, contradicting window
+normalization. The fixed-count proof recovers insertion weights from
+stationarity and the moment data and reaches the same normalization
+obstruction.
+
+\subsection{Processes, moments and specifications}
+
+We use the space $\Omega$ of locally finite integer-valued Radon
+measures on $\R^d$ with the vague topology and its Borel field.
+A configuration $\xi$ has $N_B=\xi(B)$ points in $B$, counted with
+multiplicity. Write $\xi(f)=\int f\dd\xi$. For a law $P$ define
+\[
+ \alpha_P^{(q)}(f)=
+ \E_P\sum_{x_1,\ldots,x_q\in\xi}^{\ne}f(x_1,\ldots,x_q).
+\]
+The ordered sum uses distinct particle indices. For example the
+second factorial statistic subtracts $\int f(x,x)\dd\xi(x)$ from
+the integral against $\xi\otimes\xi$. For continuous compactly
+supported tests these statistics are continuous by tensor product
+approximation on a compact set and inclusion-exclusion. Their
+expectations may require separate uniform integrability bounds.
+Stationarity means translation invariance. Intensity $\rho$ means
+$\alpha^{(1)}_P=\rho\dd x$. When
+$\alpha^{(2)}_P(\dd x\dd y)=\rho^2 g_2(y-x)\dd x\dd y$,
+we identify $g_2$ up to null sets. If $g_2-1$ is integrable we use
+$S=1+\rho\widehat{(g_2-1)}$ with Fourier phase $e^{-i t\cdot x}$.
+
+A pair potential $v$ is measurable and even, with values in
+$\R\cup\{+\infty\}$ and $v^-\in L^1(\R^d)$. Positive inverse
+temperature is absorbed into $v$. For a bounded box $\Lambda$, exterior
+$\eta$ and ordered list $\mathbf x=(x_1,\ldots,x_n)$ put
+\begin{equation}\label{eq:energy}
+ H(x,\eta)=\sum_{y\in\eta}v(x-y),\qquad
+ U(\mathbf x\mid\eta)=\sum_{i<l}v(x_i-x_l)+\sum_i H(x_i,\eta).
+\end{equation}
+Positive and negative parts are summed separately. Almost everywhere
+finiteness of the negative exterior sum follows from the intensity
+formula for stationary laws of finite intensity. A grand canonical
+Dobrushin--Lanford--Ruelle (DLR) state has conditional weights
+\begin{equation}\label{eq:DLR}
+  \frac{1}{Z_\Lambda(\eta)}\frac{z^n}{n!}
+  e^{-U(\mathbf x\mid\eta)}\dd\mathbf x,\qquad
+  \mathbf x\in\Lambda^n,\quad n\ge0,\quad 0<z<\infty .
+\end{equation}
+Weights are pushed forward to unordered configurations.
+In the canonical specification one conditions on both $\eta$ and
+$N_\Lambda=n$, using the normalized density proportional to
+$e^{-U(\mathbf x\mid\eta)}$ for each count of positive conditional
+probability. Both definitions require finite, strictly positive
+normalizers almost surely. In the fixed-count case the count
+distribution comes from the given law. Both specifications use the
+unrenormalized pair energy \eqref{eq:energy} at positive temperature
+and allow even anisotropic potentials and stationary mixtures of
+phases.
+
+\subsection{Main results}
+
+\begin{theorem}[Weak closure at exact intensity]\label{th:closure}
+Let $d\ge2$. Let $P$ be a stationary simple point process with intensity
+$0<\rho<\infty$ and $\E_P N_B^2<\infty$ for every bounded $B$.
+With normalized Haar measure on $O(d)$ set
+$\bar P=\int_{O(d)} Q_*P\dd Q$.
+There are translation-ergodic stationary infinite-volume grand
+canonical DLR states $P_n$, each of intensity exactly $\rho$, with
+finite positive activities and bounded nonnegative pair potentials
+$v_n(x)=u_n(|x|)\in C_c^\infty(\R^d)$, such that
+\[
+ P_n\Rightarrow\bar P,\qquad
+ \alpha^{(2)}_{P_n}\xrightarrow{\rm vague}\alpha^{(2)}_{\bar P}.
+\]
+\end{theorem}
+
+Each approximant is extreme among stationary DLR laws for its own
+specification. The conclusion uses translation ergodicity of the
+approximants and orthogonal averaging of the target. For an
+orthogonally invariant $P$ the weak limit is $P$. When the second
+factorial moment measure is already orthogonally invariant, the
+vague limit recovers that measure, including singular components.
+In this limit the moments are tested against continuous compactly
+supported functions.
+
+For the geometric result take $N\ge3$, $p=d+N$ and a real
+$d\times p$ matrix $V=[L\mid a_1,\ldots,a_N]$ whose entries are
+algebraically independent over $\mathbb Q$. Such matrices are dense,
+since the exceptional set is a countable union of null sets of nonzero
+polynomials. With $e_i$ the standard basis of $\R^N$, define
+\begin{equation}\label{eq:template}
+\begin{split}
+ A&=\bigcup_{i=1}^N (L\Z^d+a_i),\qquad \rho_A=N/|\det L|,\\
+ \mathcal T&=\{(n,e_i-e_l):n\in\Z^d,\ 1\le i,l\le N\}\setminus\{0\},
+ \qquad D=\{|Vt|:t\in\mathcal T\}.
+\end{split}
+\end{equation}
+
+\begin{theorem}[Containment from allowed distances]\label{th:geometry}
+For a template as in \eqref{eq:template}, let $X\subset\R^d$ have
+$\limsup_{R\to\infty}\#(X\cap B_R(0))/|B_R(0)|>0$. If
+$|x-y|\in D$ for every distinct $x,y\in X$, then
+$X\subset QA+b$ for some $Q\in O(d)$ and $b\in\R^d$.
+\end{theorem}
+
+\begin{theorem}[Exact obstruction at positive spectrum]\label{th:exact}
+Let $d\ge1$, $\rho,\alpha>0$, and let $k\in C_c^\infty(\R^d)$ be a
+radial probability density. Set $\widetilde k(x)=k(-x)$ and
+$w=k*\widetilde k$. Then
+\begin{equation}\label{eq:target}
+  g_2=1+\alpha w,\qquad S(t)=1+\rho\alpha|\widehat k(t)|^2\ge1
+\end{equation}
+has a stationary simple isotropic realization of intensity $\rho$
+with finite dependence, hence mixing of all orders, and no hard core.
+The following statements hold.
+\begin{enumerate}
+\item Every stationary realization of these moments violates both
+pair-potential specifications above.
+\item In the real even space $L^1\cap L^\infty$ with sum norm, in
+coordinates $h=g_2-1$, the target is interior to the realizable set at
+fixed $\rho$ whenever
+$0<\alpha<\min\{1/(4\|w\|_\infty),1/(2e\rho)\}$.
+\item Among all stationary realizations the infimum of specific
+relative entropy with respect to Poisson of intensity $\rho$ is zero
+and is unattained.
+\item Let stationary grand canonical DLR states of intensity $\rho$
+have pair correlations $g_n$ with $\|g_n-g_2\|_\infty\to0$ in
+essential supremum norm. If their laws converge weakly to a process
+with the prescribed factorial moments, then $\|v_n\|_1\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+For $d\ge2$, applying Theorem~\ref{th:closure} to the finitely
+dependent law of Theorem~\ref{th:exact} gives an exact-intensity sequence
+of repulsive radial Gibbs states whose limit retains the target
+moments. The norm divergence in the fourth conclusion of
+Theorem~\ref{th:exact} concerns sequences with the stronger, uniform
+pair-density convergence specified there.
+
+\subsection{Relation to earlier work}
+
+\paragraph{Inverse problems.}
+Frommer, Hanke and Jansen \cite{FHJ} establish uniqueness for
+Gibbs representatives under their hypotheses. Frommer and Hanke
+\cite[Remark~4.5]{FH} discuss nonattainment of a variational problem
+over potentials and shared second statistics with a Gibbs law.
+Here the entropy problem varies the law while its moments are fixed.
+Koralov's low-density results cover lattice systems \cite{Kor1} and
+continuum correlations with a unit hard core \cite{Kor2}. Our target
+is positive at arbitrarily small separation. The all-frequency
+variance bound of Frommer and Hanke \cite[Theorem~3.2]{FH26}
+uses strong short-range repulsion and integrable tails. The example
+in Theorem~\ref{th:exact} has $S\ge1$ at every frequency.
+Spectral gaps lead to rigidity \cite[Theorem~1.4]{GL}, and Gao and Gao
+\cite[Theorem~10.1]{GG} construct an isotropic mixing example with an
+annular gap.
+
+\paragraph{Conditional laws and entropy.}
+Georgii's \emph{Canonical Gibbs Measures} (1979) treats the relation
+between canonical and grand canonical specifications. Our fixed-count
+argument constructs an invariant random activity from the moment
+data and checks that a version is invariant under finite changes.
+The normalization obstruction is related to the stability arguments
+of Fisher and Ruelle \cite{FR} and Ruelle \cite{Ru}. Navrotskaya
+\cite[Theorem~3.10]{Nav} studies finite-particle inversion subject to
+positivity and integrability conditions. Ariel and Diamant
+\cite[Sec.~III A]{AD} derive multipliers in a finite system. The
+infinite-volume setting here requires simultaneous consistency of
+conditional densities in local windows. We use the realizability
+results in \cite{KLS,KLST} to identify an interior region and to
+place the entropy construction in the context of moment escape.
+
+\paragraph{Distance geometry.}
+Boutin and Kemper \cite{BK} study finite reconstruction from
+unlabelled distances. Generic rigidity results use a prescribed
+measurement graph \cite{GHT} and also treat unlabelled observations
+\cite{GTT}. Polynomial identities from generic measurements likewise
+enter \cite{GGTZ}. Widdowson and Kurlin \cite[Theorem~5.8]{WK}
+use a lattice, a motif size, and pointwise distance distributions
+with a coverage condition. In Theorem~\ref{th:geometry}, positive
+upper density supplies enough repeated integer data to force the
+needed polynomial identity from a one-sided allowed distance set.
+Geometric ambiguities and nonisometric crystals with matching
+radial statistics are studied in \cite{JST,WT}.
+
+\paragraph{Equilibrium approximation.}
+S\"ut\H{o} \cite{Suto} constructs families of periodic ground states,
+and Blanc and Lewin \cite{BL} survey crystallization. Our selections
+are positive-temperature states, with the potential and activity
+varying along the approximation. Dereudre \cite{Der} studies the
+variational problem at fixed finite range, and Jansen \cite{Jan}
+gives expansion criteria for repulsive systems. Approximation
+under perturbation by continuous observables \cite{Com} and the
+lattice setting of Israel \cite{Israel} and van Enter, Fern\'andez
+and Sokal \cite{vEFS} use broader classes of interactions. Here the
+approximating interactions are radial nonnegative pair potentials
+on unmarked continuum configurations. The separate lattice
+result in Appendix~\ref{app:lattice} gives an obstruction at fixed
+interaction range.
+
+\section{Recovering a periodic set from its allowed distances}
+\label{sec:geo}
+
+Algebraic independence turns the Gram rank conditions for any
+finite configuration into polynomial identities in the template
+parameters. We use an open neighborhood of the template to bound
+differences of integer labels, and positive upper density to
+identify a common embedding. We then characterize the stationary
+laws attaining the template intensity. In this section $B_R$ is
+the Euclidean ball centered at the origin, and the tail of a label
+is its last $N$ coordinates.
+
+\begin{proof}[Proof of Theorem~\ref{th:geometry}]
+Since $L$ is invertible and the tails in $\mathcal T$ belong to a
+finite set, $|t|\le C(1+|Vt|)$ there. Algebraic independence gives
+$Vt\ne0$ for nonzero integer $t$, so $D$ is locally finite, closed,
+and has a positive minimum $b_0$. Moreover
+\begin{equation}\label{eq:sign}
+  t,s\in\Z^p,\quad |Vt|=|Vs| \quad\Longrightarrow\quad t=\pm s .
+\end{equation}
+Indeed $|Wt|^2-|Ws|^2$ must vanish identically as a polynomial in
+the entries of $W$. Substituting matrices with just one nonzero row
+gives $tt^\top=ss^\top$.
+
+\paragraph{A common neighborhood for all finite extensions.}
+Separation by $b_0$ prevents $X$ from lying in a proper affine
+subspace, since such a subspace contains $O(R^{d-1})$ separated
+points in $B_R$. Translate one point to $x_0=0$ and choose independent
+$x_1,\ldots,x_d$. Add any finite list of further anchors
+$x_{d+1},\ldots,x_m$. Label each unordered pair by an element
+$t_{il}=t_{li}$ of $\mathcal T$ representing its length and put
+$t_{ii}=0$. For any finite extension of the anchor set form
+\[
+ G_{il}(W)=\tfrac12\big(|Wt_{0i}|^2+|Wt_{0l}|^2-|Wt_{il}|^2\big)
+ \quad (i,l>0).
+\]
+At $V$ this is the Gram matrix of the points. Every minor of order
+$d+1$ vanishes there, hence identically, by algebraic independence.
+On a neighborhood $U$ of $V$ the first $d$ columns $L_W$ of $W$
+are invertible and the leading $d\times d$ block $H(W)$ of $G$ is
+positive definite. Choose $U$ using only the basis anchors. For every
+extension the Schur complement of $H$ is zero throughout $U$, because
+the rank is $d$. Thus $G$ is positive semidefinite and the deformed
+lengths have a Euclidean realization on this same neighborhood.
+
+\paragraph{Bounded integer differences.}
+For a distant $z\in X$ take the extension by $z$ and abbreviate
+$t=t_{0z}$, $s_i=t_{iz}$. We have $|t|,|s_i|=O(1+|z|)$ and
+$|t|\ge|z|/\|V\|$. The triangle inequality after deformation gives
+\[
+ \big||Wt|^2-|Ws_i|^2\big|
+ \le |Wt_{0i}|(|Wt|+|Ws_i|)=O_{W,i}(1+|z|).
+\]
+The functionals $M\mapsto\tr(WMW^\top)$, $W\in U$, span the dual
+of the symmetric $p\times p$ matrices. Otherwise a nonzero symmetric
+matrix would make this polynomial vanish on an open set, hence at
+every matrix with just one nonzero row. Using finitely many
+functionals from $U$ as a basis yields
+$\|tt^\top-s_is_i^\top\|_F\le C_i(1+|z|)$ in Frobenius norm.
+Change the signs of $s_i$ so that $t\cdot s_i\ge0$.
+For $u=t-s_i$ and $v=t+s_i$ the squared norm equals
+$(|u|^2|v|^2+(u\cdot v)^2)/2$, with $|v|\ge|t|$.
+Consequently every $b_i=t-s_i$ is a bounded integer vector. The
+bounds depend on the finite list of anchors and are uniform in $z$.
+
+\paragraph{A polynomial identity from positive density.}
+Color the distant points by the list $(b_1,\ldots,b_m)$ and the
+tail $h$ of $t$. A fixed color occurs at least $cR^d$ times inside
+$B_R$ along some diverging sequence, for some $c>0$. Within it
+$t=(n,h)$ cannot repeat. The lengths from $z$ to the origin and to
+the basis anchors determine $z$ by subtraction of squared distances.
+Thus the set of $n\in\Z^d$ in this color is Zariski dense.
+Indeed all these $n$ for $z\in B_R$ lie in a cube of side $O(R)$.
+A nonzero polynomial has $O(R^{d-1})$ integer zeros there. To see
+this, expand in the last variable. Outside the zero set of its leading
+coefficient there are at most its degree many roots per fiber. By
+induction the exceptional fibers number $O(R^{d-2})$ and each has
+$O(R)$ candidates. The one-dimensional case is the root bound.
+
+For fixed $W\in U$ the Gram entries between $z$ and the anchors are
+affine in $n$,
+\[
+ g_i=\langle Wt,Wb_i\rangle+
+             \tfrac12\big(|Wt_{0i}|^2-|Wb_i|^2\big).
+\]
+Write $g=(g_1,\ldots,g_d)^\top$ and $B=[b_1,\ldots,b_d]$.
+The zero Schur complement gives the polynomial identity
+$|Wt|^2=g^\top H^{-1}g$. Comparing homogeneous quadratic terms gives
+\[
+ L_W^\top L_W=L_W^\top(WB)H^{-1}(WB)^\top L_W.
+\]
+Invertibility of $L_W$ implies $WB$ is invertible and
+$H=(WB)^\top WB$. For $i>d$ the identity
+$g_i=G_{i,1:d}H^{-1}g$ gives, by comparison of linear terms,
+\[
+ (Wb_i)^\top L_W=G_{i,1:d}H^{-1}(WB)^\top L_W,
+ \qquad G_{i,1:d}=(Wb_i)^\top WB.
+\]
+Using the Schur complement once more gives
+$G_{il}=\langle Wb_i,Wb_l\rangle$ for all anchors. Set $b_0'=0$
+for the origin, with $b_i'=b_i$ for $i>0$. At $W=V$,
+\eqref{eq:sign} implies $b_i'-b_l'=\pm t_{il}$. In particular
+each anchor label has just two possible signs relative to $t_{0i}$.
+
+\paragraph{Consistent labels.}
+Separation makes $X$ countable. Apply the finite conclusion along
+an exhaustion and take a diagonal subsequence of signs. This yields
+labels for all points with the same pairwise compatibility.
+Each tail is zero or a root $e_a-e_b$, and every difference of tails
+is again of this form. For two nonzero roots $e_a-e_b,e_c-e_l$
+we must have $a=c$ or $b=l$. Otherwise the positive mass at $a,l$
+has no cancellation in their difference. Thus either all nonzero
+roots have the same first index or all have the same second index.
+Indeed two equal first indices with different second indices force
+every further first index to agree. After a common sign and addition
+of a fixed coordinate vector, all tails, including zero, become
+coordinate vectors. This also works if all tails are zero. Applying
+the sign to the whole labels and the shift to their tails gives
+points of $A$ after applying $V$. Their distances agree with those
+of $X$. The basis simplex fixes the isometry and determines all
+remaining points by their distances to it.
+\end{proof}
+
+\begin{lemma}[Saturation]\label{lem:sat}
+Let $X$ have a stationary law supported on simple sets with distances
+in $D$. Its intensity is at most $\rho_A$. At equality the law is
+supported on the compact orbit $\mathcal O_A$ of all isometric images
+of $A$. For every bounded continuous local test $F$ its expectation
+lies in
+\begin{equation}\label{eq:range}
+ \left[\min_{Q\in O(d)}U_A(F\circ Q),\,
+       \max_{Q\in O(d)}U_A(F\circ Q)\right],
+\end{equation}
+where $U_A$ is the law of $A$ translated uniformly modulo $L\Z^d$.
+The same holds for the continuous local factorial statistics.
+\end{lemma}
+
+\begin{proof}
+For integer $R\ge1$ write $Y_R=N_{B_R}/|B_R|$. Separation bounds
+$Y_R$ uniformly. On each sample of positive upper density,
+Theorem~\ref{th:geometry} and periodic cell counting give
+$\limsup Y_R\le\rho_A$, and the same bound is automatic otherwise.
+Reverse Fatou proves the intensity bound. At equality
+$\E(Y_R-\rho_A)^+\to0$ by bounded convergence and the expectation
+of the negative part is equal to it. Along a deterministic subsequence
+$R_i$ we have $Y_{R_i}\to\rho_A$ almost surely.
+
+For each such sample take any containing isometric copy of $A$.
+The number of missing points in $B_{R_i+r}$ is $o(R_i^d)$ for fixed
+$r$, since a fixed-width boundary layer has $O_r(R_i^{d-1})$ template
+points. For bounded $F$ reading only $B_r$, spatial averages over
+$B_{R_i}$ for the two configurations differ by at most
+$2\|F\|_\infty |B_r|$ times this number divided by $|B_{R_i}|$.
+First average $F$ over $O(d)$. The spatial average of the resulting
+test on any template copy tends to the expectation for uniform phase
+and Haar orientation, by tiling with full cells and bounding the
+boundary fraction. This limit is independent of the chosen copy.
+Stationarity and bounded convergence now identify the orthogonal
+average of the original law with the uniform phase and orientation
+law, without a measurable choice of copies.
+
+The set $\mathcal O_A$ is the continuous image of the compact
+parameter set $O(d)\times[0,1]^d$ under
+$(Q,u)\mapsto Q(A+Lu)$. It is invariant under orthogonal maps, so
+the original law also gives it full mass. For unaveraged $F$, spatial
+averaging on each copy gives the uniform-phase expectation at that
+orientation. This proves \eqref{eq:range} by stationarity. Counts
+on a given compact set are uniformly bounded on the orbit, allowing
+the same argument for the moment tests.
+\end{proof}
+
+\section{Selecting ergodic states by radial repulsion}
+\label{sec:selection}
+
+We establish the DLR equation at a fixed interaction before
+selecting a high-density component and sending the distance penalty
+to infinity.
+With a template $A$ fixed, first send the box parameter $M$ to infinity
+at fixed interaction index $j$. Next let $j$ increase with $A$ still
+fixed. Only then do we take a diagonal sequence over different
+templates and rescale the coordinates.
+
+\subsection{A pressure estimate and local moment bounds}
+
+Let $b_0=\min D$, $\epsilon_j=j^{-1}$, $H_j=j^2$ and $z_j=e^{H_j}$.
+For sufficiently large integers $j$ choose a smooth function
+$0\le u_j\le10H_j$ on $[0,\infty)$ satisfying
+\[
+\begin{aligned}
+ u_j(s)&=10H_j &&(s\le j,\ \dist(s,D)\ge\epsilon_j),\\
+ u_j(s)&=0 &&(s\ge j+1\ \text{or}\ \dist(s,D)\le\epsilon_j/3).
+\end{aligned}
+\]
+Multiply a cutoff on $[0,j+1]$ equal to one on $[0,j]$ by smooth
+factors vanishing in the inner windows and equal to one outside
+the outer windows. Only distances below $j+2$ need be considered.
+The product scaled by $10H_j$ is constant near zero, so
+$v_j(x)=u_j(|x|)$ is smooth on $\R^d$. In particular it equals $10H_j$
+on $|x|<b_0/3$.
+
+In $\Lambda_M=L[0,M)^d$, $M$ a positive integer, let $\mu_{j,M}$
+have the weights \eqref{eq:DLR} with empty exterior. Its normalizer
+$Z$ lies between $1$ and $\exp(z_j|\Lambda_M|)$. Translate the template
+so that all coordinates of its motif in the lattice basis stay a
+positive distance from the integers. This is possible simultaneously
+for the finite motif and gives a uniform Euclidean clearance from
+cell faces. The $NM^d$ balls of radius $\epsilon_j/10$ around its
+points in $\Lambda_M$ are contained there and disjoint for large $j$.
+Configurations with one point in each ball and no others have
+zero pair energy. Writing $a_j$ for the ball volume, the permutations
+cancel the factorial and give
+\[
+ \frac{\log Z}{|\Lambda_M|}\ge\rho_A(H_j+\log a_j).
+\]
+Relative entropy against unit intensity Poisson equals
+$|\Lambda_M|-\log Z+H_j\E N_{\Lambda_M}-\E U$ and is nonnegative.
+Since $U\ge0$,
+\begin{equation}\label{eq:lower}
+ \frac{\E N_{\Lambda_M}}{|\Lambda_M|}
+ \ge \rho_A+\frac{\rho_A\log a_j-1}{H_j}.
+\end{equation}
+
+The following domination holds for the finite measure on the box
+extended by an empty exterior, and for any infinite-volume state
+with the same DLR specification,
+\begin{equation}\label{eq:dom}
+ \alpha^{(q)}(\dd\mathbf x)\le
+ z_j^q\exp\left(-\sum_{i<l}v_j(x_i-x_l)\right)\dd\mathbf x .
+\end{equation}
+Indeed pick $q$ ordered particles from $n$ in the Boltzmann integral.
+The factorial becomes $(n-q)!$. Retain their mutual energy and drop
+their nonnegative interactions with all other particles, including
+the exterior. The sum of the remaining integrals is exactly the
+normalizer. In infinite volume first condition outside a box containing
+the marked arguments, then exhaust space. The bound is also preserved
+by arbitrary mixtures of translations.
+
+\subsection{The thermodynamic limit and the DLR equation}
+
+Observe the finite sample from a point uniform in $\Lambda_M$, writing
+$\nu_{j,M}$ for the resulting law. Keep $j$ fixed. By \eqref{eq:dom}
+all local count moments are bounded uniformly in $M$. For tightness
+one may choose count cutoffs on successive integer balls with sum of
+violation probabilities arbitrarily small. The resulting configurations
+are relatively compact by diagonal extraction on compacts.
+Along a subsequence as $M\to\infty$ let the limit be $\nu_j$.
+A fixed translation changes the uniform origin law by at most the
+relative volume of a translated symmetric difference, which tends
+to zero. Thus $\nu_j$ is stationary. Higher moment bounds allow
+truncation of each continuous factorial statistic, passing
+\eqref{eq:dom} to the limit. The second bound gives zero mass on
+the diagonal and hence simplicity.
+
+The intensity of $\nu_j$ satisfies the lower bound in
+\eqref{eq:lower}. Indeed for each nonnegative compactly supported
+continuous $f$ of integral one, the average contribution of a point
+$x$ equals $|\Lambda_M|^{-1}\int_{\Lambda_M}f(x-y)\dd y$.
+The integral differs from one only in a layer of fixed thickness.
+Its expected contribution to the error is $O_f(z_j/M)$ by
+\eqref{eq:dom} at order one.
+
+For a bounded rectangle $B$, let $\gamma_B F$ be the average of a
+bounded continuous local $F$ after resampling $B$ with
+\eqref{eq:DLR}, keeping the exterior fixed. For every origin for
+which the translated box contains $B$, splitting $n$ particles into
+$l$ in $B$ and $n-l$ outside gives the factor
+$1/(l!(n-l)!)$. The exterior energy cancels in conditioning. The
+remaining internal and cross terms are exactly \eqref{eq:energy}.
+Consequently
+\[
+ |\nu_{j,M}(F)-\nu_{j,M}(\gamma_B F)|
+ \le 2\|F\|_\infty
+ \frac{|\{y\in\Lambda_M:B+y\not\subset\Lambda_M\}|}{|\Lambda_M|}
+ \longrightarrow 0 .
+\]
+The kernel is continuous at configurations with no particles on
+$\partial B$. To check this, restrict to a larger bounded window
+with point-free boundary containing the observation region and the
+$(j+1)$-neighborhood of $B$. Under vague convergence the finitely
+many points there can be matched with multiplicities. Energy terms
+are continuous and the series of numerator integrals is dominated
+by $\|F\|_\infty e^{z_j|B|}$. The denominator is continuous by the
+same argument and at least one. Stationarity and finite intensity
+give $\nu_j(N_{\partial B}=0)=1$. Thus
+$\nu_j=\nu_j\gamma_B$, since local continuous tests determine laws.
+As resampling leaves the exterior unchanged, applying this measure
+identity to a test times any exterior indicator gives the conditional
+law. Consistency for arbitrary bounded Borel subsets follows by
+splitting a containing rectangle once more. Hence $\nu_j$ is an
+infinite-volume DLR state.
+
+\subsection{Choosing a component before strengthening the repulsion}
+
+Decompose $\nu_j$ into translation-ergodic components using the
+stationary decomposition on the standard Borel configuration space.
+For each fixed box $B$, every invariant event agrees modulo $\nu_j$
+with an exterior event. In fact approximate its indicator in $L^1$
+by bounded local functions and translate their supports outside $B$.
+Invariance keeps the approximation errors unchanged. An almost sure
+subsequence gives the exterior version. Multiplying the resampling
+identity by such indicators and conditioning on the invariant
+field proves the identity in almost every component. A single
+full-measure set works for rational rectangles and a countable
+determining family of local functions. The consistency argument
+then gives the entire specification in each selected component.
+
+Choose a component $V_j$ of intensity at least $\rho(\nu_j)-1/j$,
+possible by averaging. Bound \eqref{eq:dom} holds for $V_j$ directly.
+In a cube of diameter less than $b_0/3$ its bound on the factorial
+density of order $q=2,3,4$ is
+\[
+  \exp\{(q-10\tbinom q2)H_j\}\le1 .
+\]
+For the first moment use $n\le1+n(n-1)$. Expanding fourth powers
+in falling factorials and covering any compact set by finitely many
+such cubes gives a uniform fourth moment bound as $j\to\infty$
+for this template. This proves tightness and uniform integrability
+for the first two local moments.
+
+Consider any subsequential limit. The second factorial density on
+a fixed compact set of pairs whose distances avoid $D$ is bounded
+by $e^{-8H_j}$ for all large $j$. Testing with continuous functions
+supported in this open condition and taking a countable exhaustion
+shows that almost surely no forbidden pair occurs. This includes
+coincident particles. By \eqref{eq:lower} and
+$\log a_j=-d\log j+O(1)$ the limit intensity is at least $\rho_A$.
+Lemma~\ref{lem:sat} gives equality and identifies the support as a
+subset of $\mathcal O_A$. Hence $\rho(V_j)\to\rho_A$, and the
+distance of each test expectation from the interval \eqref{eq:range}
+tends to zero, by subsequence compactness. Orientation mixtures in
+these limits are allowed.
+
+\subsection{A deterministic sample for every orientation}
+
+Put $T=\bar P$. We construct templates $A_l$ whose uniform phase
+laws approach $T$ without any rotation of the sample. Use a countable
+family of Laplace tests $\exp(-\xi(f))$, $0\le f\in C_c(\R^d)$, and
+continuous compactly supported factorial tests of orders one and two,
+dense in the uniform norm on successive compact windows. Include
+nonnegative continuous majorants of the indicators of integer balls
+and their squares in the respective product spaces. Their integrals
+control all local masses. Convergence on this family implies convergence
+of the moment measures by approximation. The first moment bounds
+give tightness, and Laplace functionals determine the law.
+
+Fix a finite initial family, with all observations contained in
+$B_r$. Tile a large periodic cube by $K^d$ cubes of side $a>4r$,
+$K\ge3$. In each cube independently sample the restriction of $T$.
+For observation centers at distance greater than $r$ from the faces,
+the spatial integral per cube divided by $a^d$ is an integrable
+independent copy with expectation equal to the desired expectation
+times the interior volume fraction. This uses the second moment
+hypothesis on $T$, which follows from that on $P$ by enclosure in a
+ball. For the remaining centers, a fraction $O_d(r/a)$, the window
+meets at most $2^d$ cubes. The squared count is bounded by $2^d$
+times the sum of squared partial counts. Stationarity therefore
+bounds the expected absolute boundary contribution by $O(1/a)$
+after division by total volume. First choose $a$ sufficiently large
+and then $K$ sufficiently large. Markov's inequality on the boundary
+and the law of large numbers on the interiors give a deterministic
+periodic sample simultaneously approximating all expectations.
+This works for nonergodic $T$ because the samples are independent.
+A first moment test of integral one ensures at least three points
+in the large cell.
+
+Take an arbitrarily small joint perturbation of the period basis
+and the motif to reach algebraic independence. The uniform phase
+can be parametrized by $Lu$, $u$ uniform on $[0,1]^d$.
+Locally in the parameters only a uniformly finite set of translates
+can enter any observation window, since the inverse period matrices
+stay bounded. Dominated convergence gives continuity of every phase
+average in question. Increasing the test family and reducing the
+tolerance thus gives $U_{A_l}\Rightarrow T$ together with convergence
+of the first two moments.
+
+For each such test,
+\begin{equation}\label{eq:uniform}
+  \sup_{Q\in O(d)}|U_{A_l}(F\circ Q)-T(F)|\longrightarrow0 .
+\end{equation}
+Otherwise take a subsequence of offending orientations $Q_l\to Q$.
+The rotated kernels converge uniformly with common compact support,
+so the covering bounds control the errors. For Laplace tests use
+$|e^{-a}-e^{-b}|\le|a-b|$ for nonnegative arguments. The fixed
+orientation $Q$ gives the correct limit by invariance of $T$.
+
+\subsection{Diagonal selection and the role of reflection}
+
+For template $A_l$ choose $j(l)$ so large that the selected ergodic
+component has intensity within $1/l$ of $\rho_{A_l}$ and its first
+$l$ test expectations are within $1/l$ of their respective intervals
+\eqref{eq:range}. By \eqref{eq:uniform} the resulting laws converge
+to $T$ with both moments. The fourth moment estimates were used only
+at fixed $l$. If the selected intensity is $\rho_l>0$, dilate space
+by $\lambda_l=(\rho_l/\rho)^{1/d}$, omitting finitely many indices
+if necessary. This gives exact intensity $\rho$. Change of variables
+in \eqref{eq:DLR} replaces $z$ by $z/\lambda_l^d$ and $u(s)$ by
+$u(s/\lambda_l)$. Translation ergodicity is preserved by conjugating
+the translation action. As $\lambda_l\to1$, the same compact support
+and uniform convergence argument used in \eqref{eq:uniform} preserves
+all limits. This proves Theorem~\ref{th:closure}.
+
+For an $SO(d)$-invariant target and any reflection $D_0$,
+$\bar P=(P+(D_0)_*P)/2$. For distinct mirror laws the equal mixture is the unique
+reflection-invariant weighting of the two. Orthogonal invariance
+is preserved by weak limits, since the action on configurations
+is continuous. A radial potential gives a corresponding state
+after reflection of any of its Gibbs laws.
+
+To see that chirality occurs, choose a nondegenerate $d$-simplex
+with all edge lengths distinct, inside a ball of radius $r$. Every
+self-isometry fixes every edge and therefore every vertex. Give
+Poisson centers independent uniform priorities and retain a center
+if its priority is minimal within distance $5r$. The retained centers
+have positive intensity, deterministic separation and finite
+dependence. At each retained center place an independent Haar proper rotation of the
+simplex. Connecting points at distance at most $2r$ recovers the
+clusters. Distinct lengths identify vertex labels, so the sign of
+the oriented volume can be read from each cluster and reverses under
+reflection. The process is stationary, mixing and invariant under
+proper rotations. Its second moment agrees with that of its mirror
+because the displacement measure is radial by transitivity of
+$SO(d)$ on spheres.
+
+\section{Strictly positive spectrum and a negative test energy}
+\label{sec:grand}
+
+The same displacement kernel $w$ enters both the construction
+and the insertion test. Write $g=g_2$ for the target in
+\eqref{eq:target}. Then $w\ge0$, $\int w=1$, and $\int w^2>0$.
+
+\subsection{A finitely dependent realization}
+
+Take Poisson parents of intensity $1/\alpha$. At each parent place
+independently a Poisson number of offspring of mean $\rho\alpha$
+with independent displacement density $k$. Keep the offspring only.
+Conditionally on the parents they form a Poisson process of intensity
+$L(x)=\rho\alpha\sum_u k(x-u)$. The intensity is locally integrable
+almost surely, and the process is simple. The contributions from
+different and identical parents give
+\[
+ \E L(x)=\rho,\qquad
+ \E[L(x)L(y)]=\rho^2+\rho^2\alpha w(y-x).
+\]
+Since the density is positive arbitrarily close to coincidence,
+there is no hard core. If $k$ is supported in $B_r$, regions at
+distance greater than $2r$ depend on disjoint marked parent processes.
+Joint independence of separated local observations and approximation
+of general events by local events give mixing of all orders.
+Radiality gives orthogonal invariance. Fourier transformation gives
+\eqref{eq:target}.
+
+\subsection{The grand canonical insertion formula}
+
+Suppose $P$ is a stationary grand canonical state. We first allow
+a general bounded pair correlation $\widetilde g$ with positive
+essential lower bound. Define
+\[
+ A(x,\xi)=\sum_{y\in\xi}v^+(x-y),\qquad
+ B(x,\xi)=\sum_{y\in\xi}v^-(x-y),\qquad
+ \lambda(x,\xi)=z e^{-H(x,\xi)} .
+\]
+Here $H=A-B$ and $\E B(0,\xi)=\rho\int v^-<\infty$.
+Allow $\lambda=0$ if $A=\infty$. For nonnegative measurable $F$
+the reduced Campbell measure obeys the Georgii--Nguyen--Zessin identity
+\begin{equation}\label{eq:gnz}
+ C^!(F):=\E\sum_{x\in\xi}F(x,\xi-\delta_x)
+       =\int\E[\lambda(x,\xi) F(x,\xi)]\dd x.
+\end{equation}
+To verify it, restrict $x$ to a bounded box and condition on its
+exterior. In the integral with $n$ points single out one of the $n$
+choices of $x$. The factor becomes $z\cdot z^{n-1}/(n-1)!$,
+and splitting the energy leaves the original weight for the remaining
+points times the insertion factor. Nonnegative integration permits
+summation and exhaustion. Products with an infinite test on a zero
+weight set are interpreted by monotone truncation.
+
+Omit $x=0$ in stationary expressions. Taking tests $1,A,B$ with
+a spatial weight of integral one gives
+\begin{equation}\label{eq:integrable}
+ \E\lambda=\rho,\qquad
+ \E[\lambda A]=\rho^2\int v^+\widetilde g,\qquad
+ \E[\lambda B]=\rho^2\int v^-\widetilde g<\infty .
+\end{equation}
+The elementary bound $t e^{-t}\le1/e$ gives
+$\lambda A\le\lambda B+z/e$. The lower bound on $\widetilde g$
+implies $v^+\in L^1$. Therefore $A$ and $B$ are finite almost surely,
+$\lambda>0$, and both $\log\lambda$ and $\lambda\log\lambda$ are
+integrable. For an independent copy $\lambda'$,
+\begin{equation}\label{eq:cov}
+\begin{split}
+ D_\lambda&=\tfrac12\E[(\lambda-\lambda')
+               (\log\lambda-\log\lambda')]\\
+ &=\Cov(\lambda,\log\lambda)
+ =-\rho^2\int v(y)(\widetilde g(y)-1)\dd y\ge0.
+\end{split}
+\end{equation}
+At $\widetilde g=g$ equality would force $\lambda=\rho$ almost
+surely by strict monotonicity. By stationarity the same holds for
+$\dd x\dd P$-almost every insertion. Applying \eqref{eq:gnz} to
+$\sum_{y\in\xi}w(x-y)$ localized in $x$ gives
+$\int wg=\int w$, impossible since $\alpha\int w^2>0$. Thus
+\begin{equation}\label{eq:negative}
+                      \int vw<0 .
+\end{equation}
+
+\subsection{Collapse and the cost of uniform approximation}
+
+A negative value of $\int vw$ gives quadratic growth of the
+logarithm of the unnormalized particle-number weights. This
+violates normalizability in a single window. For a box $\Lambda$ containing the
+support of $k$ and exterior $\eta$, put
+$D_\eta=\int k(x)H(x,\eta)\dd x$. Absolute finiteness holds almost
+surely since
+\[
+ \E\int k(x)\sum_{y\in\xi\setminus\Lambda}|v(x-y)|\dd x
+ \le\rho\|v\|_1.
+\]
+The $n$-particle contribution to the partition function is bounded
+below by
+\begin{equation}\label{eq:jensen}
+ \frac{(z/\|k\|_\infty)^n}{n!}
+       \exp\left\{-\binom n2\int vw-nD_\eta\right\}.
+\end{equation}
+Indeed bound Lebesgue measure below by $k(x)\dd x/\|k\|_\infty$
+and use Jensen's inequality under $k^{\otimes n}$. Since
+$n!\le n^n$, \eqref{eq:negative} contradicts normalization for
+almost every exterior in this box. This excludes the grand canonical
+specification and proves $\int vw\ge0$ for every candidate with
+general $\widetilde g$ as above.
+
+Consequently for $\delta=\|\widetilde g-g\|_\infty$,
+\begin{equation}\label{eq:cost}
+ 0\le D_\lambda\le\rho^2\|v\|_1\delta,\qquad
+ \E|\lambda-\rho|\le\sqrt{\rho D_\lambda}.
+\end{equation}
+For the second inequality use
+$D_\lambda=\E[(\lambda-\rho)\log(\lambda/\rho)]$,
+$(s-t)\log(s/t)\ge 2(s-t)^2/(s+t)$ for $s,t>0$, and
+Cauchy--Schwarz with weight $\lambda+\rho$. The scalar inequality
+follows by integrating $1/x-4/(1+x)^2\ge0$ above one and exchanging
+$s,t$ when needed.
+
+For the sequence in Theorem~\ref{th:exact}(4), the bounds on
+$\widetilde g$ hold eventually. A subsequence of bounded potential
+norms would make $\E|\lambda_n-\rho|\to0$. In \eqref{eq:gnz} take
+$F(x,\xi)=a(x)e^{-\xi(b)}$, with $a,b\ge0$ continuous of compact
+support. On the right replacing $\lambda_n$ by $\rho$ costs at most
+$\|a\|_1\E|\lambda_n-\rho|$. On the left the expectations pass
+to the limit since uniformly bounded local second moments follow
+from the correlation bounds. Under the limiting law,
+\[
+ \E[e^{-\xi(b)}\xi(ae^b)]=\rho\int a\dd x\,\E e^{-\xi(b)}.
+\]
+Taking $b=tf$, $a=f e^{-tf}$ gives a differential equation for
+$\E e^{-t\xi(f)}$ with initial value one. Integration to $t=1$
+yields $\exp[-\rho\int(1-e^{-f})\dd x]$, the Poisson Laplace
+functional. This contradicts the assumption that the limit retains
+the nontrivial target moments. This last hypothesis is relevant to
+moment escape, as illustrated in Section~\ref{sec:entropy}.
+
+\section{Recovering insertion weights under fixed counts}
+\label{sec:canonical}
+
+For a candidate $P$ satisfying the fixed-count specification,
+deleting a tagged point and compensating for its energy gives a
+measure on the remaining configurations. We identify this measure
+with a bounded positive invariant density relative to $P$. This
+density supplies the insertion factor needed to compare the
+different particle counts.
+
+\subsection{Almost everywhere finiteness}
+
+Use the sums $A,B$ of Section~\ref{sec:grand}. A displacement set of
+positive Lebesgue measure with $v=+\infty$ is impossible. In each
+box the conditional density forbids internal pairs in that set, while
+exhausting by boxes would give a positive expected count from $g\ge1$.
+Thus $v$ is finite almost everywhere. For measurable $0\le f\le1$
+of compact support,
+\begin{equation}\label{eq:var}
+ \Var\xi(f)=\rho\int f^2+
+ \rho^2\alpha\iint f(x)f(y)w(y-x)\dd x\dd y
+ \le(\rho+\rho^2\alpha)\int f .
+\end{equation}
+If $\int\min(v^+,1)=\infty$, apply this to translations of the
+successive ball truncations of $\min(v^+,1)$. The means tend to
+infinity and the variance is at most a constant times the mean.
+Chebyshev's inequality and monotonicity imply $A(x,\xi)=\infty$
+for $\dd x\dd P$-almost all pairs. Removing a finite set of particles
+preserves this divergence at almost every position because $v$ is
+finite almost everywhere. Hence almost every exterior gives infinite
+positive energy for almost every interior position, whereas the
+negative sum is almost everywhere finite. This contradicts a positive
+conditional normalizer for positive counts, which occur with positive
+probability. We have proved $\int\min(v^+,1)<\infty$. Its sum over
+the process is therefore almost surely finite at almost every position.
+Only finitely many larger terms occur, and $H$ is absolutely finite
+almost everywhere.
+
+\subsection{A measure on the configuration after deletion}
+
+For a bounded box $D$ of positive volume, condition on the exterior
+and the count $n\ge1$. Mark a uniformly chosen point and multiply by
+$n$. The joint ordered density times $e^{H(x,\eta)}$, where $\eta$
+is the remaining configuration, loses every energy term involving
+$x$. This cancellation is legitimate almost everywhere in Lebesgue
+coordinates. Indeed almost every exterior has absolutely finite sum
+at almost every location, and each of the finitely many pair terms is
+finite off a null set. Integrating the other $n-1$ coordinates and
+summing over counts gives a nonnegative measure $\sigma_D$ such that
+\[
+ \ind_D(x)e^{H(x,\eta)}C^!(\dd x,\dd\eta)
+             =\ind_D(x)\dd x\,\sigma_D(\dd\eta).
+\]
+The energy at the deleted point is finite $C^!$-almost everywhere
+by the same conditional densities. Thus $\sigma_D$ is equivalent to
+the finite projection $C^!(D,\cdot)$. Further,
+$C^!(D,\dd\eta)=(\int_D e^{-H(x,\eta)}\dd x)\sigma_D(\dd\eta)$.
+The multiplier is strictly positive almost everywhere, since deletion
+changes only one term of the absolutely convergent sum at almost
+every position. Its level sets above $1/n$ prove sigma-finiteness.
+Restricting nested boxes to the smaller one and dividing by its
+volume gives a common measure $\sigma$. Translation covariance and
+stationarity make it invariant and give
+\begin{equation}\label{eq:factor}
+ C^!(\dd x,\dd\eta)=e^{-H(x,\eta)}\dd x\,\sigma(\dd\eta).
+\end{equation}
+
+Let $Q_L=[-L,L]^d$. By \eqref{eq:var}, $N_{Q_L}/|Q_L|\to\rho$ in
+$L^2(P)$. The spatial ergodic theorem therefore gives intensity
+$\rho$ in almost every stationary ergodic component. Equivalently,
+average the unit cube count over $Q_L$, whose boundary discrepancy
+from the normalized count vanishes in $L^1$. Choose $M\ge1$ with
+$\rho\int\min(v^+/M,1)<1/2$ by dominated convergence. In each such
+component,
+\[
+ \Prob(A(0,\xi)\ge M)\le \E\sum_{y\in\xi}\min(v^+(-y)/M,1)<1/2.
+\]
+The spatial proportion of $x$ with $A(x,\xi)<M$ has lower limit
+at least $1/2$, almost surely under $P$. Deletion preserves this
+property, so equivalence to the deletion projection transfers it
+to $\sigma$. It follows that
+\[
+ \liminf_{L\to\infty}|Q_L|^{-1}\int_{Q_L}e^{-H(x,\eta)}\dd x
+                    \ge e^{-M}/2\quad \sigma\text{-a.e.}
+\]
+By \eqref{eq:factor} the integral of the normalized average against
+$\sigma$ equals $\rho$. Fatou now gives $\sigma(\Omega)\le2\rho e^M$.
+
+\subsection{Invariant activity and its sign constraint}
+
+The function $e^{-H(0,\cdot)}$ has integral $\rho$ against $\sigma$
+by invariance and \eqref{eq:factor}. Its spatial averages converge
+in $L^1(\sigma)$ to the conditional expectation $J$ given the
+invariant field $\I$, by the mean ergodic theorem for bounded
+truncations and $L^1$ contraction. In particular $J\ge e^{-M}/2$.
+Test \eqref{eq:factor} with a bounded local function $F(\eta)$
+and average over $x\in Q_L$. If $F$ reads only $D$, deletion changes
+the left side from $\E[N_{Q_L}F]/|Q_L|$ by at most
+$2\|F\|_\infty\rho|D|/|Q_L|$. Passing to the limit identifies finite
+measures $\rho P=J\sigma$ since local functions determine laws.
+Thus $\sigma$ and $P$ are equivalent, with the same invariant field,
+and \eqref{eq:gnz} holds with
+\begin{equation}\label{eq:activity}
+ \lambda(x,\eta)=Z(\eta)e^{-H(x,\eta)},\qquad
+ Z=\rho/J\in(0,2\rho e^M],\qquad
+ \E_P[\lambda(0,\cdot)\mid\I]=\rho .
+\end{equation}
+For the last equality integrate over an invariant event $E$.
+The result is $\int_E e^{-H(0,\eta)}\dd\sigma=\int_E J\dd\sigma
+=\rho P(E)$.
+
+Equation \eqref{eq:integrable} now holds at $\widetilde g=g$ and
+$\lambda A\le\lambda B+2\rho e^M/e$. This again gives $v\in L^1$
+and integrability of $H,\lambda H$. Given $\I$, draw two conditionally
+independent configurations. Their $Z$ values agree, and
+\begin{equation}\label{eq:conditional}
+ \rho^2\alpha\int vw=\E[(\lambda-\rho)H]
+ =\tfrac12\E[(\lambda_1-\lambda_2)(H_1-H_2)]\le0 .
+\end{equation}
+Cross terms are absolutely integrable by \eqref{eq:activity}.
+Strict decrease of $Z e^{-t}$ in $t$ shows that equality makes
+$\lambda$ constant conditionally and hence equal to $\rho$.
+The same test with $w$ as in Section~\ref{sec:grand} excludes equality.
+Thus \eqref{eq:negative} holds for the canonical candidate as well.
+
+\subsection{Iteration and contradiction}
+
+We must use a version of $Z$ invariant under every finite change of
+particles. Take a countable family of bounded local cylinder
+indicators generating the configuration field, closed under finite
+intersections. Their conditional expectations generate $\I$ modulo
+null sets since their span is dense in $L^1(P)$ and conditioning is
+a contraction. Along a common deterministic subsequence their spatial
+averages converge almost surely to these expectations by mean
+convergence and diagonal extraction. For any finite modification,
+the translations affected for each such test occupy bounded volume.
+Thus the existence and values of the limits are unchanged. Assign
+a common default label if convergence fails. Express $Z$ as a
+measurable function of these limits with exceptional values replaced
+by a fixed positive value within the bound in \eqref{eq:activity}.
+This version has the desired invariance.
+
+Let $D$ contain the support of $k$. Formula \eqref{eq:gnz} gives
+\[
+ (n+1)P(N_D=n+1)=
+ \E\left[\ind_{\{N_D=n\}}\int_D\lambda(x,\xi)\dd x\right].
+\]
+The void probability is positive, as otherwise all counts would have
+probability zero by induction. Iterating the formula for $n$ ordered
+distinct points in $D$ and requiring the residual configuration to
+be empty there gives
+\[
+ n!P(N_D=n)=\E\left[\ind_{\{N_D=0\}}Z^n
+ \int_{D^n}\exp\left\{-\sum_{i<l}v(x_i-x_l)
+                  -\sum_i H(x_i,\xi)\right\}\dd\mathbf x\right].
+\]
+Indeed each new insertion leaves $Z$ unchanged and adds its pair
+energy with each earlier point exactly once. Tonelli applies to
+the nonnegative integrals and $v\in L^1$ ensures absolute finiteness
+of energies at almost all integration points. Divide by $n!$ and
+sum. The series inside the expectation is finite almost surely on
+the void event. Yet \eqref{eq:jensen} with $z=Z(\xi)>0$ bounds
+each term below, and these bounds diverge by \eqref{eq:negative}.
+This contradiction completes the fixed-count exclusion. It concerns
+pair Boltzmann weights and imposes no general obstruction to the
+existence of conditional position densities.
+
+\section{Interior and entropy at fixed moments}
+\label{sec:entropy}
+
+\subsection{An open region of realizability}
+
+Let $h$ be real and even, with $\|h\|_\infty<1/4$ and
+$\|h\|_1<1/(2e\rho)$. Superpose independent processes of intensity
+$r=\rho/2$ with correlations $g_-=1-4h_-$ and $g_+=1+4h_+$,
+where $h=h_+-h_-$ is the decomposition into positive and negative
+parts. The first satisfies $0\le g_-\le1$ after choosing a representative
+and $er\int|g_--1|<1$. The realizability criterion of
+Kuna, Lebowitz and Speer \cite[Theorem~3.1]{KLS} applies with product
+bound one. Explicitly, their sufficient criterion for an even
+nonnegative correlation $q$ with finite $C=\int|q-1|$ requires
+$\prod_i q(x-x_i)\le b$ whenever the existing pair factors
+$\prod_{i<j}q(x_i-x_j)$ are positive, and $er b C<1$. The
+zero perturbation admits Poisson directly.
+
+For $g_+$ set $F=4r^2h_+$ and $M=\int F<r$. If $M>0$, at each
+Poisson center $u$ of intensity $M/2$ put $u,u+Y$, with independent
+marks of density $F/M$. Add independent Poisson background of
+intensity $r-M$. Ordered same-center pairs contribute $F$ by
+evenness and all other pairs contribute $r^2$. For $M=0$ take just
+Poisson. Independent superposition causes no collisions because
+the intensity measures are diffuse. The resulting pair density is
+$r^2(g_-+g_++2)=\rho^2(1+h)$. The norm conditions define an open
+set, and $\|w\|_1=1$ gives the stated interval of $\alpha$.
+
+\subsection{Rare clusters and nonattainment}
+
+Write $\Pi_\rho$ for homogeneous Poisson and $\mathcal D$ for relative
+entropy. For stationary $P$ define
+\[
+ h_\rho(P)=\lim_{L\to\infty}
+ \frac{\mathcal D(P|_{Q_L}\,\|\,\Pi_\rho|_{Q_L})}{|Q_L|}.
+\]
+The limit exists, possibly infinite, and equals the supremum of the
+ratios over cubes. Indeed entropy against a product reference is at
+least the sum of marginal entropies on disjoint boxes. This follows
+by the chain rule, or by testing with sums of bounded functions of
+individual boxes in the variational formula. Tile the large cube by
+copies of any fixed cube, discard the boundary remainder and take a
+lower limit. In particular $h_\rho(P)=0$ forces every cube marginal
+to be Poisson, hence $P=\Pi_\rho$.
+
+For $T>2\alpha\rho$ take Poisson parents of intensity
+$b=\alpha\rho^2/T^2$, independent Poisson offspring of mean $T$
+with density $k$, and independent Poisson background of intensity
+$\rho-m$ where $m=bT$. The conditional intensity
+$L(x)=\rho-m+T\sum_u k(x-u)$ satisfies
+\[
+ \E L(0)=\rho,\qquad \Cov(L(0),L(y))=bT^2 w(y)=\rho^2\alpha w(y).
+\]
+Every law in the family thus has the prescribed moments. The random
+part of $L(0)$ has mean $m\to0$, and $\E L(0)^2$ stays bounded.
+For $\psi(s)=s\log(s/\rho)-s+\rho$, continuity and
+$\psi(s)=o(s^2)$ give $\E\psi(L(0))\to0$ by truncation.
+Conditionally on the parents the Poisson density ratio gives entropy
+$\int_\Lambda\psi(L(x))\dd x$ in any box $\Lambda$. Convexity under
+mixing bounds the unconditioned entropy per volume by
+$\E\psi(L(0))$. Thus the infimum is zero and is unattainable
+since $\alpha>0$. This completes Theorem~\ref{th:exact}.
+
+The cluster laws converge locally to Poisson because the probability
+of a parent reaching a fixed box tends to zero. Every member of the
+sequence has the same positive intensity and the same nonconstant
+pair correlation. At the weak limit the contribution of pairs from
+the same cluster disappears. This instance of moment escape is
+related to the large-count example in
+Kuna, Lebowitz and Speer \cite[Example~3.12]{KLST}.
+
+\section{Formalization and reproducibility}
+\label{sec:scope}
+
+Lean 4.19.0 with Mathlib4 v4.19.0 checks
+Theorems~\ref{th:closure}--\ref{th:exact} and
+Proposition~\ref{prop:lattice}. The closure declaration gives the
+same approximating laws exact intensity, translation ergodicity,
+weak convergence, vague second factorial moment convergence and
+grand canonical resampling in every bounded Borel window.
+The geometric declaration takes the positive upper density in
+Theorem~\ref{th:geometry} directly as a hypothesis.
+
+The exact-obstruction declaration uses the angular frequency of
+the manuscript, with Mathlib frequency $t/(2\pi)$ corresponding
+to $e^{-it\cdot x}$. For the fixed-count exclusion the formal
+proof uses remote insertions and fixed-count updates to derive
+opposite sign requirements on the same pair energy. The lattice
+declaration includes range zero as well as positive finite ranges.
+The repository records the declarations and their axiom dependencies.
+The audited declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The numerical transfer-matrix illustration in the appendix is
+reproduced by the accompanying Python code.
+
+\par\medskip
+\noindent The versioned source and proof index are available in the
+\href{https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/radial-gibbs-closure}{research repository}.
+
+\medskip
+\noindent\textbf{AI-assisted research disclosure.}
+Under the author's direction, large language model agents assisted
+with mathematical exploration, proof drafting, literature auditing,
+manuscript revision, and generation of Lean and Python code.
+
+\appendix
+\section{A fixed interaction range on the integer line}
+\label{app:lattice}
+
+Take spins $\sigma_i\in\{-1,1\}$ of mean zero and write
+$K(h)=\E[\sigma_0\sigma_h]$. For $0<s\le1$ define
+\[
+ K_s(0)=1,\qquad K_s(\pm1)=-s/2,\qquad K_s(h)=0\quad(|h|\ge2).
+\]
+At $s=1$ we use the dimer construction of Kuna, Lebowitz and Speer
+\cite[Appendix~A, Eq.~(A.7)]{KLS}. Choose either adjacent matching
+phase fairly and assign independent opposite fair signs on the dimers.
+Two neighbors are paired with probability $1/2$. Mixing this law
+with the fair independent process in proportions $s,1-s$ gives
+$K_s$.
+
+\begin{proposition}\label{prop:lattice}
+For every fixed finite $R$ and $0<s\le1$, no sequence of stationary
+positive-temperature Gibbs laws on $\Z$ with translation-invariant
+one-site and pair interactions of range at most $R$ can have means
+tending to zero and all correlations tending to $K_s$. Couplings
+can be unbounded along the sequence, and one-site and pair exclusions
+are allowed.
+\end{proposition}
+
+\begin{proof}
+All four spin pairs at each distinct pair of sites have positive
+limiting probability. Thus the finitely many possible hard exclusions
+within range $R$ disappear eventually. Range zero gives only
+independent laws, so assume $R\ge1$. First, for a realization,
+three consecutive spins are all equal with probability $(1-s)/4$
+and alternate with probability $(1+s)/4$. Indeed the first indicator
+is $(1+\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_1\sigma_3)/4$,
+and the sum of the two indicators is $(1+\sigma_1\sigma_3)/2$.
+A uniform single-spin flip cost $B$ would imply
+$1+s\le e^B(1-s)$ by conditioning on the exterior of the middle
+site. We next remove any uniform cost assumption.
+
+\paragraph{Transfer matrix.}
+We give the details used from the standard Markov and entropy
+description, for which see Georgii \cite[Chs.~3, 15, 16]{G}.
+Up to constants and a change of field, any finite pair log weight
+on binary symbols has parameters $\theta=(h,J_1,\ldots,J_R)$,
+by expansion in $1,a,b,ab$. On length-$R$ words let $T$ have
+nonzero entries only for a left shift appending a spin $b$ to
+$(a_1,\ldots,a_R)$, with entry
+$\exp(hb+\sum_{k=1}^R J_k a_{R+1-k}b)$.
+Since $T^R$ is positive, the Perron eigenvalue $\lambda$ is simple
+with positive right vector $v$. Set $P_{il}=T_{il}v_l/(\lambda v_i)$.
+Finite-interval conditional laws are bridges of this Markov kernel
+by cancellation of endpoint factors. Its powers converge uniformly
+in the initial state to the positive stationary distribution $\pi$,
+so sending both endpoints to infinity proves uniqueness of the
+stationary Gibbs law.
+
+Let $x$ collect the mean and correlations through lag $R$.
+For any stationary process the entropy rate in nats is bounded by
+the conditional entropy given $R$ past symbols. Adding the mean log
+weight $\theta\cdot x$ gives at most $\log\lambda$, since the
+$\log v$ terms cancel by stationarity and the remaining deficit
+includes the nonnegative conditional relative entropy against $P$.
+The chain attains equality and therefore has maximal entropy rate
+at its vector $x$.
+
+\paragraph{The case $s<1$.}
+Feasible vectors form the projection of the polytope of nonnegative
+unit edge flows on the word graph with matching incoming and outgoing
+mass. Conversely any such flow gives a stationary chain by dividing
+by vertex mass at occupied vertices. The independent fair flow is
+strictly positive and projects to a relative interior point. The
+projection is full dimensional. In occupation variables
+$X_i=(1+\sigma_i)/2$ a constant linear combination of the mean
+and pair moments evaluated on the empty configuration, a periodic
+single occupied site and then two occupied sites at distance
+$k\le R$ per period greater than $2R$ forces each coefficient
+to vanish. These moment coordinates are affinely invertible.
+Thus the target vector, containing positive independent weight, is
+interior. A convergent sequence of vectors eventually admits a
+common ball of radius $r>0$ around each vector inside the polytope.
+In the pressure inequality compare with a vector displaced by
+$r\theta/\|\theta\|$ when $\theta\ne0$. Since entropy rates lie
+between zero and $\log2$, it follows that
+$r\|\theta\|\le\log2$.
+
+Pass to a subsequence with converging finite parameters and weakly
+converging laws, using compactness of the spin space. The finite
+conditional probabilities converge uniformly, so the limit is
+Gibbs for the limiting parameters. If the largest nonzero pair
+range is $l\ge1$, use the minimal length-$l$ representation.
+Reordering the rows and columns separately by their common
+$l-1$ symbols splits the matrix into $2\times2$ blocks, each a
+positive diagonal scaling of $(e^{J_l ab})_{a,b=\pm1}$. These
+blocks are invertible, and so is $P$. With $f$ the last spin,
+$K(n)=\langle f,P^n f\rangle_\pi$ satisfies the Cayley--Hamilton
+recurrence with nonzero constant coefficient. Eventual vanishing
+forces $K(0)=0$ by backward recursion. The independent case also
+fails since the mean is zero and $K(1)\ne0$.
+
+\paragraph{The case $s=1$.}
+In every odd interval of length $n$ the expected square of the
+spin sum is $n-(n-1)=1$. The sum is odd and must be $\pm1$ almost
+surely, simultaneously on all such intervals. Write $S_0=0$,
+$S_{i+1}-S_i=\sigma_i$ for bilateral partial sums. Every even-index
+value differs by one from every odd-index value. If two odd-index
+values differ, all even-index values must equal their common neighbor.
+Otherwise the odd-index values coincide. Each sample therefore has
+a dimer phase with opposite spins on its pairs. There are at most
+$2\cdot2^{\lceil n/2\rceil+1}$ words of length $n$, giving entropy
+rate at most $(\log2)/2$.
+
+The order-$R$ Markov approximation of the fair dimer law preserves
+every length-$(R+1)$ distribution. Its entropy rate is strictly
+larger than $(\log2)/2$. Indeed given the phase and $R$ past
+spins, the next spin is either fixed or fair, with average conditional
+entropy $(\log2)/2$. An alternating past word has positive probability
+under both phases and different predictions, so forgetting the phase
+strictly increases conditional entropy by strict concavity.
+
+Finally the maximal entropy rate $H_R(x)$ at the finite moment
+vector is continuous on the projected polytope. It is concave by
+mixing and upper semicontinuous by compactness and the expression
+of entropy rate as the infimum of normalized finite-block entropies.
+For lower semicontinuity at $x$, extend each ray from $x$ through
+a nearby distinct feasible vector to a common positive distance.
+Active inequalities remain feasible and the finitely many slack
+ones allow such a distance. Concavity and boundedness now give the
+lower limit by writing the nearby vector as a mixture of $x$ and
+the extension. Hence any weak subsequential limit of the putative
+Gibbs laws has entropy rate at least the limiting $H_R(x)$ by
+upper semicontinuity. The Markov approximation makes this strictly
+greater than the dimer bound, a contradiction.
+\end{proof}
+
+For illustration, fitting $R=2$ and $s=0.99$ in zero field gives
+$J_1\approx-2.104$, $J_2\approx-0.979$. The first two lags agree
+with the target within $10^{-8}$, but the largest absolute correlation
+at lags $3$ through $64$ is approximately $0.161$. The fixed-range
+conclusion of Proposition~\ref{prop:lattice} allows every lag to
+vary along the approximating sequence.
+
+\bibliographystyle{compact}
+\bibliography{refs}
+\end{document}

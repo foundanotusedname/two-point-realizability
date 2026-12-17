@@ -1,0 +1,191 @@
+{
+  "manuscript": "paper/main.tex",
+  "leanModule": "Pilot.Manuscripts.HardCoreStep",
+  "sourceAudit": "formalization/audit/v2.0.0.json",
+  "previousRepository": "https://github.com/foundanotusedname/paper3-hardcore-step-bounds",
+  "reviewedRevision": "579f304a0bb97162fb97789824b573e3f1895235",
+  "previousManuscript": {
+    "tag": "v1.0.0",
+    "commit": "7aece42ec1beaced0b3192862f71e0bfd4627b4a",
+    "pathInOriginalReleaseIndex": "../releases/paper3-hardcore-step-bounds/paper/main.tex",
+    "sha256": "97f9ec30b09c0ff934b910f0e07f98a9c34ce6625b20e511b0337f5e7b26d183"
+  },
+  "claims": {
+    "3/thm:lower": {
+      "paper": "3",
+      "line": 97,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Construction]\\label{thm:lower}\nSuppose $0<H,r\\le1$. If\n\\begin{equation}\\label{eq:budget}\n r+m(H)(1-A_dr^2)\\le1 ,\n\\end{equation}\nthen \\eqref{eq:step} has an isotropic realization with $\\eta=Hr$.\nOne can take $r=R(m(H),A_d)$. In particular,\n\\[\n \\eta_d^*\\ge0.52536\\quad(d\\ge1),\\qquad\n \\eta_2^*\\ge0.63358,\\qquad \\eta_3^*\\ge0.60371 .\n\\]\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.Construction.construction",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 113,
+          "printLine": 157,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        },
+        {
+          "name": "Paper3.Construction.root_realization",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 126,
+          "printLine": 158,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        },
+        {
+          "name": "Paper3.Construction.lower_bounds",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 144,
+          "printLine": 160,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        }
+      ]
+    },
+    "3/prop:fps": {
+      "paper": "3",
+      "line": 120,
+      "kind": "proposition",
+      "text": "\\begin{proposition}[Comparison of sufficient criteria]\\label{prop:fps}\nFor all $d\\ge2$,\n\\[\n L_d^{\\FPS}\\le\\frac{1}{1+\\sqrt{2q_d}}\n \\le\\frac{1}{1+\\sqrt{3\\sqrt3/(2\\pi)}}<0.524<0.52536 .\n\\]\nMoreover $L_d^{\\FPS}\\to 1/e$. These upper bounds concern the output of\n\\eqref{eq:fps} alone. They impose no upper bound on the true critical\ndensity of Shearer's process or on $\\eta_d^*$.\n\\end{proposition}",
+      "proofs": [
+        {
+          "name": "Paper3.FPSProbability.fps_comparison",
+          "file": "Pilot/Paper3Full/FPSTheorem.lean",
+          "line": 22,
+          "printLine": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "948e75144e8f1bf6056404e05f85ceaf5e4e75cbcd877b25dc5d7076f7652ae3"
+        }
+      ]
+    },
+    "3/thm:model": {
+      "paper": "3",
+      "line": 147,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Optimal asymptotics in $\\clM_d$]\\label{thm:model}\nThe restricted optimum satisfies\n\\[\n P_d\\le U_d\\le P_d+\\frac{7\\kappa^d}{8(1-A_d)},\\qquad\n U_d\\le A_d+(1-A_d)e^{-1/2}.\n\\]\nLet $x_0$ be the unique root in $(0,1)$ of\n$1-x^2+2x(2-x)\\log x=0$, and write $H_0=1-x_0$, $m_0=m(H_0)$\nand $c_*=H_0(1-m_0)$. As $d\\to\\infty$,\n\\begin{align*}\n U_d&=c_*+H_0m_0(1-m_0)^2 A_d+O(\\kappa^d),\\\\\n A_d&\\sim \\frac{3\\sqrt3}{\\sqrt{2\\pi d}}\\left(\\frac{\\sqrt3}{2}\\right)^d,\n \\qquad 0.5253752166<c_*<0.5253752167 .\n\\end{align*}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.ModelCriterion.criterion",
+          "file": "Pilot/Paper3Full/ModelCriterion.lean",
+          "line": 47,
+          "printLine": 126,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "fcf6388c7850106b5406e8931642c6e8dedea41fc05e628ef134b9796534a5d9"
+        },
+        {
+          "name": "Paper3.ModelTheorem.model",
+          "file": "Pilot/Paper3Full/ModelTheorem.lean",
+          "line": 73,
+          "printLine": 90,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "7ace9f2137952289c70b28f9e8916b36b03d258dbc8db1dcfe466c86f43aa16d"
+        }
+      ]
+    },
+    "3/thm:line": {
+      "paper": "3",
+      "line": 167,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Uniform obstruction on the line]\\label{thm:line}\nPut\n\\[\n P(\\delta)=73150\\delta^2+14020\\delta-50,\\qquad\n \\delta_*=\\frac{100}{14020+\\sqrt{14020^2+4\\cdot73150\\cdot50}} .\n\\]\nOver all stationary simple point processes satisfying \\eqref{eq:step},\n\\[\n \\rho_*\\le\\frac{1-\\delta_*}{2}<0.498248833196225,\\qquad\n \\eta_1^*\\le 1-\\delta_*<0.99649766639245 .\n\\]\nFor every $N\\ge66$, even a law on $N$ consecutive bins of width $1/3$\nwith just the prescribed first and second moments must obey\n\\begin{equation}\\label{eq:finite}\n N P(\\delta)+21630(1-\\delta)^2\\ge0,\\qquad \\delta=1-2\\rho .\n\\end{equation}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.PointProcessLine.uniform_obstruction",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 202,
+          "printLine": 257,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.finite_moments",
+          "file": "Pilot/Paper3Full/FiniteWindow.lean",
+          "line": 10,
+          "printLine": 51,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "a670c68b3b0c1b6fbed131f1232a7f7a160da0aa541efeb3d7e306f43e1546d5"
+        },
+        {
+          "name": "Paper3.PointProcessLine.finite_certificate",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 228,
+          "printLine": 259,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.supremum",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 209,
+          "printLine": 258,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.normalized_supremum",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 238,
+          "printLine": 260,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.LineBridge.etaStar_one",
+          "file": "Pilot/Paper3Full/LineBridge.lean",
+          "line": 277,
+          "printLine": 307,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "eead050dd6bf8dc29a4509c795445d3762fac0a76b64887b536c18476bfb90b5"
+        }
+      ]
+    }
+  }
+}

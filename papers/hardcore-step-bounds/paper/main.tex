@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation},
+  pdfauthor={foundanotusedname},pdfsubject={Point processes and statistical mechanics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\clM}{\mathcal M}
+\newcommand{\clF}{\mathcal F}
+\newcommand{\FPS}{\mathrm{FPS}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries Quantitative Realizability Bounds for the\\
+Continuum Hard-Core Step Pair Correlation}
+\author{foundanotusedname}
+\date{\small Preprint v2.0.0 \enspace $\cdot$ \enspace December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The continuum hard-core step pair correlation is realizable at
+normalized intensity $\eta=0.52536$ in every dimension, at
+$0.63358$ in dimension two and at $0.60371$ in dimension three.
+Here $\eta$ is the intensity times the unit-ball volume. The
+dimension-uniform bound exceeds the optimized
+Fern\'andez--Procacci--Scoppola sufficient criterion in every
+$d\ge2$. We construct the processes by independent blocking of
+Poisson proposals. A fixed mass budget gives a kernel whose direct
+blocking exactly compensates for shared blockers. In this class
+the optimum has a limit $c_*\in(0.5253752166,0.5253752167)$ and a
+first correction proportional to the mean overlap of two unit
+balls at a displacement uniform in the unit ball. On the line,
+the supremum of intensities over all stationary realizations
+satisfies $\rho_*<0.498248833196225$. The first two moments on
+$433$ consecutive bins already exclude intensity $1/2$.
+Lean 4 with Mathlib verifies the construction, comparison, class
+optimum and line obstruction.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad Point processes, pair correlation, hard spheres,
+Mat\'ern thinning, truncated moments.
+
+\section{Introduction and main results}
+
+We obtain an all-dimensional lower bound of $0.52536$ for the
+supremum of normalized intensities for the hard-core step
+pair correlation. In dimensions two and three the construction
+gives $0.63358$ and $0.60371$, respectively. On the line a finite
+quadratic inequality yields the universal bound
+$\rho_*<0.498248833196225$ on unnormalized intensity. Its
+$433$-bin instance already rules out intensity $1/2$.
+
+The construction uses independent blocking of time-marked Poisson
+proposals. When two proposals share a possible blocker, the
+probability that they both survive is increased. We set the
+direct blocking probability at each separation to compensate
+for this increase. With a fixed bound on the integral of the
+blocking kernel, monotone iteration solves the resulting
+convolution equation. An independent acceptance test fixes the
+intensity and preserves the exact second factorial moment measure.
+
+The same blocking equation characterizes the optimum inside the
+independent blocking class. Its leading large-dimensional
+correction is proportional to a unit-ball overlap probability.
+A separate comparison uses the exact coefficients of the
+optimized Fern\'andez--Procacci--Scoppola sufficient criterion.
+The upper bound on the line uses only the prescribed first and
+second moments and applies to all stationary realizations.
+
+Fix $d\ge 1$. Put $K=B_d(0,1)$, the closed unit ball in $\R^d$,
+$J=\ind_K$ and $V_d=|K|$. A realization at intensity $\rho>0$ is a
+stationary simple point process $\xi$ on $\R^d$ with
+\begin{equation}\label{eq:step}
+ \E\xi(dx)=\rho\,dx,\qquad
+ \alpha^{(2)}(dx\,dy)=\rho^2\ind_{\{|x-y|>1\}}\,dx\,dy .
+\end{equation}
+Here $\alpha^{(2)}$ counts ordered pairs of distinct points in
+expectation. Equation~\eqref{eq:step} specifies an absolutely
+continuous factorial measure including at contact, and the
+realization may have any higher moments consistent with it. Write
+\[
+ \eta=\rho V_d,\qquad \phi=2^{-d}\eta,\qquad
+ \eta_d^*=\sup\{\rho V_d:\text{the step law is realizable at }\rho\}.
+\]
+Thus $\phi$ is the packing fraction for balls of diameter one. On the
+line $V_1=2$, $\phi=\rho$ and $\rho_*=\eta_1^*/2$.
+Independent thinning realizes every lower positive intensity. For a cube $W$,
+\[
+ \operatorname{Var}\xi(W)=\rho |W|-\rho^2\int_K |W\cap(W-h)|\,dh .
+\]
+Dividing by $|W|$ and taking growing cubes gives $\eta_d^*\le1$ by
+dominated convergence.
+
+\subsection{Construction and comparison}
+
+Define the overlap average
+\[
+ A_d=V_d^{-2}\int_K(J*J)(h)\,dh ,
+\]
+where $*$ denotes Lebesgue convolution. This is the probability that
+two independent uniform points of $K$ have distance at most one.
+It lies strictly between zero and one. For $0<H\le1$ let
+$T=-\log(1-H)$, with $T=\infty$ at $H=1$, and put
+\begin{equation}\label{eq:m}
+ m=m(H)=\frac{1/2-2e^{-T}+(3/2+T)e^{-2T}}{H^2},\qquad
+ R(m,A)=\frac{2(1-m)}{1+\sqrt{1-4Am(1-m)}} .
+\end{equation}
+All endpoint values use continuous limits, in particular $m(0)=0$.
+
+\begin{theorem}[Construction]\label{thm:lower}
+Suppose $0<H,r\le1$. If
+\begin{equation}\label{eq:budget}
+ r+m(H)(1-A_dr^2)\le1 ,
+\end{equation}
+then \eqref{eq:step} has an isotropic realization with $\eta=Hr$.
+One can take $r=R(m(H),A_d)$. In particular,
+\[
+ \eta_d^*\ge0.52536\quad(d\ge1),\qquad
+ \eta_2^*\ge0.63358,\qquad \eta_3^*\ge0.60371 .
+\]
+\end{theorem}
+
+For the comparison, let $p_{d,s}$ be the probability that $s$ independent
+uniform points of $K$ have all mutual distances greater than one,
+$p_{d,0}=p_{d,1}=1$ and $q_d=p_{d,2}=1-A_d$. The optimized criterion of
+Fern\'andez, Procacci and Scoppola \cite[eqs.~(8)--(11)]{FPS07} is
+\begin{equation}\label{eq:fps}
+ C_d(a)=\sum_{s\ge0}p_{d,s}\frac{a^s}{s!},\qquad
+ L_d^{\FPS}=\max_{a>0}\frac{a}{C_d(a)} .
+\end{equation}
+The maximum exists since the ratio vanishes at both ends.
+
+\begin{proposition}[Comparison of sufficient criteria]\label{prop:fps}
+For all $d\ge2$,
+\[
+ L_d^{\FPS}\le\frac{1}{1+\sqrt{2q_d}}
+ \le\frac{1}{1+\sqrt{3\sqrt3/(2\pi)}}<0.524<0.52536 .
+\]
+Moreover $L_d^{\FPS}\to 1/e$.
+\end{proposition}
+
+\subsection{Optimum for independent Poisson blocking}
+
+To define the class $\clM_d$, start with proposals
+of a Poisson process of intensity $dx\,dt$ on $\R^d\times[0,\infty)$.
+Fix a measurable even integrable function $b:\R^d\to[0,1]$ and a
+measurable function $p:[0,\infty)\to[0,1]$. Each earlier proposal blocks
+each later one independently with probability $b(h)$ at spatial displacement
+$h$. A proposal at time $t$ survives if it has no blocker and passes a
+separate independent test with probability $p(t)$. Every earlier proposal
+participates, including those that fail their own tests. The kernel
+is fixed in time. Project survivors to space, retaining models of finite
+positive intensity. Write
+\[
+ U_d=\sup\{\rho V_d:\clM_d\text{ realizes the step law at }\rho\},
+ \quad P_d=\max_{0\le H\le1} H R(m(H),A_d),\quad
+ \kappa=\frac{4}{3\sqrt3}.
+\]
+
+\begin{theorem}[Optimal asymptotics in $\clM_d$]\label{thm:model}
+The restricted optimum satisfies
+\[
+ P_d\le U_d\le P_d+\frac{7\kappa^d}{8(1-A_d)},\qquad
+ U_d\le A_d+(1-A_d)e^{-1/2}.
+\]
+Let $x_0$ be the unique root in $(0,1)$ of
+$1-x^2+2x(2-x)\log x=0$, and write $H_0=1-x_0$, $m_0=m(H_0)$
+and $c_*=H_0(1-m_0)$. As $d\to\infty$,
+\begin{align*}
+ U_d&=c_*+H_0m_0(1-m_0)^2 A_d+O(\kappa^d),\\
+ A_d&\sim \frac{3\sqrt3}{\sqrt{2\pi d}}\left(\frac{\sqrt3}{2}\right)^d,
+ \qquad 0.5253752166<c_*<0.5253752167 .
+\end{align*}
+\end{theorem}
+
+Every admissible model in $\clM_d$ realizes the step law, so
+$U_d\le\eta_d^*$.
+
+\subsection{Unrestricted upper bound in dimension one}
+
+\begin{theorem}[Uniform obstruction on the line]\label{thm:line}
+Put
+\[
+ P(\delta)=73150\delta^2+14020\delta-50,\qquad
+ \delta_*=\frac{100}{14020+\sqrt{14020^2+4\cdot73150\cdot50}} .
+\]
+Over all stationary simple point processes satisfying \eqref{eq:step},
+\[
+ \rho_*\le\frac{1-\delta_*}{2}<0.498248833196225,\qquad
+ \eta_1^*\le 1-\delta_*<0.99649766639245 .
+\]
+For every $N\ge66$, any law on $N$ consecutive bins of width $1/3$
+with the first and second moments in \eqref{eq:bins} must obey
+\begin{equation}\label{eq:finite}
+ N P(\delta)+21630(1-\delta)^2\ge0,\qquad \delta=1-2\rho .
+\end{equation}
+\end{theorem}
+
+\subsection{Relation to earlier work}
+
+\paragraph{Sufficient conditions.}
+The product prescription for higher correlations goes back to
+Ambartzumian and Sukiasian \cite{AS91}. The general condition of
+Kuna, Lebowitz and Speer \cite[Theorem~3.1]{KLS07} gives
+$\eta\le 1/e$ for the hard-core step, the scale also obtained for
+a repulsive hard core by Frommer \cite[eq.~(2.21) and Theorem~3.1]{F25}.
+Kuna, Lebowitz and Speer discuss a fixed-dimensional improvement
+in Appendix~A after (A.2). In the notation of \eqref{eq:fps},
+$C_d(1)\le e-A_d/2<e$. Fern\'andez, Procacci and Scoppola
+\cite{FPS07} report the two-dimensional estimate $0.5107$
+using Monte Carlo coefficients. Fern\'andez and Nguyen Tong Xuan
+\cite[Application~3.10 in the preprint]{FN20} also use the
+geometry in this criterion. Proposition~\ref{prop:fps} bounds
+the optimized sufficient criterion with the exact coefficients.
+
+For $\rho V_d<L_d^{\FPS}$, the absolutely convergent series of
+\cite{FPS07} for the logarithm of the hard-sphere partition function
+$Z_\Lambda$ agrees with it near zero after exponentiation, and
+therefore throughout a disc containing $-\rho$. The series has
+real coefficients, giving $Z_\Lambda(-\rho)>0$. Restricting the
+integrations gives the same estimate for bounded Borel regions.
+The continuum criterion of Hofer-Temmel
+\cite[Theorem~3 in the 2016 preprint]{HT16} then supplies Shearer's
+process. Its factorial moment formula gives \eqref{eq:step}, and
+uniqueness for the intensity measure gives stationarity.
+
+\paragraph{Poisson blocking.}
+Torquato and Stillinger \cite{TS06} computed the shared-blocking
+contribution for ghost random sequential addition. With $b=J$
+and $p\equiv1$, the saturated model has $\eta=1$ and
+$g_2(h)=2/(2-(J*J)(h)/V_d)$ for $1<|h|<2$. Teichmann,
+Ballani and van den Boogaart \cite{TB13} derived moment formulas
+for distance-dependent Mat\'ern deletion. We use the shared-blocking
+term in an inverse equation and solve for the deletion kernel so
+that $g_2(h)=1$ for every separation outside the core.
+
+\paragraph{The line.}
+The renewal and Shearer settings have the threshold $\rho=1/e$
+\cite{CL04,HT15}. Kuna, Lebowitz and Speer
+\cite[Appendix~A]{KLS07} report a construction from
+\cite{CKLS06} attaining $\rho=0.395$ or $\eta=0.790$. Wang,
+Stillinger and Torquato \cite{WST22} report a numerical fit at
+$\phi=0.49$ with error $E=0.040$ and numerical evidence up to
+$2^{-d}$ in dimensions two and three. Kuna, Lebowitz and Speer
+\cite[Appendix~A, after (A.8)]{KLS07} already outline the strict
+bound $\rho_*<1/2$ via binning and phase constraints. Their
+general hard-core criterion \cite[Theorem~3.4]{KLS11} uses
+nonnegative quadratic functionals. Theorem~\ref{thm:line} supplies
+an explicit functional, evaluates it on finite intervals including
+the cyclic seam, and quantifies the intensity gap.
+
+\section{A fixed integral budget for independent blocking}\label{sec:lower}
+
+The pair survival probability factors into direct blocking and a
+term depending on overlap of the two sets of potential blockers.
+We derive that term for general kernels, then solve for a kernel
+at a prescribed budget.
+
+\subsection{Two inserted proposals}
+
+Write $L=\int_{\R^d}b$ and $C=b*b$. Conditional on the proposals, one
+can enumerate them in bounded boxes and attach independent uniforms to
+the countable set of proposals and pairs. The product law is independent
+of the enumeration. The expected number of successful blockers of a
+proposal inserted at time $t$ is $tL<\infty$. Times and spatial locations
+are almost surely distinct by diffuseness and countable exhaustion.
+Translation invariance follows from the conditional rules, and a radial
+kernel gives isotropy. Finite local expectation below ensures local
+finiteness of the projection.
+
+For one insertion, independent thinning gives survival probability
+$p(t)e^{-Lt}$. For two insertions at $(x,s),(y,t)$ with distinct times,
+the direct test contributes $1-b(x-y)$. The probability that a further
+proposal $(w,u)$ blocks neither is
+\[
+ (1-\ind_{\{u<s\}} b(x-w))(1-\ind_{\{u<t\}} b(y-w)).
+\]
+The integral of one minus this expression in $(w,u)$ equals
+$(s+t)L-\min(s,t)C(x-y)$ by evenness. Applying the Poisson product
+formula and then the one- and two-point Mecke formulas gives
+\begin{align}
+ \rho&=\int_0^\infty p(t)e^{-Lt}\,dt,\label{eq:one}\\
+ \rho^2g_2(h)&=(1-b(h))\int_0^\infty\!\!\int_0^\infty
+ p(s)p(t)e^{-L(s+t)+\min(s,t)C(h)}\,ds\,dt .\label{eq:two}
+\end{align}
+These identities hold against bounded window tests, so they specify
+the entire second factorial measure.
+
+\subsection{A time estimate}
+
+For $H,T$ as in \eqref{eq:m}, let $S,U$ be independent with density
+$H^{-1}e^{-s}\ind_{[0,T]}(s)$ and let $M=\min(S,U)$. Define
+\[
+ D_T(z)=\E e^{zM},\qquad F_T(z)=1-D_T(z)^{-1}\quad(0\le z\le1).
+\]
+
+\begin{lemma}\label{lem:time}
+We have $\E M=m(H)\in(0,1/2]$. The function $F_T$ is continuous
+and increasing with $0\le F_T(z)\le m(H)z$.
+\end{lemma}
+\begin{proof}
+Set $x=e^{-T}$. Integrating the tail
+$L_M(t)=((e^{-t}-x)_+/H)^2$ gives \eqref{eq:m}.
+Truncation makes $S$ stochastically smaller than an exponential variable
+of mean one. Consequently $L_M(t)\le e^{-2t}$, giving $m\le1/2$ and
+integrability of $e^M$. For $t+s<T$, set $a=e^{-t}$ and $b'=e^{-s}$.
+Then
+\[
+ (a-x)(b'-x)-(ab'-x)(1-x)=x(1-a)(1-b')\ge0.
+\]
+Thus $L_M(t+s)\le L_M(t)L_M(s)$, also when $t+s\ge T$.
+It follows that $\int_t^\infty L_M(u)\,du\le mL_M(t)$. For $j\ge1$
+Tonelli's theorem gives
+\[
+ \E M^{j+1}=j(j+1)\int_0^\infty t^{j-1}\int_t^\infty L_M(u)\,du\,dt
+ \le (j+1)m\,\E M^j .
+\]
+Induction yields $\E M^j\le j!m^j$. Summing the exponential series
+gives $1\le D_T(z)\le(1-mz)^{-1}$. Continuity follows by domination
+by $e^M$, and monotonicity is immediate.
+\end{proof}
+
+\subsection{The inverse equation}
+
+The budget in \eqref{eq:budget} bounds the mass of every iterate.
+Fix $B=V_d/r$ throughout the iteration
+\begin{equation}\label{eq:iter}
+ b_0=J,\qquad b_{j+1}=J+(1-J)F_T((b_j*b_j)/B).
+\end{equation}
+Write $X_j=\int b_j$. As long as $0\le b_j\le1$, $b_j\ge J$ and
+$X_j\le B$, the convolution lies in $[0,B]$ and the new kernel lies
+in $[J,1]$. Using $\int b_j*b_j=X_j^2$ and
+$\int_K b_j*b_j\ge A_d V_d^2$ in Lemma~\ref{lem:time} gives
+\begin{equation}\label{eq:mass}
+ X_{j+1}\le V_d+\frac mB(X_j^2-A_d V_d^2)
+ \le B\big[r+m(1-A_dr^2)\big].
+\end{equation}
+Since $X_0=V_d$, condition \eqref{eq:budget} suffices at all steps.
+Also $b_1\ge b_0$, and the update preserves order. Monotone convergence,
+including inside each convolution, now gives a radial measurable
+kernel $b=\lim b_j$ satisfying
+\begin{equation}\label{eq:fixed}
+ L=\int b\le B,\qquad b=J+(1-J)F_T((b*b)/B).
+\end{equation}
+More generally, these conclusions hold whenever every iterate has
+mass at most $B$. Starting at $J$ selects the least solution by comparison.
+
+Use the independent pass probability
+$p(t)=\ind_{\{Bt\le T\}}\exp(-(B-L)t)$. Its values lie in $[0,1]$.
+Equations \eqref{eq:one} and \eqref{eq:two}, after rescaling both times
+by $B$, give
+\[
+ \rho=H/B,\qquad g_2(h)=(1-b(h))D_T(C(h)/B).
+\]
+The right-hand side vanishes on $K$ and equals one off $K$ by
+\eqref{eq:fixed}. Each proposed pair at distance at most one is subject to
+certain blocking of the later member. This constructs a single process
+on all of space. The left side of \eqref{eq:budget} increases strictly
+in $r\in[0,1]$ since $2mA_d<1$. Its values straddle one and the equality
+root is the expression $R$ in \eqref{eq:m}.
+
+\subsection{Geometry and rational certificates}\label{sec:geometry}
+
+Two spherical caps give the overlap fraction at distance $s$ as
+\begin{equation}\label{eq:caps}
+ \alpha_d(s)=\frac{2V_{d-1}}{V_d}
+ \int_{s/2}^1(1-t^2)^{(d-1)/2}\,dt,\qquad
+ A_d=d\int_0^1s^{d-1}\alpha_d(s)\,ds ,
+\end{equation}
+where $0\le s\le2$ and $V_0=1$. In dimension two,
+$\alpha_2'(s)=-\sqrt{4-s^2}/\pi$ and
+$\alpha_2(1)=2/3-\sqrt3/(2\pi)$. Integrating by parts and setting
+$s=2\sin u$ gives
+$\int_0^1s^2\sqrt{4-s^2}\,ds=\pi/3-\sqrt3/4$.
+In dimension three, $\alpha_3(s)=1-3s/4+s^3/16$. Hence
+\[
+ A_2=1-\frac{3\sqrt3}{4\pi},\qquad A_3=\frac{15}{32}.
+\]
+Take $T=\log k$, so $H=(k-1)/k$ and
+$m=(k^2-4k+3+2\log k)/(2(k-1)^2)$. In Table~\ref{tab:budget}
+$r=\eta/H$. Replacing $\log k$ by its upper bound and $A_d$ by its
+lower bound decreases the slack $1-r-m(1-A_dr^2)$.
+\begin{table}[ht]
+\centering\small
+\caption{Rational inputs to the blocking construction. Each displayed slack
+is a strict lower bound.}\label{tab:budget}
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+Dimension & $k$ & Upper bound on $\log k$ & Lower bound on $A_d$ & $\eta$ & Slack \\
+\midrule
+All & 8 & 2.079441542 & 0 & 0.52536 & $8.1\cdot10^{-6}$\\
+2 & 10 & 2.302585094 & 0.58650 & 0.63358 & $3.5\cdot10^{-6}$\\
+3 & 9 & 2.197224578 & $15/32$ & 0.60371 & $1.7\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $u=(k-1)/(k+1)$, integrate the geometric series to obtain
+\begin{equation}\label{eq:log}
+ 0<\log k-2\sum_{j=0}^{n-1}\frac{u^{2j+1}}{2j+1}
+ \le\frac{2u^{2n+1}}{(2n+1)(1-u^2)} .
+\end{equation}
+Use $n=48$. Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, with respectively 20 and 19
+terms of the alternating series, gives $\pi>3.1415926$.
+Squaring yields $16\pi^2(1-0.58650)^2>27$, as required.
+These rational comparisons complete Theorem~\ref{thm:lower}.
+
+\section{The optimized cluster criterion}
+
+The two-point coefficient controls the maximum in every dimension,
+and the full coefficient sequence controls its limit.
+
+\begin{proof}[Proof of Proposition~\ref{prop:fps}]
+Discard all terms of degree at least three in $C_d$. Maximizing the
+resulting ratio at $a=\sqrt{2/q_d}$ gives
+\[
+ L_d^{\FPS}\le\max_{a>0}\frac{a}{1+a+q_da^2/2}
+             =\frac1{1+\sqrt{2q_d}} .
+\]
+To compare dimensions, let $Z_d$ be uniform in $K$. By \eqref{eq:caps},
+$\alpha_d(s)=\Prob(|Z_{d,1}|\ge s/2)$. The density of $|Z_{d,1}|$
+on $[0,1]$ is proportional to $(1-t^2)^{(d-1)/2}$. The ratio of the
+densities in dimensions $d+1$ and $d$ decreases, so their difference
+changes sign once from positive to negative. Hence $\alpha_d(s)$
+decreases with $d$. The radius of an independent first point has the
+law of $Y^{1/d}$ for $Y$ uniform on $[0,1]$, increasing with $d$.
+As $\alpha_d$ decreases with its argument, $A_d=\E\alpha_d(Y^{1/d})$
+is nonincreasing. Thus $q_d\ge q_2=3\sqrt3/(4\pi)$ for $d\ge2$.
+Using $\pi<22/7$ and $\sqrt3>1.73$ gives
+$2q_2>2\cdot3633/8800>(1/0.524-1)^2$.
+
+Finally $A_d\to0$ since $Y^{1/d}\to1$ almost surely and
+$\E |Z_{d,1}|^2\le1/d$ by symmetry. The union bound gives
+$1-\binom{s}{2}A_d\le p_{d,s}\le1$. Thus $C_d(a)\to e^a$ uniformly
+on bounded positive intervals by the exponential series. The quadratic
+lower bound for $C_d$ makes $a/C_d(a)$ uniformly small at infinity,
+and $a/C_d(a)\le a$ controls zero. Since $1/C_d(1)\ge1/e$, a single
+compact interval contains the maximizers for $d\ge2$.
+The limiting maximum is $\max_{a>0}ae^{-a}=1/e$.
+\end{proof}
+
+\section{Optimization within the independent blocking class}\label{sec:optimal}
+
+The earliest admissible acceptance times give a feasible kernel
+at any intensity realized in the class. This reduces the class
+optimum to the feasibility of the budgeted iteration and permits
+comparison with the explicit budget in Theorem~\ref{thm:lower}.
+
+\subsection{The earliest admissible times}
+
+Let $\mathcal D_d$ be the set of $(H,r)\in(0,1]^2$ for which every
+iterate of \eqref{eq:iter} has mass at most $B=V_d/r$. Stop the test
+at its first failure. We claim that
+\begin{equation}\label{eq:criterion}
+ U_d=\sup_{(H,r)\in\mathcal D_d} Hr .
+\end{equation}
+For any pair passing every step, the construction following
+\eqref{eq:mass} applies. At fixed $H$, decreasing $r$ increases
+the denominator $B$ and decreases the iterates by order comparison.
+
+Conversely, consider any realization in $\clM_d$ with kernel $b^\circ$
+and set $B=\int b^\circ$. At $B=0$ independent thinning gives a Poisson
+process, impossible at positive intensity. For $B>0$ the integral in
+\eqref{eq:two} is positive, since the contribution without the overlap
+term is $\rho^2$. Thus $b^\circ=1$ almost everywhere on $K$ and $B\ge V_d$.
+Set $r=V_d/B$ and
+\[
+ H=\int_0^\infty e^{-s}p(s/B)\,ds,\qquad
+ f(s)=H^{-1}e^{-s}p(s/B).
+\]
+By \eqref{eq:one}, $0<H\le1$ and $\eta=Hr$. A variable of density $f$
+has distribution function at most $\min(1,(1-e^{-s})/H)$ at $s\ge0$.
+The truncated exponential of Lemma~\ref{lem:time} attains this upper
+envelope, so it is stochastically earliest. Taking the minimum of two
+independent draws preserves this order. Its moment generating function
+under $f$, denoted $D^\circ$, dominates $D_T$ and is finite on $[0,1]$ by
+the tail bound $H^{-2}e^{-2s}$ for the minimum. With
+$z=(b^\circ*b^\circ)/B$, formula \eqref{eq:two} outside $K$ reads
+\begin{equation}\label{eq:early}
+ b^\circ=1-1/D^\circ(z)\ge F_T(z) .
+\end{equation}
+Therefore $b_j\le b^\circ$ almost everywhere by induction. This proves
+\eqref{eq:criterion}. In particular we may work with the least solution
+of \eqref{eq:fixed}, whose mass can fall below $B$.
+
+\subsection{A strict upper bound in each dimension}
+
+Jensen's inequality and concavity give
+$F_T(z)\ge1-e^{-mz}\ge(1-e^{-m})z$ for $z\in[0,1]$.
+For the original kernel we have
+\[
+ \int_K (b^\circ*b^\circ)\le A_d B^2 .
+\]
+Indeed, the Riesz rearrangement inequality permits replacement of both
+factors by their symmetric decreasing rearrangements. With one factor
+fixed, the weight multiplying the other is its convolution with $J$,
+which is radial decreasing by integration over ball superlevel sets.
+For this weight a function bounded by one with mass $B$ maximizes the
+integral by filling the centered ball of volume $B$ first. Do so for each
+factor successively. Enlarge the domain of integration to that same
+ball and rescale to get the displayed bound.
+
+Integration of \eqref{eq:early} off $K$ now gives
+$1-r\ge(1-e^{-m})(1-A_d)$. To maximize the resulting bound on $Hr$,
+write $S$ for the truncated exponential. Differentiating
+$m=\int_0^T[1-(1-e^{-s})/H]^2\,ds$ at $0<H<1$ yields
+$Hm'=2(\E S-m)$, since the boundary term vanishes. The calculation
+in Lemma~\ref{lem:time} also gives
+$\Prob(S>2s)\le\Prob(S>s)^2$. Hence $\E S\le2m$ and $Hm'\le2m\le1$.
+Thus $H e^{-m}$ is nondecreasing. Taking $H=1$ gives the second
+upper bound of Theorem~\ref{thm:model}.
+
+\subsection{The geometric error}
+
+Theorem~\ref{thm:lower} gives $P_d\le U_d$. To obtain the matching
+estimate take any $(H,r)\in\mathcal D_d$ and its least solution $b$.
+Write $\ell=L/B\le1$, $g=b-J$ and $C=b*b$. The bound
+$0\le g\le mC/B$ follows from Lemma~\ref{lem:time}.
+The sharp Young inequality \cite{BL76} with exponents $4/3,4/3,2$
+gives, for $0\le u\le1$ integrable,
+\[
+ \|u*u\|_2^2\le\kappa^d\|u\|_{4/3}^4
+ \le\kappa^d\left(\int u\right)^3 .
+\]
+Indeed, with $C_p=p^{1/(2p)}(p')^{-1/(2p')}$ for conjugate $p,p'$,
+the squared convolution constant is $C_{4/3}^{4d}=\kappa^d$.
+Consequently
+\[
+ \|C\|_2^2\le\kappa^d B^3,\qquad
+ \|J*J\|_2^2\le\kappa^d V_d^3,\qquad
+ \|g\|_2^2\le m^2\kappa^d B .
+\]
+Using evenness, Fubini's theorem and Cauchy--Schwarz yields
+\begin{align*}
+ \int_K C
+ &=A_d V_d^2+2\int_{\R^d}(J*J)g+\int_K g*g\\
+ &\le A_d V_d^2+2\|J*J\|_2\|g\|_2+V_d\|g\|_2^2\\
+ &\le A_d V_d^2+(2m+m^2)\kappa^d B^2 .
+\end{align*}
+Since $D_T(z)\ge1+mz$, we also have
+$F_T(z)\ge mz/(1+mz)\ge mz-m^2z^2$. Integrate \eqref{eq:fixed}
+off $K$ and use $\int C=L^2$ to obtain
+\[
+ \ell\ge r+\frac m{B^2}\left(L^2-\int_K C\right)
+           -\frac{m^2}{B^3}\|C\|_2^2
+ \ge r+m(\ell^2-A_dr^2)-(3m^2+m^3)\kappa^d .
+\]
+The function $\ell-m\ell^2$ is increasing on $[0,1]$, and
+$3m^2+m^3\le7/8$. Rearranging gives
+$r-mA_dr^2\le1-m+7\kappa^d/8$. The left side has derivative
+at least $1-A_d$ in $r$. Comparing to the equality root
+$R(m,A_d)$ in \eqref{eq:budget}, multiplying by $H$ and using
+\eqref{eq:criterion} proves the required estimate for $U_d-P_d$.
+
+\subsection{The limiting optimizer and first correction}
+
+At $A=0$ write $x=1-H$. By direct differentiation,
+\begin{align*}
+ G(x)&=H(1-m(H))=\frac{1+x}{2}+\frac{x^2\log x}{1-x},\\
+ N(x)&=2(1-x)^2G'(x)=1-x^2+2x(2-x)\log x,\\
+ N'(x)&=4(1-x)(1+\log x).
+\end{align*}
+The function $N$ decreases from $1$ to a negative minimum at $e^{-1}$
+and then increases to zero. The unique interior root $x_0$ gives a
+strict global maximum with $G''(x_0)<0$. For a rational check, start
+with $[127/1000,16/125]$, where $N$ has opposite signs. Bisect 33
+times, bounding $-\log x$ by \eqref{eq:log} with $k=1/x$ and $n=96$.
+For the final bracket $[a,b]$ bound $G(x_0)$ below by
+$(1+a)/2-b^2\log(1/a)/(1-b)$ and above by
+$(1+b)/2-a^2\log(1/b)/(1-a)$. This gives the interval for $c_*$.
+
+Changing the order of integration in \eqref{eq:caps} gives
+\[
+ A_d=\frac{2V_{d-1}}{V_d}\left[
+ \int_0^{1/2}(2t)^d(1-t^2)^{(d-1)/2}\,dt+
+ \int_{1/2}^1(1-t^2)^{(d-1)/2}\,dt\right].
+\]
+Both integrands have form $f(t)^d(1-t^2)^{-1/2}$, where
+$f(t)=2t\sqrt{1-t^2}$ on the first interval and
+$f(t)=\sqrt{1-t^2}$ on the second. Each branch is monotone, with
+maximum $\sqrt3/2$ at the common endpoint. The one-sided logarithmic
+derivatives there are $4/3$ and $-2/3$. Substitute
+$y=f(t)/f(1/2)$ in each integral. After removing $(\sqrt3/2)^d$
+one obtains $\int_0^1 y^d w(y)\,dy$ with
+$w(y)=(1-t^2)^{-1/2}|dt/dy|$ integrable and continuous at one.
+It is asymptotic to $w(1)/d$, as the contribution away from one
+decays exponentially and $(d+1)y^d$ integrates to one.
+The two endpoint weights sum to
+$(2/\sqrt3)(3/4+3/2)=3\sqrt3/2$.
+Using $V_d=\pi^{d/2}/\Gamma(1+d/2)$ and Stirling's formula gives the
+asymptotic for $A_d$ in Theorem~\ref{thm:model}.
+
+Finally, uniformly in $0\le m\le1/2$,
+$R(m,A)=1-m+A m(1-m)^2+O(A^2)$ near $A=0$.
+Uniform convergence and uniqueness at zero force every maximizer of
+$H R(m(H),A)$ near $H_0$ for small $A$. The nonzero second derivative
+and the implicit function theorem give a unique local branch
+$H(A)=H_0+O(A)$. The derivative of the unperturbed objective vanishes
+there at $A=0$, so the linear correction to its maximum is
+$A H_0m_0(1-m_0)^2$. Since $A_d^2=O((3/4)^d/d)$ and
+$3/4<\kappa<\sqrt3/2$, our estimate for $U_d-P_d$ completes
+Theorem~\ref{thm:model}.
+
+\section{An integer quadratic obstruction on the line}\label{sec:line}
+
+Bin counts give a binary word with explicitly prescribed first and
+second moments. We prove a pointwise quadratic inequality on its
+cyclic extension and evaluate the expectation under the ordinary
+bin moments. The seam contributes an explicit finite-size term,
+and division by the interval length gives the unrestricted bound.
+
+\subsection{Binning and the quadratic functional}
+
+Take $I_i=[i/3,(i+1)/3)$ and $X_i=\xi(I_i)$. The within-bin second
+factorial moment vanishes, so every $X_i$ is a bit almost surely.
+Put $p=\rho/3$ in this section and write $\delta=1-6p=1-2\rho$.
+By integration over two bins, as in \cite[eq.~(A.8)]{KLS07},
+\begin{equation}\label{eq:bins}
+ \E X_i=p,\qquad \E X_iX_{i+h}=c_h=
+ \begin{cases}
+  0& h=1,2,\\
+  p^2/2& h=3,\\
+  p^2& h>3 .
+ \end{cases}
+\end{equation}
+At lag three exactly half the rectangle satisfies the distance constraint.
+For a finite interval we use only \eqref{eq:bins} for indices in the
+interval. No stationarity of its extension is required.
+
+Let $N\ge66$ and let $x$ be any binary word of length $N$. For the
+deterministic inequality read indices modulo $N$.
+Define $\gamma_h=\cos(\pi h/2)$, and for $1\le k\le10$ put
+\[
+ L_k=6k+3,\qquad a_k=21-2k,\qquad w_k=(-1)^k a_k,\qquad
+ Q_k(v)=(v-k)(v-k-1).
+\]
+Define window counts and signed pair sums by
+\[
+ M_{i,k}=\sum_{h=0}^{L_k-1}x_{i+h},\qquad
+ B_{i,k}=x_i\sum_{h=1}^{L_k-1}\gamma_h x_{i+h}.
+\]
+
+\begin{lemma}\label{lem:word}
+For every binary word, including those violating the hard core,
+\begin{equation}\label{eq:word}
+ \clF_N(x)=\sum_{i=0}^{N-1}\left[10x_i+\sum_{k=1}^{10}
+  \big(2w_k B_{i,k}+a_k Q_k(M_{i,k})\big)\right]\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a nonempty occupied set extend the word periodically in both
+directions. At each occupied origin $i$, let $y_{i,j}$ be the forward
+distance in bins to the $j$th occupied successor, with $y_{i,0}=0$.
+Successors can cross several periods. Set
+\[
+ z_{i,j}=(-1)^j\mathrm i^{\,y_{i,j}}\quad(0\le j\le10),\qquad
+ A_{i,k}=\sum_{j=1}^k\gamma_{y_{i,j}},\qquad
+ R_j=\sum_{i:x_i=1}\gamma_{y_{i,j}},
+\]
+where $\mathrm i^2=-1$. Set $A_{i,k}=0$ at empty origins.
+The sum of eleven fourth roots of unity has integer real and imaginary
+parts whose sum is odd. Its squared modulus is therefore at least one.
+For $0\le a<b\le10$, taking the $a$th successor permutes occupied
+origins modulo the period, even with only one occupied site. Distances
+on the extended line thus give
+\[
+ \sum_{i:x_i=1}\Re(\overline{z_{i,a}}z_{i,b})=(-1)^{b-a}R_{b-a}.
+\]
+Expanding the squared modulus minus one and summing over occupied
+origins yields
+\begin{equation}\label{eq:rank}
+ 0\le10\sum_i x_i+2\sum_{j=1}^{10}(-1)^j(11-j)R_j
+ =10\sum_i x_i+2\sum_{k=1}^{10}w_k\sum_i A_{i,k},
+\end{equation}
+where $\sum_{k=j}^{10}w_k=(-1)^j(11-j)$ by telescoping.
+
+To replace successor ranks by spatial windows, write
+$t=\sum_{h=1}^{L_k-1}x_{i+h}$ and $e=x_{i+L_k}$ at an occupied origin.
+The spatial sum takes the first $t$ successors. If $t>k$ it includes
+$t-k$ extra terms, each of absolute value at most one. If $t<k$ it
+misses $k-t$ terms, but when $e=1$ the first missing term vanishes
+because $L_k$ is odd. Thus
+\[
+ |A_{i,k}-B_{i,k}|\le(M_{i,k}-k-1)_++(k-M_{i+1,k})_+ .
+\]
+This also holds at empty origins. Summing around the cycle removes
+the shift by one in the deficit term. For every integer $v$,
+\[
+ 2[(v-k-1)_++(k-v)_+]\le Q_k(v),
+\]
+since at distance $s$ from $\{k,k+1\}$ the right side is $s(s+1)$.
+Hence $2|\sum_i(A_{i,k}-B_{i,k})|\le\sum_i Q_k(M_{i,k})$.
+With $|w_k|=a_k$ this bounds the right side of \eqref{eq:rank}
+from above by $\clF_N$. The all-zero word gives the inequality directly.
+\end{proof}
+
+\subsection{Evaluating the certificate and its boundary terms}
+
+For a window that stays in the interval, \eqref{eq:bins} gives
+$\E B_{i,k}=p^2\ind_{\{k\ {\rm odd}\}}$: the cosine at lag three
+vanishes, and the $3k$ even lags from $4$ to $6k+2$ have alternating
+signs starting with a positive one. Also
+\[
+ \E M_{i,k}(M_{i,k}-1)=
+ 2\sum_{h=1}^{L_k-1}(L_k-h)c_h=(L_k-3)^2 p^2.
+\]
+The lag-three term is $(L_k-3)p^2$, and larger lags contribute
+$(L_k-4)(L_k-3)p^2$. As $\E M_{i,k}=L_kp$, substitution gives
+$\E Q_k(M_{i,k})=k\delta+k^2\delta^2$. Using
+$\sum_{k\ {\rm odd}} w_k=-55$, $\sum k a_k=385$ and
+$\sum k^2 a_k=2035$, the expectation per origin before boundary
+correction is
+\[
+ 10p-110p^2+385\delta+2035\delta^2=P(\delta)/36 .
+\]
+
+The quadratic test treats the word cyclically, whereas \eqref{eq:bins}
+uses ordinary distances. To account for the difference, expand
+\eqref{eq:word} using $x_i^2=x_i$. With $v_h$ denoting the coefficient of
+the oriented cyclic lag $h$, one finds
+\begin{align}
+ \clF_N(x)&=2420N-26720\sum_i x_i+
+ \sum_{h=1}^{62}v_h\sum_{i=0}^{N-1}x_i x_{(i+h)\bmod N},\label{eq:lags}\\
+ v_h&=2\sum_{k:L_k>h}a_k\big(L_k-h+(-1)^k\gamma_h\big).\nonumber
+\end{align}
+Indeed the constant is $N\sum_k a_k k(k+1)$, the linear coefficient
+is $10-2\sum_k k a_k L_k$, and a given ordered lag in a count square
+is covered by $L_k-h$ overlapping windows. Of the $N$ pairs at lag $h$,
+exactly $h$ cross the seam and have ordinary separation $N-h\ge4$.
+The total correction under \eqref{eq:bins} is therefore
+\[
+ \sum_{h=1}^{62}h v_h(p^2-c_h)
+ =\big(5020+2\cdot4840+\tfrac32\cdot4620\big)p^2
+ =21630p^2 .
+\]
+Consequently every finite law with \eqref{eq:bins} must satisfy
+\[
+ 0\le36\E\clF_N=NP(\delta)+21630(1-\delta)^2 .
+\]
+At $\rho=1/2$ this gives $36\E\clF_{512}=-3970$, so the putative
+expectation of the integer polynomial is $-1985/18$. Already
+$N=433$ gives $-20/36$ for its expectation. Either value contradicts
+Lemma~\ref{lem:word}.
+
+Finally, a full-line process has $\delta\ge0$ by the cube variance
+bound. Divide \eqref{eq:finite} by $N$ and let $N\to\infty$ to get
+$P(\delta)\ge0$. This polynomial increases strictly on the nonnegative
+axis and $P(0)<0$. Its positive root is $\delta_*$.
+Integer substitution gives
+$0.00350233360755<\delta_*<0.00350233360756$.
+The resulting upper bound holds uniformly over all realizations and
+thus for the supremum. This proves Theorem~\ref{thm:line}.
+
+\section{Formalization and reproducibility}
+
+Lean 4.19.0 with Mathlib4 v4.19.0 checks
+Theorems~\ref{thm:lower}, \ref{thm:model} and \ref{thm:line}, and
+Proposition~\ref{prop:fps}. The construction formalizes the
+time-marked Poisson proposals, independent labels and the surviving
+point measure, including the intensity and the full second factorial
+measure. The class optimization formalizes both directions of
+\eqref{eq:criterion}. Its formal energy estimate uses ball fillings
+and squared ball-cap integrals to obtain the error bound in
+Theorem~\ref{thm:model}. The finite-window proof uses the stated
+moments of bin counts, including the coefficient $21630$ and
+the limit yielding $\delta_*$.
+
+The repository records each Lean declaration and its dependencies.
+The audited declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The Python checks regenerate the rational budget comparisons,
+the root brackets and all $62$ lag coefficients in \eqref{eq:lags}.
+
+\par\medskip
+\noindent The versioned source and proof index are available in the
+\href{https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds}{research repository}.
+
+\medskip
+\noindent\textbf{AI-assisted research disclosure.}
+Under the author's direction, large language model agents assisted
+with mathematical exploration, proof drafting, literature auditing,
+manuscript revision, and generation of Lean and Python code.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

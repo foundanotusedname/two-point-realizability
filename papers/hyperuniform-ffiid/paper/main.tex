@@ -1,0 +1,1388 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Sharp Coding-Radius Exponents, Finite-Support Hyperuniformity, and l1-Closure for Finitary Factors of i.i.d.},
+  pdfauthor={foundanotusedname}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\relint}{relint}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Sharp Coding-Radius Exponents, Finite-Support Hyperuniformity, and
+\texorpdfstring{{\normalsize$\ell^1$}}{l1}-Closure for Finitary Factors of i.i.d.}
+\author{foundanotusedname}
+\date{Preprint v2.0.0 \quad December 2026}
+\begin{document}
+\makeatletter
+\begin{center}
+{\Large\bfseries \@title\par}\vspace{1em}
+{\normalsize\@author\par}\vspace{.5em}
+{\small\@date\par}
+\end{center}\vskip1em
+\makeatother
+\begin{abstract}
+Every finitary coding of a hyperuniform binary factor of i.i.d.\ on
+$\Z^d$ has infinite $d$th coding-radius moment. We attain the critical
+tail $O(t^{-d})$ at every density $0<\phi<1$, with the same decay for the
+absolute covariance tail. The covariance can have finite support at
+every density in the plane and at half filling in $d\ge3$. Every
+stationary realization of the planar moments is number rigid.
+At each fixed real density in $d\ge2$, finitely supported covariances
+of hyperuniform finitary factors are dense in the summable realizable
+hyperuniform covariances in $\ell^1$. An inverse-filter inequality
+forces a cyclic factor at equality. At rational densities this equality
+gives the endpoint of a segment whose other covariances admit finitary
+realizations, with support and signs fixed near the endpoint.
+Lean 4 with Mathlib verifies the four main theorems and the box-law
+proposition.
+\end{abstract}
+\noindent\textit{Keywords.} Coding radius, hyperuniformity, covariance realizability,
+finitary factor, rigidity, integer rounding.
+
+\section{Introduction and main results}
+
+We determine the sharp locality exponent for hyperuniform binary
+factors of i.i.d. Vanishing lower variance per site forces the
+weighted sum of optimal prediction errors to diverge for every
+representation. In dimensions $d\ge1$, multiscale rounding gives
+finitary codings with all radius moments of orders $0<p<d$ at every
+density in $(0,1)$. For coding radius bounded by $r$, the infimum
+of the limiting variance per site at fixed density is of order
+$(1+r)^{-d}$.
+
+Exact finite covariance support is compatible with the critical tail.
+We obtain it at all real densities in two dimensions and at density
+$1/2$ in higher dimensions. The planar covariance also determines
+number rigidity for any stationary binary law with those moments.
+With finitary coding at unrestricted radius, finite-support
+covariances approximate the entire summable hyperuniform class in
+$\ell^1$ at fixed density. Mixing realizability varies within that
+closure. An inverse-filter equality identifies moments that force a
+cyclic factor in every stationary realization.
+
+We use $Q_n=\{0,\ldots,n-1\}^d$, $N_A=\sum_{x\in A}X_x$, and
+$C(h)=\Cov(X_0,X_h)$ for a stationary $\{0,1\}$-valued field $X$ on $\Z^d$.
+Throughout,
+\[
+  0<\phi=\E X_0<1,\qquad v=\phi(1-\phi),\qquad
+  \alpha=\min(\phi,1-\phi),\qquad
+  w_n(h)=\prod_{i=1}^d(1-|h_i|/n)_+ .
+\]
+Counting ordered pairs gives $\Var N_{Q_n}/n^d=\sum_h w_n(h) C(h)$.
+Write $\chi_-$ for the lower limit and $\chi$ for the limit when it exists.
+Hyperuniformity means $\chi=0$. For summable $C$, this is equivalent to
+$f(0)=0$, where $f(\theta)=\sum_h C(h)e^{ih\cdot\theta}$ on the torus with
+normalized Haar measure. Finite support always refers to $C$.
+We write $|x|$ for Euclidean length and use $\|\cdot\|_\infty$ for
+spatial reading radii. Mixing means asymptotic independence of two events
+as their translation difference escapes every finite set.
+
+A factor is a measurable translation-equivariant function of i.i.d.\ labels.
+For a given representation let $\tau(r)$ be the least error probability
+in predicting $X_0$ from the input in $\{\|x\|_\infty\le r\}$.
+Thresholding the conditional probability at $1/2$ attains it.
+A finitary factor has an almost surely finite integer radius $R$ with
+local certificates for stopping and for the value read. Thus
+$\tau(r)\le\Pr(R>r)$. A block factor has a deterministic radius bound.
+Each input label may supply a countable sequence of independent
+uniforms. The radius counts the spatial range of the labels needed for
+the output. The constructions use measurable operations with real
+parameters. Approximation of the preimages of events by finite input
+events gives mixing for every factor, since sufficiently separated
+finite input sets are independent.
+
+\begin{theorem}[Prediction and coding]\label{th:predict}
+For every $d\ge1$ and every factor representation,
+\[
+ \chi_-=0\quad\Longrightarrow\quad
+ \sum_{r\ge1}r^{d-1}\tau(r)=\infty .
+\]
+Consequently $\E R^d=\infty$ for every finitary coding under this hypothesis.
+For a block factor of radius at most $r$,
+\[
+ \chi\ge\frac{\delta(1-\delta)}{(4r+2)^d},\qquad \delta=2^{-d}\alpha .
+\]
+At fixed $\phi,d$ the infimum of $\chi$ over such factors is of order
+$(1+r)^{-d}$.
+\end{theorem}
+
+\begin{theorem}[Critical tails]\label{th:sharp}
+At every real density and in every $d\ge1$ there is a finitary hyperuniform
+factor with $C(h)\le0$ for $h\ne0$ and
+\[
+ \Pr(R>t)+\sum_{\|h\|_\infty>t}|C(h)|\le c_d(1+t)^{-d}.
+\]
+One can require finite support and $C(e_i)<0$ for all coordinate vectors,
+retaining $\Pr(R>t)\le c_{d,\phi}(1+t)^{-d}$ and nonpositive off-diagonal
+covariances, in the following cases:
+\begin{enumerate}
+\item $d\ge3$, $\phi=1/2$. For every finite symmetric enlargement of the
+off-diagonal support there is a nonempty relatively open set of such kernels
+in the probability simplex $p_h=-8C(h)$ on representatives of opposite pairs.
+\item $d=2$, every $\phi\in(0,1)$. Every stationary realization with the same
+moments is number rigid.
+\end{enumerate}
+\end{theorem}
+Number rigidity means that the count in each finite set is
+measurable from the exterior configuration up to null sets. Each
+example in Theorem~\ref{th:sharp} has every positive radius moment
+of order below $d$, by summation of its tail. Theorem~\ref{th:predict}
+gives the matching divergence at order $d$ through a weighted
+summability obstruction.
+
+Let $\HH_\phi$ consist of the covariances $C\in\ell^1(\Z^d)$ of stationary
+binary laws at density $\phi$ with $\sum_h C(h)=0$. Let $\FF_\phi$ consist
+of those members of $\HH_\phi$ with finite support admitting a finitary
+factor realization at this density.
+
+\begin{theorem}[Real densities and closure]\label{th:closure}
+For $d\ge2$ and all real $\phi\in(0,1)$, $\FF_\phi$ contains a kernel
+nonpositive off the origin and strictly negative at each $e_i$. Moreover,
+\[
+ \HH_\phi=\overline{\FF_\phi}^{\,\ell^1}.
+\]
+Write $\mathcal L=\|C\|_1$, $N=n^d$,
+$b_n=\sum_h(1-w_n(h))|C(h)|$, $t_n=b_n+1/(3n)$.
+For $C\in\HH_\phi$, $n\ge8/\alpha$ and $\eta>0$, some
+$C'\in\FF_\phi$ satisfies
+\begin{equation}\label{eq:closure}
+ \|C'-C\|_1\le 3b_n+\frac4\alpha\sqrt{\mathcal L t_n}
+ +t_n+2\sqrt{t_n/N}+\frac1{3n}+\eta(2v+\mathcal L).
+\end{equation}
+In particular the error can be $O(n^{-1/2})$ if
+$\sum_h\|h\|_1|C(h)|<\infty$.
+\end{theorem}
+The approximation uses finite supports whose radii may grow as the
+error tends to zero. The flow yields exact finite support and an
+almost surely finite reading radius at every real density.
+
+For $m\ge2$ put $P_m(z)=\sum_{j=0}^{m-1}z^j$ and
+$F_m(\theta)=|P_m(e^{i\theta})|^2/m$.
+Fix a nonzero lattice direction $u$. Let $T$ be translation by $u$ on the
+configuration space, with $X_0\circ T=X_u$.
+
+\begin{theorem}[Inverse filtering and cyclic factors]\label{th:phase}
+If the covariance on the $u$-line has spectral density $s$ with respect to
+normalized Haar measure, then
+\[
+ I_m=\int_{-\pi}^{\pi}\frac{s(\theta)}{|P_m(e^{i\theta})|^2}
+ \frac{d\theta}{2\pi}\ \ge\ \frac vm,\qquad
+ I_m\ge\frac vm+\frac{(m-1)\alpha^2}{m^2}
+ \quad\text{if $T^m$ is ergodic}.
+\]
+Equality in the first inequality forces a uniform cyclic factor of order $m$
+in every stationary realization with these moments. Each parallel line
+consists of constant blocks of length $m$ with a possibly line-dependent phase.
+
+For $d\ge2$ and every real density there are full-rank mixed-sign members
+of $\HH_\phi$ of finite support with this equality, hence with no mixing
+realization. For rational $\phi$ there is an explicit segment
+$(C_t)_{0\le t\le1}$ in $\HH_\phi$ with finite support, generating $\Z^d$
+and having positive definite quadratic leading term at frequency zero.
+It admits a mixing realization exactly for $t>0$, equivalently a finitary
+factor realization on this segment exactly for $t>0$. The support and
+sign pattern are constant on $[0,1/2]$.
+\end{theorem}
+Full rank means that the off-diagonal support generates a rank-$d$
+subgroup. In our examples it generates the whole lattice. The phase
+criterion applies to realizations of the same covariance, including
+laws with different higher moments.
+
+The prediction argument uses integer counts on finite tori.
+Multiscale pivotal rounding controls the coding and covariance tails
+through the same sequence of finite partitions. Signed quartets and
+planar barycentric balancing give exact covariance cancellation at
+large displacements. The closure argument uses a masked integer flow
+to glue corrected box laws, and the phase argument reads a cyclic
+factor from the fractional parts of an inverse filter.
+
+\subsection{Relation to previous work}
+
+\paragraph{Locality and counting fluctuations.}
+Janson \cite{Janson} gives difference representations for degenerate
+sums of one-dimensional stationary $m$-dependent sequences and block
+factors. Galicza and Pete \cite[Theorem 1.9 and Proposition 4.3]{GP}
+study sparse reconstruction and tail triviality, with a volume-order
+lower bound on magnetization variance in Theorem 1.9(2). Our prediction
+bound assumes only that the lower variance per site vanishes.
+Greb\'ik and Rozho\v{n} \cite[Corollary 5.13]{GR} bound coding moments
+for a specified grid matching problem. Holroyd, Pemantle, Peres and
+Schramm \cite[Theorem 5]{HPPS} obtain a related exponent for the Palm
+distance from a Poisson point to its partner. Here the radius records
+the input inspected to determine one output bit.
+
+\paragraph{Rounding and exact covariance support.}
+The pair update is the pivotal sampling rule of Deville and Till\'e
+\cite{DT} and Chauvet \cite[Algorithm 1]{Chauvet}. The decrease of the
+pair product is a feature of dependent rounding \cite{Gandhi}. We use
+this decrease to express the covariance tail as a sum of expected
+increment variances. In continuum settings, stable matching with
+lattice anchors \cite{KLY}, volume-weighted transport
+\cite[Theorem 3.5 and (4.21)]{KLLY}, and constraints on local mass
+\cite{LK,KT} yield hyperuniform configurations. A continuously
+perturbed lattice can have a compactly supported negative product of
+tents as its total correlation \cite[Appendix C]{KKT}. Our finite
+support constructions cancel the long-displacement covariance of a
+binary field on the lattice.
+
+\paragraph{Approximation at fixed density.}
+Bj\"orklund's finite-subtree remainder method
+\cite[Section 4.4, Lemma 4.4 and Proposition 4.6]{Bj} provides a
+starting point for the integer flow in Section~\ref{sec:flow}.
+Chandgotia and Thorat \cite[Theorem 1.6]{CT} give weak-star density of
+finitely dependent measures for subshifts with the finite extension
+property, and Spinka \cite[Theorem 1.1]{Spinka} proves finitary coding
+of invariant finitely dependent processes on transitive amenable
+graphs. The approximation in Theorem~\ref{th:closure} controls the
+absolute sum of covariance errors while fixing both the density and
+the zero sum. General realizability and positivity conditions for
+moment data are developed in \cite{KLS07,KLS11}.
+
+\paragraph{Recovering a phase from moments.}
+Aizenman, Goldstein and Lebowitz \cite[Theorem 2.2 and (3.1)]{AGL}
+use fractional parts to recover a cyclic factor from tight
+one-dimensional charge fluctuations. Spectral support and prediction
+conditions for periodicity appear in \cite{BSW,LR2}. Reciprocal
+spectral density governs linear rigidity in \cite[Theorem 4]{LR1}.
+The inverse energy in Theorem~\ref{th:phase} weights the given density
+by $|P_m|^{-2}$. Equality yields a cyclic factor while allowing
+aperiodic sample configurations.
+
+\section{Local prediction and integer counts}\label{sec:lower}
+
+The proof of Theorem~\ref{th:predict} compares a local predictor
+with an integer count on a torus. Adjacent torus sizes supply a
+count whose mean is separated from the integers. Summable
+prediction errors would make that count almost deterministic
+under independent input replacement.
+\subsection{Adjacent volumes}
+For any positive integers $a_i$, among the volumes
+$V=\prod_i n_i$ with $n_i\in\{a_i,a_i+1\}$ at least one satisfies
+$\dist(\phi V,\Z)\ge\delta$. Otherwise replace each $\phi V$ by a nearest
+integer and difference once in each coordinate. The mixed difference of
+the volume is one, so the resulting integer differs from $\phi$ by less
+than $2^d\delta=\alpha$, a contradiction.
+
+For a block factor take $a_i=4r+1$ and run the rule on the rectangular
+torus. The displacement cube $[-2r,2r]^d$ injects into the torus.
+For two intersecting input neighborhoods their union lifts without
+identifications, having coordinate spans at most $4r$. Disjoint input
+neighborhoods give independent bits. Since $C$ vanishes beyond $2r$ in
+maximum norm, the torus count $D$ has mean $\phi V$ and variance $V\chi$.
+The integer variance inequality, or Yamada bound
+\cite[equation (38)]{KLS11}, gives $\Var D\ge\{\E D\}(1-\{\E D\})$ by
+taking expectations in $(D-a)(D-a-1)\ge0$ at $a=\lfloor\E D\rfloor$.
+Apply it to the volume just found to obtain the stated lower bound.
+
+\subsection{Conservation under resampling}
+Vanishing lower variance forces a conservation law for finite
+input changes whenever the prediction error is summable with the
+weights in Theorem~\ref{th:predict}. Suppose $\chi_-=0$ and the weighted prediction series converges. For
+a finite nonempty input set $A$, resample its labels independently to get
+$X^A$. At distance $t\ge1$ from $A$ in maximum norm the two predictors
+of radius $t-1$ agree. Hence
+$\E|X_x-X_x^A|\le2\tau(t-1)$. There are at most
+$|A|((2t+1)^d-(2t-1)^d)$ sites at that distance, so the sum of absolute
+changes is integrable.
+
+Write $\mathcal I_A$ for the input on $A$. The series
+$D_A=\sum_x\E[X_x-\phi\mid\mathcal I_A]$ converges absolutely in $L^1$
+by subtracting $X_x^A$, independent of $\mathcal I_A$. It vanishes.
+Indeed, place translates $A_i$ of $A$ in disjoint cubes of side $a$
+large enough to contain it, retaining cubes inside $Q_n$ at distance at
+least $b$ from the exterior. At fixed $b$ the number retained divided by
+$n^d$ tends to $a^{-d}$. The centered conditional projections of
+$N_{Q_n}-\phi n^d$ onto the inputs on the $A_i$ are orthogonal by
+independence. Their $L^1$ norms are at least
+$(\|D_A\|_1-\epsilon_b)_+$, where $\epsilon_b\downarrow0$ bounds the
+tail of the absolute change estimate above. Each projection has inner
+product with the original variable equal to its squared norm. Subtracting
+their sum and expanding a square gives
+\[
+ \Var N_{Q_n}\ge\sum_i
+ \|\E[N_{Q_n}-\phi n^d\mid\mathcal I_{A_i}]\|_2^2
+ \ge\sum_i(\|D_A\|_1-\epsilon_b)_+^2 .
+\]
+Divide by $n^d$, take the lower limit and let $b\to\infty$.
+
+For finite $E\supset A$ condition the total change on the original labels
+in $E$ and the new labels on $A$. Its conditional expectation is the
+difference of $D_E$ evaluated at the two inputs, first for partial sums
+of the defining series and then by $L^1$ convergence. Both evaluations
+vanish almost surely. Exhausting the lattice and applying martingale
+convergence gives
+\begin{equation}\label{eq:conserve}
+ \sum_x(X_x-X_x^A)=0\qquad\text{almost surely}.
+\end{equation}
+
+\subsection{Periodizing the predictor}
+Run only the radius-$r$ optimal predictor on tori with sides $12r$ or
+$12r+1$. Split each side into four intervals of lengths $3r$ or $3r+1$.
+On resampling a single resulting rectangle $A$, the predicted count can
+change only on $A^{+r}$, its $r$-neighborhood. All needed inputs lie in
+$A^{+2r}$ of side lengths at most $7r+1$. Lift this set injectively and
+complete it to genuine infinite independent inputs, with resampling on
+$A$. Replacing both predictions on $A^{+r}$ by actual bits costs at most
+$2(5r+1)^d\tau(r)$ in $L^1$. By \eqref{eq:conserve} the remaining change
+is minus the exterior change. For $t>r$ the difference of successive
+expanded volumes is at most $2d(6t)^{d-1}$. Thus the total cost per
+rectangle is at most
+\[
+ 2(5r+1)^d\tau(r)+4d\sum_{t>r}(6t)^{d-1}\tau(t-1)=o(1).
+\]
+Here $r^d\tau(r)\to0$ follows by monotonicity and summing from
+$\lceil r/2\rceil$ to $r$. Successively replace all $4^d$ rectangles.
+The initial and final predicted counts $D,D'$ are independent copies and
+$\E|D-D'|=o(1)$. Jensen's inequality gives
+\[
+ \dist(\phi V,\Z)\le\E|D-\phi V|\le\E|D-D'|+V\tau(r)=o(1)
+\]
+uniformly over the adjacent volumes. This contradicts the mixed difference
+bound. Tail summation for $R^d$ proves the moment claim.
+
+\subsection{A matching upper bound for block factors}\label{sec:block-upper}
+
+Let $r\ge2$ and $\ell=\lfloor r/2\rfloor$. Give each site an independent
+continuous mark and an independent uniform variable. At scale $\ell$,
+each $x$ selects the minimum-mark anchor in $x-Q_\ell$. The sites
+choosing anchor $z$ form its cell in $z+Q_\ell$. If $z$ is used,
+then $z$ minimizes the marks in some translate of $Q_\ell$ that
+contains it. Choosing the longer side from $z$ in each coordinate
+shows that this translate contains a reflected copy of
+$Q_{\lceil\ell/2\rceil}$ with corner $z$. A union bound over the
+$2^d$ choices of reflection gives
+\[
+ \Pr(z\text{ is used})\le 2^d\lceil\ell/2\rceil^{-d}\le 4^d\ell^{-d}.
+\]
+
+Order the sites in each cell by their displacements from its anchor.
+At rank $j$, starting at zero, use the bit
+\[
+ \lfloor (j+1)\phi+U_z\rfloor-\lfloor j\phi+U_z\rfloor ,
+\]
+where $U_z$ is the uniform variable at the anchor. Every bit has
+conditional mean $\phi$ given the marks. In a cell of size $m$ the
+increments telescope to $\lfloor m\phi+U_z\rfloor$, whose conditional
+variance is at most $1/4$. Distinct cells use independent uniforms
+given the marks. A site can recover its anchor and check all possible
+members of the cell within distance $2\ell$, so the rule has radius
+at most $r$.
+
+Apply the same rule on a torus with side lengths greater than
+$8\ell$. The local comparisons used to decide whether an anchor is
+used have the same law as on the lattice. The conditional mean of
+the total count is $\phi$ times the torus volume, and its expected
+conditional variance is bounded by the expected number of used anchors
+divided by four. The torus variance identity from the beginning of this
+section therefore gives $\chi\le 4^d/(4\ell^d)$. Independent Bernoulli
+bits cover radii below two. Together with the integer-variance bound,
+this proves the fixed-density order in Theorem~\ref{th:predict}.
+
+\section{Pivotal rounding at increasing scales}\label{sec:pivotal}
+
+The same anchor partitions let us trade reading range for the density
+of unresolved bits. Any selection with at most one marked site per cell
+has density at most $4^d\ell^{-d}$. To see this, send one unit from each
+selected site to its anchor and sum expected mass over displacements.
+We use this equality of mean sent and received mass for stationary
+nonnegative transports below.
+
+Start the rounding with value $\phi$ at every site. At stage $k\ge1$ use a fresh
+partition at $\ell=2^k$. In each cell repeatedly take the lexicographically
+first two fractional entries $x,y$. Set $a=\min(1-x,y)$ and
+$b=\min(x,1-y)$. Choose $(x+a,y-a)$ with probability $b/(a+b)$
+and $(x-b,y+b)$ otherwise, using fresh uniforms at the anchor.
+This preserves the sum and both conditional means, freezes at least one
+entry, and leaves at most one fractional entry per cell. The chance of
+remaining fractional at the origin is at most $4^d2^{-kd}$. The current
+partition requires radius $2\ell$ and earlier values within distance $\ell$,
+so radius $4\cdot2^k$ suffices by induction. Stopping when integral gives
+the asserted tail. Bounded martingale convergence preserves the mean.
+
+Each update has conditional increment covariance
+$ab\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$
+on the chosen pair. Conditional on the partition and previous values,
+different cells use independent randomness. Within each cell successive
+increments are orthogonal. Let $a_k(h)$ be the expected sum of $ab$ for
+updates to the pair $0,h$ at stage $k$. Then
+\[
+ C(h)=-\sum_k a_k(h)\quad(h\ne0),\qquad
+ \sum_k\sum_{h\ne0}a_k(h)=v.
+\]
+The second identity sums the conditional increment variances at the
+origin. The increments contributing to $a_k(h)$ have nonnegative
+weights, so the spatial and stage sums may be interchanged. After stage $k$ the outstanding sum equals
+$\E[Y_k(1-Y_k)]\le4^d2^{-kd}/4$ for the current value $Y_k$.
+As $a_k$ is supported at distances less than $2^k$, this proves the
+covariance tail and the zero sum in Theorem~\ref{th:sharp}.
+
+For all nonpositive off-diagonal examples with zero sum we have
+\begin{equation}\label{eq:area}
+ \Var N_{Q_n}=\sum_{h\ne0}(-C(h))\Big(n^d-\prod_i(n-|h_i|)_+\Big).
+\end{equation}
+Divided by $n^{d-1}$ the parentheses converge to $\|h\|_1$ and are bounded
+by it. For $d\ge2$ the tail just proved gives a finite positive limiting
+coefficient $\sum_{h\ne0}(-C(h))\|h\|_1$. For $d=1$ summing the truncated
+first moment gives $O(\log(2+n))$. With finite support the area term in
+$d\ge2$ has error $O(n^{d-2})$ by expansion.
+
+\section{Signed quartets in dimensions at least three}\label{sec:quartet}
+At half filling we cancel large-displacement contributions by
+combining groups of two and four spins. Write $e=e_1$, $e'=e_2$.
+Partition sites into pairs with signs $+,-$ at $x,x+h$ and quartets
+with signs $+,+,-,-$ at $x,x+h,x+y,x+y+e$. Independently multiply each
+group by a fair sign from its first site, obtaining spins $2X-1$.
+The intensity of a directed type is the probability of its designated
+start being the origin. Put $D(h)=|1-e^{ih\cdot\theta}|^2$.
+Each pair contributes $D(h)$ and each quartet contributes
+\begin{equation}\label{eq:energy}
+ D(y)+D(y+e)+D(h-y)+D(h-y-e)-D(h)-D(e)
+\end{equation}
+to the spin spectrum, weighted by intensity. This follows by expanding
+the squared modulus of the signed polynomial. Each ordered pair translates
+its first point to the origin exactly once, and cross-group moments vanish.
+Total intensity weighted by size is one, so size at most four gives absolute
+convergence even before cancellation.
+
+\subsection{A base matching}
+Reserve the square $x+\{0,e,e',e+e'\}$ whenever $x$ has lowest mark in
+its maximum-norm ball of radius three. Squares are disjoint, their start
+density is $\rho_0=7^{-d}$, and start events beyond distance six are
+independent. On the remaining sites use the partitions of
+Section~\ref{sec:pivotal} with windows $x+Q_{2^k}$, starting at $k=1$.
+In each cell sort active sites by fresh independent priorities, pair
+consecutive sites, and retain the last if the size is odd. Orient each
+pair by an independent fair coin. As before, survival probability after
+scale $\ell=2^k$ is $O_d(\ell^{-d})$, and the record up to that point
+is determined within $c_d\ell$. Almost surely all sites eventually pair.
+For the intensity $a(h)$ of a directed base edge,
+\[
+ a(h)\le c_d |h|^{-2d}\qquad (|h|\text{ large}).
+\]
+Indeed choose a dyadic $\ell$ a sufficiently small fixed fraction of
+$|h|$ so the edge cannot have occurred and the two survival neighborhoods
+are disjoint. Both sites must survive independently.
+
+\subsection{Balancing the long displacements}
+Take a nonnegative even Lipschitz density $g$ supported in the Euclidean
+unit ball. Fix a small $\varepsilon<1/16$, a large amplitude $A$ and a
+large dyadic cutoff $s_0$. For $r=|h|\ge s_0$ prescribe quartet intensity
+\[
+ M(h,y)=Ar^{-2d}(\varepsilon r)^{-d}
+ g\left(\frac{y-(h-e)/2}{\varepsilon r}\right),
+\]
+and put it zero otherwise. The three starts $0,h,y$ are separated by at
+least $r/3$ for large $s_0$. Since $M(h,y)=M(h,h-e-y)$, the coefficient
+of $D(z)$ from \eqref{eq:energy} is
+$I(z)-W(z)-\ind_{\{z=e\}}\sum_h W(h)$, where
+\[
+ W(z)=\sum_y M(z,y),\qquad I(z)=2\sum_h [M(h,z)+M(h,z-e)] .
+\]
+We will add ordinary edges of intensities $P(z)=W(z)-I(z)-a(z)$ on
+$|z|\ge s_0$. To see that these are nonnegative, uniformly in direction
+and for $r=|z|\ge s_0$, we claim
+\begin{equation}\label{eq:surplus}
+ \frac{W(z)-I(z)}{Ar^{-2d}}
+ =1-2^{2-d}+O_d\big(\varepsilon+(\varepsilon r)^{-1}\big).
+\end{equation}
+Indeed $l^{-d}\sum_y g((y-p)/l)=1+O_d(1/l)$ uniformly in $p$ for $l\ge1$,
+by integration over mesh cubes and the Lipschitz bound on a bounded
+enlargement of the support. This estimates $W$. For $t=z,z-e$, in
+$\sum_h M(h,t)$ we have $|h-(2t+e)|\le2\varepsilon |h|$, in particular
+$|h|\ge(2r-1)/(1+2\varepsilon)>s_0$. On the union of this support and
+that with $|h|$ frozen at $2r$, there are $O_d((\varepsilon r)^d)$
+sites and $|h|=2r(1+O_d(\varepsilon))$ when $\varepsilon s_0$ is large.
+Freezing every radial factor changes the argument of $g$ by
+$O_d(\varepsilon)$, including at the support boundary. The summed error
+is $O_d(Ar^{-2d}\varepsilon)$. The remaining mesh has spacing
+$1/(4\varepsilon r)$, yielding
+$2^d A(2r)^{-2d}(1+O_d((\varepsilon r)^{-1}))$ per $t$. This proves
+\eqref{eq:surplus}. Its main term is strictly positive. Choose
+$\varepsilon$ small, then $A$ large compared with the base edge bound,
+and finally $s_0$ sufficiently large. The vanishing of this main term in
+dimension two motivates the different construction below.
+
+\subsection{Realizing the intensities}
+For each dyadic $s\ge s_0$ make five mutually exclusive roles available
+to a reserved start, three for a quartet and two for a pair. Each has
+probability $p_s=K_0s^{-d}$, independently across sites and independently
+of reservations. Choose $K_0\ge1$ below, then enlarge $s_0$ so that the
+total probability over all scales and roles is at most $1/2$.
+For $s\le |h|<2s$, a triple $x,x+h,x+y$ with $M(h,y)>0$ is eligible when
+the three starts are reserved with the prescribed ordered roles. Pairs
+$x,x+h$ with $P(h)>0$ use the other roles. Eligible triples and pairs
+request independently with probabilities $b_0/K_0^2$ and $b_0/K_0$,
+respectively. Reject every request sharing a start with another request,
+checking only the original requests.
+
+Eligibility probabilities are exactly $(\rho_0p_s)^3$ and $(\rho_0p_s)^2$
+by separation. Conditional on an eligible triple requesting, competitors
+sharing one or two starts have at most $c_ds^{2d}$ or $c_ds^d$ choices.
+Each new start still needs an independent role even if its reservation
+condition is ignored. Sharing all three forces the identical ordered triple.
+Thus the expected number of competitors is bounded by
+$c_db_0(s^{2d}p_s^2+s^dp_s)/K_0^2$. For a pair the bound is
+$c_db_0s^dp_s/K_0$. Take $b_0>0$ small enough that both are at most
+$1/2$. The unconditional probabilities $\pi_3(h,y),\pi_2(h)$ of an
+uncontested request are bounded below respectively by
+$\rho_0^3 b_0 K_0 s^{-3d}/2$ and $\rho_0^2 b_0 K_0 s^{-2d}/2$.
+Since $M\le c_{d,\varepsilon}A s^{-3d}$ and $P\le c_d A s^{-2d}$,
+a sufficiently large $K_0$ permits independent thinning with probabilities
+$M/(2\pi_3)$ and $P/(2\pi_2)$ for these requests.
+
+Each retained triple gives two quartets starting at $x$ and $x+e'$.
+Use the left columns of both endpoint squares and both rows of the middle
+square. Pair each remaining right column vertically. A retained pair gives
+two edges between left columns, leaving right columns paired vertically.
+In all unused squares pair horizontally. This partitions every site,
+and translation gives precisely the desired combined intensities.
+The long coefficients cancel. The only negative short contribution,
+$-\sum_h W(h)$ at $e$, is $O_d(A s_0^{-d})$ in magnitude by dyadic summation.
+Squares with no role alone supply at least $\rho_0$ horizontal edges per
+site in intensity. Thus for large $s_0$ the final spectrum is
+$\sum_z c_zD(z)$ with $c_z\ge0$ of finite support. Its integral is one,
+so $2\sum_z c_z=1$ and $C(h)=-(c_h+c_{-h})/4$ off the origin.
+
+A prescribed nearest-neighbor edge occurs at the first matching scale with
+positive probability. Order the finitely many reservation marks in the
+neighborhoods of all potentially covering starts increasingly in the
+first coordinate, breaking ties arbitrarily. Each potential start then
+has a smaller neighbor. Give a point of the common first-scale window
+lowest mark in the union, and the two sites first pairing priorities among
+possible cell members. This proves strict negativity in every unit direction.
+For a base site the first pairing scale determines all that is needed,
+including the sign. A reserved site with scale $s$ needs only radius
+$O_d(s)$ to enumerate requests and competitors and read signs. The base
+survival bound and $\sum_{s\ge c t}p_s=O_d(t^{-d})$ over dyadic scales
+give the required tail.
+
+\subsection{An open set of kernels}
+Let $\mathcal D$ contain one representative per opposite pair of an
+enlarged finite support, with $e$ included. For $h\in\mathcal D\setminus
+\{e\}$, the two horizontal first-round edges at $x,x+h$ can occur
+simultaneously. Exclude reservations as above. If $|h_1|\ge2$, the
+common candidates of the two pairs have first coordinates $x_1+1$ and
+$x_1+h_1+1$, each outside both windows of the other pair. Otherwise some
+$h_i\ne0$ for $i>1$, and in that coordinate choose the two common
+candidates at the endpoints farthest from each other. Again each is outside
+the other pair's windows. Give them the two lowest marks in the four
+windows and prioritize the four sites for pairing. The event has positive
+probability.
+
+Before assigning signs, use independent strict local minima of radius
+$\lceil4(1+\max_{h\in\mathcal D}|h|)\rceil$ as disjoint candidate starts
+and assign a uniform $h\ne e$ from the list. Let $\lambda_h>0$ be the
+joint probability of a start, its choice of $h$, and the corresponding
+two-edge event. With independent probability $t_h\in(0,1)$ switch those
+edges to the two edges of displacement $h$. This costs a bounded additional
+radius. Counting four vertices gives
+$p'_h=p_h+4\lambda_h t_h$ and $p'_e=p_e-4\sum_{h\ne e}\lambda_h t_h$.
+Unused reserved squares still guarantee $p'_e>0$. These independent
+increments span the simplex hyperplane, proving relative openness.
+
+\section{A planar construction for every real density}\label{sec:plane}
+
+The planar construction uses a signed displacement measure obtained
+by integrating over an unbounded range of scales. Its support is
+bounded by a zero-dipole identity. We realize its integrals over
+pairs of random cells as exact count covariances by balancing the
+rounding error among four cells, and estimate the reading radius of
+the resulting binary field.
+
+\subsection{A zero-dipole integral}
+Let $u_0=0$. Take $g_2(u_1,u_2,u_3)$ to be the normalized indicator
+of a small open neighborhood of the rotation orbit of an ordered
+equilateral triangle of circumradius one centered at zero. More precisely
+require all three vertices to be within $\epsilon_0$ of the corresponding
+vertices of some common rotation. By compactness and continuity of
+barycentric coordinates choose $\epsilon_0$ so that on the closure,
+for $1\le i<j\le3$,
+\[
+ 0.9\le |u_i|\le1.1,\qquad 1.5\le |u_i-u_j|\le2,\qquad
+ 1/5\le\beta_i\le1/2
+\]
+with the individual bounds holding for all three vertices.
+Here $\sum_i\beta_i=1$ and $\sum_i\beta_i u_i=0$. Set
+$q_0=1$, $q_i=-\beta_i$ for $1\le i\le3$. For a cutoff $S>0$ define
+\[
+ \Gamma=\int_S^\infty r^{-3}\,dr\int g_2(u)
+ \sum_{a,b=0}^3 q_a q_b\,\delta_{r(u_b-u_a)}\,du .
+\]
+Its total variation is at most $2/S^2$, and its mass is zero. Rotation
+invariance allows us to average over an additional uniform rotation.
+For a displacement of length $l>0$ the radial substitution $\rho=rl$
+gives $r^{-3}dr=l^2\rho^{-3}d\rho$. Dividing by the polar Jacobian
+gives the density away from the atom at zero,
+\[
+ \gamma(h)=\frac1{2\pi|h|^4}\int g_2(u)
+ \sum_{a\ne b}q_a q_b |u_b-u_a|^2\ind_{\{S|u_b-u_a|\le |h|\}}\,du .
+\]
+For every triangle
+\[
+ \sum_{a,b}q_a q_b|u_b-u_a|^2
+ =2\Big(\sum_a q_a\Big)\Big(\sum_b q_b |u_b|^2\Big)
+ -2\Big|\sum_a q_a u_a\Big|^2=0 .
+\]
+All negative terms arise at shorter lengths than all positive terms.
+Consequently the truncated sum is nonpositive and vanishes for $|h|\ge2S$.
+For bounded measurable $E,F\subset\R^2$ write
+\begin{align}
+ H(E,F)&=\int_E \Gamma(F-x)\,dx \nonumber\\
+ &=\int_S^\infty r^{-3}\,dr\int g_2(u)\,du\int_{\R^2}
+ \Big(\sum_a q_a\ind_E(x+ru_a)\Big)
+ \Big(\sum_b q_b\ind_F(x+ru_b)\Big)\,dx .\label{eq:integral}
+\end{align}
+Translation after expansion proves the identity. Integrating absolute
+values term by term costs at most $2|E|/S^2$. Thus $H(E,E)\ge0$,
+$H(E,F)\le0$ for disjoint sets, and $H(E,F)=0$ at distances above $2S$.
+
+\subsection{Nested partitions and four colors}
+Fix $\lambda=100$ and let $s_j=B\lambda^j$, with the integer $B\ge100$
+chosen last. Starting with $V_{-1}=\Z^2$, greedily select a maximal
+subset $V_j$ of $V_{j-1}$ with pairwise Euclidean distances greater
+than $s_j$. A site is selected if all earlier conflicting sites were
+rejected, using independent continuous priorities at each level.
+Conditionally on earlier levels the degree is bounded by $\Delta(B,\lambda)$
+uniformly in $j$, by disk packing above level zero. The probability of
+a decreasing path of length $a$ from a fixed candidate is at most
+$\Delta^a/(a+1)!$, by counting simple paths and ordering their priorities.
+Thus recursion terminates locally almost surely and every rejected site is
+within $s_j$ of a selected one. All such almost sure assertions may be
+intersected over the countably many sites and levels.
+
+Assign each earlier center to a nearest new center with lexicographic
+tie breaking. Replace each lattice site by its half-open unit square
+centered there to obtain nested partitions $\PP_j$ of the plane, and
+write $\GG$ for the geometry. Each level-$j$ cell lies within $2s_j$
+of its center since $1+\sum_{i\le j}s_i<2s_j$. It contains the disk of
+radius $s_j/4$ there. Indeed, for a point of the disk its previous center
+lies within $s_j/4+2s_{j-1}<s_j/2$ of the new center, with $1$ replacing
+$2s_{j-1}$ at level zero. Thus, writing $c_0=\pi/16$ and $c_1=4\pi$,
+\[
+ c_0s_j^2\le |U|\le c_1s_j^2,\qquad
+ |U|/|P|\le 64/\lambda^2<1/2
+\]
+for any child $U$ and parent $P$. Each parent has between two and
+$64\lambda^2$ children. For bottom cells $Q$, put $n_Q=|Q|$, the number
+of sites.
+
+In each bottom cell give each of four colors an independent uniform
+continuous location in the cell. A representative retains its original
+location and bottom cell throughout its life. For each parent and each
+color choose a child with probability proportional to area and promote
+its representative. Use independent draws across parents, levels and
+colors. The other representatives of that color exit at the child level.
+By induction each representative is uniform in its current cell given
+$\GG$. A bottom slot survives to level $j$ with probability
+$n_Q/|U_j(Q)|\le64\lambda^{-2j}$ conditional on geometry, by telescoping
+along its ancestral cells. Thus each slot exits once at a finite level.
+Call an exiting slot a node $a$, with location $x_a$, original cell
+$Q_a$, and weight $\omega_a=|U|/(1-|U|/|P|)$ for its final child and parent.
+For the set $\mathcal N_{j,c}$ of exits at level $j$ of color $c$,
+\begin{equation}\label{eq:areaweight}
+ \E\left[\sum_{a\in\mathcal N_{j,c}}\omega_a f(x_a)
+ \,\middle|\,\GG\right]=\int_{\R^2} f(x)\,dx
+\end{equation}
+for nonnegative measurable $f$. Each child contributes its integral
+because its exit probability cancels the denominator and is independent
+of its location. Conditional on geometry the four color histories are
+independent. Hence products of four such measures, one per color even
+at different levels, have conditional mean equal to product Lebesgue
+measure by simple functions and monotone convergence.
+
+\subsection{Sending an error to three recipients}
+Fix a sufficiently large $J$ and put $r_j=J s_{j+2}$ and $S=r_0$.
+Define
+\[
+ K_j(x;y_1,y_2,y_3)=
+ \int_{r_j}^{\lambda r_j}r^{-9}
+ g_2((y_1-x)/r,(y_2-x)/r,(y_3-x)/r)\,dr .
+\]
+When positive, the three recipients determine barycentric coordinates of
+$x$ independent of scale. For $a\in\mathcal N_{j,c}$ consider triples
+$p=(p_1,p_2,p_3)$ with one level-$(j+1)$ exit from each of the other
+colors in increasing color order. Put
+\[
+ T_{ap}=\omega_a\omega_{p_1}\omega_{p_2}\omega_{p_3}
+ K_j(x_a;x_{p_1},x_{p_2},x_{p_3}),\qquad Z_a=\sum_p T_{ap}.
+\]
+Only nodes within $2\lambda r_j$ are needed. There are constants
+$0<z_-\le Z_a\le z_+<\infty$ independent of $B,j$ and the configuration.
+For the upper bound, each level-$(j+1)$ cell supplies at most one exit
+per color. The relevant cells fit inside a disk of radius
+$2\lambda r_j+4s_{j+1}$, so their number is bounded by the area estimates.
+Also $K_j\le c r_j^{-8}$ and the weight product is at most
+$c s_j^2s_{j+1}^6$. For the lower bound, take target points
+$x_a+2r_j t_i$ for the three standard vertices $t_i$. In each containing
+level-$(j+2)$ cell there is a level-$(j+1)$ exit of the requested color,
+within $4s_{j+2}$ of the target. Choose $4/J<\epsilon_0/4$.
+For $r/r_j$ in a fixed small interval about two the normalized points
+belong to the positive region of $g_2$. Thus one term has
+$K_j\ge c r_j^{-8}$, and $s_j^2s_{j+1}^6/r_j^8$ is a fixed positive
+constant. Packing the source cells in the same way gives a uniform
+bound $D_0$ on the number of potential sources of any recipient.
+
+Conditionally on all representatives and the geometry, choose triples
+independently for each source with probabilities $T_{ap}/Z_a$.
+Let $\mathcal J$ contain this information including the choices.
+Use the barycentric weights $\beta_{ab}$ for arrows $a\to b$ so obtained.
+Prescribe the error variance $V_a=\Lambda Z_a$ where $\Lambda=1/z_-$.
+
+\subsection{Calibrated rounding}
+For any real load $l$ with fractional part $t$ and desired variance
+$V\in[1,z_+/z_-]$, fix an integer $k$ with $k^2>z_+/z_-$. An error taking
+$-a,b$ with respective probabilities $b/(a+b),a/(a+b)$ has mean zero
+and variance $ab$. Use endpoints $-t,1-t$ or $-(k+t),k+1-t$, choosing
+the latter law with probability
+\[
+ (V-t(1-t))/(k(k+1)).
+\]
+This is admissible, gives variance $V$ exactly, and rounds $l$ to an
+integer with absolute error at most $k+1$, even when $t=0$.
+
+Proceed upward from level zero, with independent fresh draws within each
+level given the past and $\mathcal J$. At node $a$ set
+\[
+ l_a=\phi n_{Q_a}/4-\sum_{b\to a}\beta_{ba}\xi_b,\qquad
+ M_a=l_a+\xi_a\in\Z ,
+\]
+using this error law at variance $V_a$. Each recursion has finite depth
+and bounded indegree. Conditioning first on the later level's past, or
+using conditional independence within a level, gives
+$\E[\xi_a\mid\mathcal J]=0$ and
+$\E[\xi_a\xi_b\mid\mathcal J]=\ind_{\{a=b\}}V_a$.
+There are four slots per bottom cell. Their integer sum
+$M_Q=\sum_{a:Q_a=Q}M_a$ satisfies
+$|M_Q-\phi n_Q|\le H_0=4(D_0+1)(k+1)$.
+All constants in $H_0$ are independent of $B$. Choose $B$ so large that
+$c_0B^2\alpha>H_0+1$ and $c_0B^2v>H_0^2$. The count is feasible.
+Independently given the counts and previous choices, sample uniformly
+$M_Q$ sites of $Q$ to receive ones. Every site's mean given $\mathcal J$
+is $\phi$. Draws may be indexed by cell center, level, color and purpose.
+
+\subsection{Exact second moments}
+For the selected triple define
+$\mu_a=\delta_{x_a}-\sum_{i=1}^3\beta_{ap_i}\delta_{x_{p_i}}$.
+Collecting contributions gives
+$M_Q-\phi n_Q=\sum_a\xi_a\mu_a(Q)$ with at most $4+4D_0$ terms.
+Thus the count covariance given $\mathcal J$ is
+$\sum_a V_a\mu_a(Q)\mu_a(Q')$. Averaging triple choices replaces each
+term by $\sum_p\Lambda T_{ap}\mu_{a,p}(Q)\mu_{a,p}(Q')$ where $\mu_{a,p}$
+uses the candidate $p$. This uses $V_a T_{ap}/Z_a=\Lambda T_{ap}$.
+
+Now fix only the geometry. For a level and source color, the four-color
+product identity after \eqref{eq:areaweight} turns the expectation into
+an integral over $dx\,dy_1\,dy_2\,dy_3$. Substitute $y_i=x+ru_i$.
+The Jacobian $r^6$ changes $r^{-9}$ to $r^{-3}$ and the barycentric
+weights are invariant under dilation. We recover \eqref{eq:integral}
+on $[r_j,\lambda r_j)$ times $\Lambda$. The absolute integral estimate
+there justifies interchanging sums and integrals. Summing levels and
+the four source colors gives
+\begin{equation}\label{eq:covcount}
+ \Cov(M_Q,M_{Q'}\mid\GG)=4\Lambda H(Q,Q').
+\end{equation}
+There is no additional covariance of conditional means.
+
+For sites in different cells divide \eqref{eq:covcount} by $n_Qn_{Q'}$.
+For distinct sites of the same cell the conditional covariance is
+\[
+ \frac{4\Lambda H(Q,Q)-n_Qv}{n_Q(n_Q-1)}<0
+\]
+by the second factorial moment of the sample size and the bound $H_0^2$
+on its variance. The diagonal is $v$. The row sum within $Q$ is
+$4\Lambda H(Q,Q)/n_Q$, so the full row sum is zero by the zero mass of
+$\Gamma$. At distances above $2S+8B$ the cells are separated by more
+than $2S$, giving exact finite support. Averaging over geometry preserves
+these assertions. The origin is a bottom center with positive probability
+by a local minimum event, in which case its unit neighbors are in the
+same cell. This proves the strict unit signs.
+
+\subsection{Cost of reading the geometry}
+Denote all priority marks for constructing centers by $\mathcal U$.
+For any fixed $A>0$, the geometry needed in the disk of radius $A s_j$
+through level $j+2$ can be read with a radius $W_j$ depending only on
+$\mathcal U$, with
+\begin{equation}\label{eq:geomtail}
+ \Pr(W_j>t s_j)\le c_{A,B,p}(1+t)^{-p}
+ \quad\text{for every }p>0
+\end{equation}
+uniformly in $j$. Including all children and complete ancestral cells
+only requires replacing $A$ by a fixed larger $A'$, since their diameters
+are at most $4s_{j+2}$ and tracing nearest assignments costs at most the
+sum of thresholds.
+
+For integer budget $t\ge1$ let $k'=j+2$, $a_i=t(k'-i+1)$,
+$b_{k'}=A's_j$, and $b_{i-1}=b_i+(a_i+2)s_i$ down to $i=0$.
+Then $b_{-1}\le c_A(1+t)s_j$. Compute centers from bottom to top in
+the disks of radii $b_i$, failing this budget on finding a decreasing
+path of length $a_i$ from a candidate in that disk. Otherwise all
+required previous-level neighbors have been included and success is
+locally certified. The number of candidates at level $i$ is at most
+$c_{A,B}(1+t)^2\lambda^{2(k'-i)}$ by separation, or lattice counting
+at level zero. Earlier successes use only earlier priorities, so the
+first failure probability summed over levels is at most
+\[
+ c_{A,B}(1+t)^2\sum_{h\ge1}
+ \lambda^{2h}\frac{\Delta^{th}}{(th+1)!}.
+\]
+Since $a!\ge(a/e)^a$, for large $t$ the series is bounded by the sum
+of a geometric series starting at exponent one with ratio
+$\lambda^2(e\Delta/t)^t$. Trying budgets $1,2,4,\ldots$ proves
+\eqref{eq:geomtail}.
+
+Let $J_*$ be the largest exit level of the four slots in the origin cell.
+The same area calculation conditional on $\mathcal U$ gives
+$\Pr(J_*\ge j\mid\mathcal U)\le256\lambda^{-2j}$.
+At level $i$ a node's candidate table requires geometry through $i+2$
+within distance $2\lambda r_i$ enlarged by cell diameters. To find all
+incoming errors enumerate possible sources within $2\lambda r_{i-1}$,
+determine their tables and choices, then recurse downward for their
+errors. No future rounding of recipients is required. A path of queries
+through levels at most $j$ stays in a disk of radius
+$c\sum_{i\le j}(r_i+s_{i+2})\le A s_j$. Representatives can be enumerated
+there by tracing all child lotteries from the bottom. Include that
+fixed disk of additional marks in $W_j$. Inspect successive levels until
+all four slots exit and perform the indicated downward recursions. Thus
+$R\le\max_{0\le j\le J_*}W_j$. Conditioning on $\mathcal U$ before using
+\eqref{eq:geomtail} gives, for $p>2$,
+\[
+ \Pr(R>t)\le c_p\sum_{j\ge0}\lambda^{-2j}
+                 \min\{1,(s_j/t)^p\}=O_\phi((1+t)^{-2}).
+\]
+For $t\ge B$, split at $s_j=t$. Both geometric sums are $O((B/t)^2)$.
+This conditional estimate avoids a logarithmic loss.
+
+\subsection{Number rigidity}
+For a finitely supported real test $a$ the zero sum gives
+\[
+ \Var\sum_x a(x)X_x=
+ \frac12\sum_{h\ne0}(-C(h))\sum_x(a(x+h)-a(x))^2 .
+\]
+Enclose a fixed finite set in a disk of radius $b$ exceeding twice the
+maximum support distance. Take $a=1$ there, $a=0$ beyond radius $l>b$,
+and $a(x)=\log(l/|x|)/\log(l/b)$ in between. For fixed $h$ the difference
+on the unit shell of radius $j$ is $O_h((1+j)^{-1}/\log(l/b))$ by the
+derivative bound including the clipped ends. There are $O(1+j)$ sites
+per shell, so the variance tends to zero. The centered inside count is
+an $L^2$ limit of exterior variables, proving rigidity for every
+realization and completing Theorem~\ref{th:sharp}.
+
+\section{A masked integer flow at real density}\label{sec:flow}
+
+The flow assigns integer counts with prescribed means to finite
+cells. A random curl gives exact covariance identities across cell
+interfaces, and the finite-capacity estimate lets us turn those
+counts into binary outputs.
+
+We now work in arbitrary $d\ge2$. Bj\"orklund
+\cite[Section 4.4, Lemma 4.4 and Proposition 4.6]{Bj} already uses
+fractional parts of masses of finite descendant subtrees in a one-ended
+forest to integerize cell masses. The identity there transfers child
+remainders and subtracts the outgoing remainder. We use this principle
+on the lattice with an explicit stopping rule, adding a random curl
+before reducing modulo one. This gives pairwise orthogonal edge fluxes
+and ultimately exact covariance row sums. The northeast arrow model
+itself is classical in drainage networks \cite{NM}.
+
+\subsection{Ancestors and masks}
+Independently at every site draw a fair arrow east or north in its
+first two coordinates. In its coordinate plane, ancestors reaching a
+site in exactly $j$ steps form an interval on an antidiagonal ordered
+by first coordinate. From an interval $[a,b]$ the predecessor candidates
+are $[a-1,b]$, with all interior sites entering and two independent fair
+endpoint decisions. Each new layer is fresh. The width starts at one,
+with increments $\mathrm{Bin}(2,1/2)-1$ before absorption at zero.
+Stopping at zero or $M$ is almost surely finite since each $M$ steps
+have conditional chance at least $4^{-M}$ of reaching a boundary.
+The bounded stopped martingale reaches $M$ first with probability $1/M$.
+Let $M$ increase to deduce almost sure extinction. The total ancestor
+count $a_x$ including $x$ is therefore locally determined at the first
+empty layer. Predecessor trees are disjoint since each vertex has one
+successor, so $a_x=1+\sum_{y\to x}a_y$.
+
+Orient unit edges in the first two positive directions. Send $\phi a_x$
+along the chosen edge and zero on the other. The resulting real flow $H_i(x)$
+has divergence $\phi$ pointwise, where
+$\nabla\cdot H(x)=\sum_{i=1}^2(H_i(x)-H_i(x-e_i))$.
+No expectation of this unbounded flow is required. With independent
+uniform face marks $U_x\in[0,1)$ indexed by lower left corners put
+\[
+ J_1(x)=U_x-U_{x-e_2},\qquad J_2(x)=U_{x-e_1}-U_x,\qquad
+ F_i(x)=\langle H_i(x)+J_i(x)\rangle ,
+\]
+where $\langle t\rangle=t-\lfloor t+1/2\rfloor$. The curl $J$ has
+zero divergence by expansion. Thus $\phi-\nabla\cdot F$ is integer-valued.
+Conditionally on the arrows, any two distinct edges have at most one
+common adjacent face. Retain a private independent face mark for each
+and condition on all others. Each edge value is uniform on $[-1/2,1/2)$
+by translation and possible reflection modulo one, and the two are
+independent. Only pairwise independence is used.
+
+Given any independent partition $\GG$ into finite pieces, let $b_A$ count
+the boundary edges of piece $A$ in these two directions and $b_{AB}$
+count edges between distinct pieces. Let $\sigma_A$ equal $1$ on outgoing
+edges, $-1$ on incoming edges and zero otherwise. By summing divergences,
+\begin{align}
+ K_A&=\phi |A|-\sum_e\sigma_A(e)F_e\in\Z,\quad
+ \big|K_A-\phi |A|\big|\le b_A/2,\quad \E[K_A\mid\GG]=\phi|A|,\nonumber\\
+ \Var(K_A\mid\GG)&=b_A/12,\qquad
+ \Cov(K_A,K_B\mid\GG)=-b_{AB}/12\quad(A\ne B).\label{eq:flux}
+\end{align}
+The last sign comes from opposite orientations at an interface.
+
+\subsection{Cells with enough capacity}
+With independent priorities greedily choose maximal centers at pairwise
+Euclidean distances exceeding an integer $a$ in the full lattice.
+The decreasing-path
+bound in Section~\ref{sec:plane} applies at this single scale. Use nearest
+centers with lexicographic tie breaking. Such Voronoi constructions are
+also used in \cite{GR,CT}. Each cell lies in the radius-$a$ ball and
+contains all lattice sites in the concentric radius-$a/2$ ball. Every
+coordinate-line section is an integer interval or empty, by intersecting
+the half-spaces of the distance comparisons. For $a\ge2\sqrt d$,
+\[
+ |A|\ge (a/(2\sqrt d))^d,\qquad b_A\le4(2a+1)^{d-1},
+\]
+by an inscribed cube and at most two crossings on each line. Choose
+$a\ge\max(2\sqrt d,4\cdot3^{d-1}(2\sqrt d)^d/\alpha)$, so $b_A/|A|\le\alpha$.
+Then $K_A/|A|\in[\alpha/2,1-\alpha/2]$.
+Uniformly fill $K_A$ sites per cell, independently given all counts and
+the partition. The conditional means given the partition alone are $\phi$.
+For $x\in A$, the conditional covariance with $X_y$ is
+\begin{equation}\label{eq:masked}
+ \begin{cases}
+ v,&y=x,\\
+ (b_A/12-|A|v)/(|A|(|A|-1)),&y\in A,\ y\ne x,\\
+ -b_{AB}/(12|A||B|),&y\in B\ne A .
+ \end{cases}
+\end{equation}
+Indeed the second line uses $\E[K_A(K_A-1)\mid\GG]$ and the last uses
+\eqref{eq:flux}. The same-cell sum $b_A/(12|A|)$ cancels the cross-cell
+sum exactly. Beyond $4a+1$ in distance there is no shared edge. Since
+$\alpha/12<v$, the same-cell off-diagonal entries are strictly negative.
+A center occurs at the origin with positive probability, with every
+unit neighbor then in its cell. This proves the signs after averaging.
+The spectrum $\sum_{h\ne0}(-C(h))(1-\cos(h\cdot\theta))$ has only the
+origin as zero and has positive definite Hessian there. The area law
+follows from \eqref{eq:area}. Reading the cell requires finitely many
+center queries followed by finitely many almost surely terminating
+ancestor searches at its boundary. The construction is equivariant
+and finitary even for irrational $\phi$.
+
+\section{Approximation in absolute sum}\label{sec:approx}
+
+Fix $C\in\HH_\phi$, $n,\eta$ as in Theorem~\ref{th:closure}.
+We sample the prescribed law on full boxes and correct the
+box counts to the values assigned by \eqref{eq:flux} on a
+finer partition of the cells. Estimating the correction on each
+box gives a bound on the sum of the displacement errors
+while preserving the mean.
+
+\subsection{Full boxes and a remainder}
+Tile relative to each cell center by boxes of side $n$, retaining complete
+boxes in the cell. If $s$ sites are left, then
+$s\le2dN(2a+1)^{d-1}$. Indeed each intersecting partial box contains a
+crossing unit edge by connectivity, and distinct boxes give distinct
+edges. Count all $d$ directions by coordinate lines. If $s>0$, join
+the first $\lceil8s/(\alpha N)\rceil$ complete boxes in lexicographic
+order to these sites to form a remainder $P$. Take $a$ sufficiently large
+that
+\[
+ \frac{(1+8/\alpha)2dN(2a+1)^{d-1}+N}{(a/(2\sqrt d))^d}
+ \le\min(\eta,1/2).
+\]
+This ensures enough boxes and $|P|\le\eta|A|$. For $s=0$ use no
+remainder. Sending one unit from each remainder site to its cell center
+and comparing with $\eta$ from each cell site shows the probability
+of the origin being in a remainder is at most $\eta$.
+A full box has $4N/n$ boundary edges in the two flow directions.
+The remainder satisfies
+$b_P/2\le2s+2|P|/n\le\alpha|P|/2$. Thus \eqref{eq:flux} on these
+pieces gives feasible counts with proportions in $[\alpha/2,1-\alpha/2]$.
+Fill remainders uniformly.
+
+\subsection{Correcting a finite marginal}
+For each full box draw an independent copy of the target's $Q_n$ marginal,
+independently of the flow. In this subsection condition throughout on the
+partition. Put $Y_x=X_x-\phi$, $S_X=\sum_{x\in Q_n}Y_x$, and
+$T_K=K_{Q_n}-N\phi$ in relative coordinates. The count target is
+independent of the sample and centered after subtraction, so
+\[
+ \E T_K^2=N/(3n),\qquad
+ 0\le\E S_X^2/N=\sum_h w_n(h)C(h)\le b_n,\qquad
+ \E[(S_X-T_K)^2]\le Nt_n.
+\]
+When $S_X>T_K$, remove $S_X-T_K$ ones chosen uniformly. When reversed,
+add $T_K-S_X$ ones uniformly among zeros. The difference is integral.
+Write $Z$ for the corrected sample, with no change if already correct.
+Finally make an independent uniform cyclic shift within the box. Given
+all counts and geometry each shifted position has mean $K_{Q_n}/N$.
+Use independent sampling randomness between pieces.
+
+Before the shift define $a_x'=\E[Z_x-X_x\mid X,K_{Q_n}]$ and
+$\xi_x'=Z_x-X_x-a_x'$. At least $\alpha N/2$ positions are available
+when a change is needed. Hence
+\[
+ |a_x'|\le2|S_X-T_K|/(\alpha N),\qquad
+ \sum_x|a_x'|=|S_X-T_K|,\qquad
+ \E[(a_x')^2]\le4t_n/(\alpha^2N).
+\]
+Given the sample and count, the noise covariance has nonpositive
+off-diagonal entries by $j(j-1)/(l(l-1))\le(j/l)^2$ for choosing
+$j$ of $l\ge2$ positions. For $l\le1$ there is no noise. Its row sums
+are zero by the fixed change, and its trace is at most $|S_X-T_K|$.
+Thus its entrywise absolute sum is at most $2|S_X-T_K|$.
+
+For each $x$ choose $u_y$ to be the sign of $\E[a_x'Y_y]$.
+Then $\E[(\sum_y u_yY_y)^2]\le N\mathcal L$ by summability, giving
+$\sum_y|\E[a_x'Y_y]|\le2\sqrt{\mathcal L t_n}/\alpha$ by Cauchy--Schwarz.
+For $D_{xy}=\E[(Z_x-\phi)(Z_y-\phi)]$ and $D^0_{xy}=C(y-x)$, expand
+$Z-\phi=Y+a'+\xi'$. Terms linear in noise have zero expectation.
+Use the two cross-term bounds, $\E[(\sum_x|a_x'|)^2]\le Nt_n$ and the
+noise estimate to obtain
+\begin{equation}\label{eq:matrix}
+ N^{-1}\sum_{x,y}|D_{xy}-D^0_{xy}|
+ \le4\sqrt{\mathcal L t_n}/\alpha+t_n+2\sqrt{t_n/N}.
+\end{equation}
+
+\subsection{Passing to displacements}
+Define
+\[
+ (\mathcal A D)(h)=\frac{w_n(h)}N
+ \sum_{x,y\in Q_n,\ y-x\equiv h\bmod n}D_{xy}.
+\]
+Conditional on the origin lying in a full box, its relative position
+is uniform by stationarity since each box has one of each position.
+The law of a full box's count conditional on geometry depends only on
+the translated shape by independence of the stationary flow.
+The uniform shift averages each pair over the $N$ congruent pairs, and
+$w_n(h)$ is the fraction of starting positions retaining $h$ in the box.
+Thus $\mathcal A D$ is precisely the same-box contribution under this
+conditioning. Since $\sum_{h\equiv u\bmod n}w_n(h)=1$ by pair counting,
+$\|\mathcal A D\|_1\le N^{-1}\sum_{xy}|D_{xy}|$. Moreover
+\[
+ (\mathcal A D^0)(h)=w_n(h)\sum_{u\equiv h\bmod n}w_n(u) C(u).
+\]
+The original mass at $u$ keeps coefficient $w_n(u)^2$ and sends total
+coefficient $w_n(u)(1-w_n(u))$ elsewhere. The sum of the loss and
+redistribution is at most $3(1-w_n(u))$. Hence
+$\|\mathcal A D^0-C\|_1\le3b_n$.
+
+For any fixed partition the cross-piece formula in \eqref{eq:masked}
+still holds by conditional site means. For $x$ in a piece $A$ the sum
+within that piece is $\Cov(X'_x,K_A\mid\GG)=b_A/(12|A|)$, where $X'$
+is the output. This cancels the cross-piece sum. The support radius
+is still at most $4a+1$, and reading one finite piece and its count is
+finitary. From a full box the cross-piece absolute sum is $1/(3n)$.
+From a remainder all off-diagonal covariances are nonpositive and the
+whole absolute row sum is $2v$. Averaging by origin type and using
+\eqref{eq:matrix} gives \eqref{eq:closure}.
+
+Dominated convergence gives $b_n\to0$. Set $\eta=1/n$ and use
+$1-w_n(h)\le\|h\|_1/n$ for the claimed rate under a first moment.
+Conversely $\ell^1$ convergence preserves the sum and each covariance,
+and a weakly converging subsequence of stationary laws exists by compactness
+of the binary product space. Its limit has the given mean and kernel.
+This proves Theorem~\ref{th:closure}.
+
+\section{Inverse filtering and an obstruction to mixing}\label{sec:filter}
+
+The inverse filter presents a centered bit as a sum of $m$ consecutive
+translates of a square-integrable variable whenever the inverse energy
+is finite. The fractional parts of those translates impose the
+variance bound and identify a cyclic phase at equality.
+
+Write $Y=X_0-\phi$ and $U G=G\circ T$. Assume $I_m<\infty$, since
+otherwise the inequalities hold trivially. In the closed linear span of
+shifts of $Y$, the map $\sum a_j z^j\mapsto\sum a_j U^jY$ from Laurent
+polynomials is isometric for the norm of $L^2(s(\theta)d\theta/(2\pi))$
+by expansion. The polynomials are dense by continuous approximation
+followed by uniform trigonometric approximation. The function $1/P_m$
+therefore corresponds to a real $G$ by conjugate symmetry and evenness of
+the spectrum. Then
+\[
+ P_m(U)G=Y,\qquad \E G^2=I_m,\qquad
+ U^mG-G=UY-Y\in\Z .
+\]
+Let $\mathcal I$ be the invariant sigma field of $T^m$. The average of
+the first $k$ shifts by $U^m$ has multiplier
+$k^{-1}\sum_{j<k}z^{mj}$, bounded by one and tending to zero except at
+finitely many frequencies. By absolute continuity and dominated convergence
+these averages of $G$ tend to zero in $L^2$. Their projections onto
+$\mathcal I$ coincide with that of $G$. It follows that every $U^jG$
+has conditional mean zero given $\mathcal I$.
+
+Put $r_j'=\{U^jG\}$ for $0\le j<m$. These residues are
+$\mathcal I$-measurable. For $g_0(r)=r(1-r)$ we have
+\[
+ \E[(U^jG)^2\mid\mathcal I]\ge g_0(r_j'),
+ \qquad \left\{\sum_{j=0}^{m-1} r_j'\right\}=1-\phi .
+\]
+Indeed write $U^jG=r_j'+k'$ and condition the inequality
+$k'(k'+1)\ge0$ for integer $k'$. The residue of the sum follows from
+$P_m(U)G=Y$. Combining two residues $a,b$ decreases total cost by
+$g_0(a)+g_0(b)-g_0(\{a+b\})$, equal to $2ab$ if $a+b<1$ and
+$2(1-a)(1-b)$ otherwise. It is strictly positive when both are nonzero.
+Thus $mI_m\ge v$. If $T^m$ is ergodic all residues are the same constant
+$(j+1-\phi)/m$ for some $0\le j<m$. Its distance from an integer is at
+least $\alpha/m$, giving
+\[
+ I_m\ge(\alpha/m)(1-\alpha/m)=v/m+(m-1)\alpha^2/m^2 .
+\]
+
+At equality $mI_m=v$ every conditional inequality is an equality and
+exactly one residue is nonzero. On the event that a residue is zero
+the corresponding conditional second moment vanishes. The unique active
+index $J_0$ satisfies $J_0\circ T=J_0-1\bmod m$, and hence is uniform.
+This is a factor of the observed field since the inverse belongs to
+the closed span of its coordinates. On a common full-measure set,
+$U^jG$ can be nonzero only for $j\equiv J_0\bmod m$. Each active
+position $j$ supplies the same value to the $m$ consecutive windows
+starting at $j-m+1,\ldots,j$. Their bits therefore agree. Intersecting
+the translates of the full-measure event gives the assertion on every
+parallel line. The resulting eigenfunction $\exp(2\pi i J_0/m)$ rules
+out mixing.
+
+\subsection{Mixed signs at arbitrary density}
+Take the masked field of Section~\ref{sec:flow}, with covariance $C_*$,
+and repeat each lattice slice $m$ times along the first axis, using a
+uniform independent phase modulo $m$ for the entire grid. Explicitly,
+sample the base field at
+$(\lfloor(x_1+J')/m\rfloor,x_2,\ldots,x_d)$ for $J'$ uniform on
+$\{0,\ldots,m-1\}$. Shifting the first coordinate cycles the phase
+and, upon wrapping, shifts the stationary base by one. The result is
+stationary. Averaging positions within a repeated block gives the
+covariance
+\[
+ \sum_{k\in\Z} (1-|h_1-mk|/m)_+ C_*(k,h_2,\ldots,h_d).
+\]
+Its spectrum is $F_m(\theta_1)f_*(m\theta_1,\theta_2,\ldots,\theta_d)$,
+so it has finite covariance support and zero sum. Along the first axis
+the analogous density is $F_m(\theta)s_*(m\theta)$, giving $I_m=v/m$
+by normalized integration. Transverse unit covariances stay negative,
+whereas the first is $((m-1)v+C_*(e_1))/m>0$, since
+$|C_*(e_1)|\le v/2$ by evenness and the zero sum. Theorem~\ref{th:closure}
+makes this full-rank kernel an absolute-sum limit of members of $\FF_\phi$.
+The argument includes every irrational density.
+
+\section{Exact correction on rational boxes}\label{sec:boxes}
+
+Fixed-cardinality box laws give a finite-dimensional space in which
+covariances can be prescribed exactly. A full-support law gives a
+relative interior point. Shell corrections and finitary placement
+then realize its displacement covariance on the lattice.
+
+Fix $\phi=p/q$ in lowest terms, $d\ge2$,
+$k=N\phi\in\Z$, $2\le k\le N-2$, $N=n^d$. Put
+\[
+ r_q=4\lceil\sqrt q\rceil,\qquad D_q=6r_q+2,\qquad n\ge2D_q+2q .
+\]
+Let $\mathcal V$ choose one representative per nonzero opposite pair in
+$Q_n-Q_n$. For a probability law $\nu$ on $k$-subsets with all site means
+$\phi$ form
+\[
+ A_\nu(h)=N^{-1}\sum_{x,x+h\in Q_n}
+       (\E_\nu X_x X_{x+h}-\phi^2),\qquad h\in\mathcal V.
+\]
+Extend these vectors evenly, with value $v$ at zero and zero outside the
+difference box. Tiling by independent boxes with one uniform global offset
+realizes this covariance, by averaging relative positions. The image
+polytope $\mathcal B_n$ lies in the hyperplane
+$\mathcal H_n^0=\{A:2\sum_{\mathcal V} A(h)=-v\}$ since counts are fixed.
+
+\begin{proposition}\label{prop:boxes}
+The affine hull is $\mathcal H_n^0$, and every relative interior point of
+$\mathcal B_n$ belongs to $\FF_\phi$. Relative interior is equivalent to
+the existence of a representing law positive on every $k$-subset.
+\end{proposition}
+\begin{proof}
+Suppose a linear functional is constant on the image and write its
+symmetric pair coefficients $a_{ij}$ as functions of the unoriented
+displacement. For distinct $i,j,s,t$ choose a disjoint set of $k-2$
+other sites. Starting with the uniform law, perturb its four extensions
+by the pairs $ij,st,is,jt$ by amounts $\epsilon,\epsilon,-\epsilon,
+-\epsilon$, respectively. This preserves mass and marginals. Constancy
+implies $a_{ij}+a_{st}=a_{is}+a_{jt}$. Hence $a_{ij}=b_i+b_j$.
+Indeed $a_{i1}-a_{i2}$ is a common value $c$ for $i\ne1,2$.
+Take $b_1=(a_{12}+c)/2$, $b_2=(a_{12}-c)/2$ and $b_i=a_{i1}-b_1$,
+and substitute into the four-point identity. Consecutive unit edges in
+direction $e_1$ give $b_x=b_{x+2e_1}$. The two-step coefficient is also
+translation invariant, so all such endpoints have the same $b_x$.
+They exhaust the box for $n\ge4$. This proves the affine hull assertion.
+A positive law permits small perturbations in the kernel of the marginal
+and mass constraints. A linear right inverse onto the direction space
+of the image gives a relative neighborhood. Conversely continue the ray
+from the uniform law's image through an interior point slightly farther
+within the image. Expressing the point as a convex combination with
+positive uniform weight proves the witness assertion, with the uniform
+image itself immediate.
+
+We next construct a finitary partition into groups of $q$ sites of maximum
+norm diameter at most $D_q$. In each first-coordinate plane spanned by
+$e_1,e_2$ use the ancestor construction of Section~\ref{sec:flow}, sending
+$a_x\bmod q$ along the arrow. Divergence is one modulo $q$. With independent
+priorities select greedy maximal centers in that plane at maximum-norm
+distances greater than $r_q$ and use nearest cells. Each is within
+$r_q$ of its center and contains a square of radius $\lfloor r_q/2\rfloor$,
+hence at least $16q$ sites. Centers of cells joined by a unit edge lie
+within $2r_q+1$. The square of $4r_q+3$ sites on a side about a center
+splits into sixteen rectangles of diameter at most $r_q$. Thus there are
+at most fifteen neighboring centers. For each ordered pair of neighboring
+cells, take the total outgoing flow between them modulo $q$ in
+$\{0,\ldots,q-1\}$. Reassign that many of the source cell's own sites
+to the target, choosing distinct sites lexicographically in neighbor order.
+There is room since the total sent is at most $15(q-1)$. Summing
+divergence shows the new cell size is a multiple of $q$. Every reassigned
+site is within $3r_q+1$ of its new center. Group in lexicographic order
+by $q$ sites each. This changes membership only, with finitary decisions.
+
+Take a large integer $M$ with $q\mid Mn$ and set $l=Mn+2q+2D_q$.
+To place disjoint cubes of side $l$ covering density near one, let every
+site choose the minimum-mark point $z$ within maximum-norm radius $a>l$
+in a fresh layer. It proposes its containing cube in the tiling with
+corners $z+l\Z^d$. Accept if all sites of that cube choose the same $z$.
+Intersecting accepted cubes coincide. If the minimum in radius $a+l$
+about the origin is in radius $a-l$, its proposal succeeds. Thus coverage
+is at least $((2(a-l)+1)/(2(a+l)+1))^d$, and decisions use finite range.
+
+In each accepted cube take the concentric cube of side $Mn+2q$ and
+let $E$ be the union of all old groups touching this central cube.
+The diameter bound places $E$ within the accepted cube. Tile the inner
+core of side $Mn$ by $n$-boxes. Outside this core, $E$ contains a shell
+of thickness $q$ and some further sites within $D_q$ of the central
+cube. Its size after removing the core is a multiple of $q$.
+Tile the shell by $q$-cubes. Their face graph is connected for $d\ge2$:
+keep a boundary coordinate fixed, move the others to zero, then keep a
+different zero coordinate fixed while moving the first to zero. Assign
+each further site to the shell cube containing its coordinatewise
+projection onto the central cube.
+
+Root a deterministic spanning tree of the shell graph. Process from
+leaves upward. Each shell cube owns its original and assigned sites.
+For each child with remainder $j>0$, complete a separate group using
+$q-j$ of the parent's own sites. There is room since
+$2d(q-1)\le q^d$, which follows for $d=2$ from $(q-2)^2\ge0$ and
+then by induction. Group the remaining own sites in $q$'s and pass
+only the remaining own sites upward. The root has remainder zero.
+Every group uses at most two face-adjacent cubes with attached sites,
+so diameter is at most $2q-1+2D_q\le n-1$. Retain old groups outside
+all the sets $E$.
+
+The density $c$ of cores equals the accepted coverage times $(Mn/l)^d$
+by counting relative positions. First increase $M$, then $a$, to make
+$c$ arbitrarily close to one. Fill each external group independently
+with a uniform $p$-subset and each core $n$-box independently by one
+common box law. All site means conditional on the partition equal $\phi$.
+Conditionally on being inside a core the relative position is uniform.
+The resulting displacement vector is
+\[
+ c A_\nu+(1-c)B_{\rm ext},\qquad
+ B_{\rm ext}(h)=-\frac{v}{q-1}
+ \Pr(0,h\text{ in the same external group}\mid 0\text{ external}).
+\]
+The external vector is even by stationarity and pair exchange, lies in
+$\mathcal H_n^0$ by group size, has no entries outside the difference
+box, and has supremum norm at most $v$. For an interior target $A$ choose
+$c$ close enough that $(A-(1-c)B_{\rm ext})/c$ lies in $\mathcal B_n$,
+using its distance at most $2v(1-c)/c$ from $A$ in the hyperplane.
+Choose a witness for this adjusted vector. If $c=1$, use the original
+witness directly. All group, shell and box queries require only finitely
+many almost surely terminating local operations. This proves the claim.
+\end{proof}
+
+\section{A segment with fixed signs near its endpoint}\label{sec:segment}
+Take $n$ a sufficiently large multiple of $mq$ satisfying the preceding
+size bounds, with $K=N/m>m+1$. Define
+\[
+ b(h)=\ind_{\{h_2=\cdots=h_d=0\}}(1-|h_1|/m)_+,\qquad
+ C_0=v\,\frac{Kb-w_n}{K-1},\qquad
+ C_1=v\,\frac{N\ind_{\{0\}}-w_n}{N-1}.
+\]
+Set $C_t=(1-t)C_0+tC_1$. Divide each row of $Q_n$ in the first direction
+into blocks of length $m$, choose $\phi K$ of the $K$ blocks uniformly,
+and set their sites to one. Same-block covariance is $v$, distinct-block
+covariance is $-v/(K-1)$ by symmetry and fixed count. A uniform grid offset
+gives same-box probability $w_n(h)$ and same-block probability $b(h)$,
+hence $C_0$. Uniform choice of $\phi N$ individual sites gives $C_1$.
+Mixtures of these two box laws give $C_t$ on $[0,1]$. Since
+$\sum_h b(h)=m$ and $\sum_h w_n(h)=N$, the kernels have zero sum.
+For $t>0$ the mixture gives every allowed subset positive probability,
+so Proposition~\ref{prop:boxes} provides an exact finitary realization.
+
+At nonzero displacements with $w_n>0$ and $b=0$ both covariances are
+negative. These include $e_2,e_1+e_2,e_3,\ldots,e_d$, generating the
+lattice even if an axial coefficient vanishes. At $b>0$ off the origin,
+$b\ge1/m$ and $(K/m-1)/(K-1)>1/(N-1)$ since $K\ge m+2$.
+Thus $C_t>0$ there throughout $[0,1/2]$.
+Using $P_n(z)=P_m(z)P_{n/m}(z^m)$ yields
+\begin{align*}
+ f_0(\theta)&=\frac{v F_m(\theta_1)}{K-1}
+ \left[K-F_{n/m}(m\theta_1)\prod_{i=2}^d F_n(\theta_i)\right],\\
+ f_1(\theta)&=\frac v{N-1}\left[N-\prod_{i=1}^d F_n(\theta_i)\right].
+\end{align*}
+Here $F_j(x)=j(1-(j^2-1)x^2/12+O(x^4))$ at zero, as follows by
+expanding the finite squared sum. Both quadratic leading forms are positive
+definite. The endpoint $f_0$ also vanishes on $\theta_1=2\pi/m$, where
+$f_1>0$. Thus $t<0$ gives a negative spectral value. No classification
+for $t>1$ is needed.
+
+Integrating the transverse frequencies and applying the inverse filter gives
+\[
+ I_m(C_0)=\frac{v}{m(K-1)}
+ \int_{-\pi}^{\pi}[K-F_{n/m}(m\theta)]\,\frac{d\theta}{2\pi}=v/m .
+\]
+By Section~\ref{sec:filter} every realization of $C_0$ has the cyclic
+factor. This completes Theorem~\ref{th:phase}. For instance take
+$d=2$, $\phi=1/3$, $m=2$, $n=120$. The inverse variance is $1/9$ and
+the ergodic lower bound is $5/36$, a gap of $1/36$. The only positive
+off-diagonal entries throughout $[0,1/2]$ are at $\pm e_1$.
+
+\section{Formalization and reproducibility}\label{sec:verification}
+
+The accompanying Lean 4.19.0 development with Mathlib4 v4.19.0
+checks Theorems~\ref{th:predict}--\ref{th:phase} and
+Proposition~\ref{prop:boxes}. The theorem statements concern
+probability laws and covariances on the full lattice, including
+the simultaneous radius and covariance bounds of the planar factor.
+The repository lists the Lean declarations and their axioms under
+\texttt{formalization/}. The audited declarations depend only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The formal block-factor proof uses cumulative rounding as in
+Section~\ref{sec:block-upper}. The formal half-density construction
+uses finite nominations and isolated requests to realize the signed
+quartet intensities. Its planar construction uses a lattice hierarchy
+and joint second-moment identities for cells to prove existence,
+local termination and number rigidity. The accompanying Python checks
+evaluate finite instances of rounding, signed autocorrelations,
+box folding, masks, residue inequalities and Laurent polynomial
+division.
+
+\par\medskip
+\noindent The versioned source and proof index are available in the
+\href{https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hyperuniform-ffiid}{research repository}.
+
+\medskip
+\noindent\textbf{AI-assisted research disclosure.}
+Under the author's direction, large language model agents assisted
+with mathematical exploration, proof drafting, literature auditing,
+manuscript revision, and generation of Lean and Python code.
+
+\bibliographystyle{compact}
+\bibliography{refs}
+\end{document}

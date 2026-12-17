@@ -1,0 +1,295 @@
+{
+  "manuscript": "paper/main.tex",
+  "leanModule": "Pilot.Manuscripts.Hyperuniform",
+  "sourceAudit": "formalization/audit/v2.0.0.json",
+  "previousRepository": "https://github.com/foundanotusedname/paper1-hyperuniform-ffiid",
+  "reviewedRevision": "72847c4589defe84d9b1a57af6c85bf7adf9d269",
+  "previousManuscript": {
+    "tag": "v1.0.0",
+    "commit": "6b70e1a99a29c32f9e04ed11d3747a3706869834",
+    "pathInOriginalReleaseIndex": "../releases/paper1-hyperuniform-ffiid/paper/main.tex",
+    "sha256": "ef7ad9807436f487eea2def93c49a591339d5c86f06bf2baff07825ba451143f"
+  },
+  "claims": {
+    "1/th:predict": {
+      "paper": "1",
+      "line": 96,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Prediction and coding]\\label{th:predict}\nFor every $d\\ge1$ and every factor representation,\n\\[\n \\chi_-=0\\quad\\Longrightarrow\\quad\n \\sum_{r\\ge1}r^{d-1}\\tau(r)=\\infty .\n\\]\nConsequently $\\E R^d=\\infty$ for every finitary coding under this hypothesis.\nFor a block factor of radius at most $r$,\n\\[\n \\chi\\ge\\frac{\\delta(1-\\delta)}{(4r+2)^d},\\qquad \\delta=2^{-d}\\alpha .\n\\]\nAt fixed $\\phi,d$ the infimum of $\\chi$ over such factors is of order\n$(1+r)^{-d}$.\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper1Full.TorusCoupling.prediction_diverges",
+          "file": "Pilot/Paper1Full/TorusCoupling.lean",
+          "line": 585,
+          "printLine": 627,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9d1bc44e21c81a02c02e95c24d9f378be25ec4851e3707d571230cf0b6e1746e"
+        },
+        {
+          "name": "Paper1Full.TorusCoupling.coding_moment",
+          "file": "Pilot/Paper1Full/TorusCoupling.lean",
+          "line": 615,
+          "printLine": 628,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9d1bc44e21c81a02c02e95c24d9f378be25ec4851e3707d571230cf0b6e1746e"
+        },
+        {
+          "name": "Paper1Full.Resampling.block_factor_variance_limit",
+          "file": "Pilot/Paper1Full/Resampling.lean",
+          "line": 498,
+          "printLine": 541,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "1367568712814d00802f99c1d9fabf3d0fed8e55c19ed3ac473138ea142e2bd0"
+        },
+        {
+          "name": "Paper1Full.BlockUpper.matching_upper",
+          "file": "Pilot/Paper1Full/BlockUpper.lean",
+          "line": 26,
+          "printLine": 47,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0f84491f15f3a31bf9854ba928e389258e9d95ca675a475ee00f8a8d298e2b8a"
+        },
+        {
+          "name": "Paper1Full.BlockInfimum.fixed_density",
+          "file": "Pilot/Paper1Full/BlockInfimum.lean",
+          "line": 15,
+          "printLine": 45,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "bd3e370862d2c31336ee31927fa0db0eef7da4ba7897d5a51685de78d91b848e"
+        }
+      ]
+    },
+    "1/th:sharp": {
+      "paper": "1",
+      "line": 111,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Critical tails]\\label{th:sharp}\nAt every real density and in every $d\\ge1$ there is a finitary hyperuniform\nfactor with $C(h)\\le0$ for $h\\ne0$ and\n\\[\n \\Pr(R>t)+\\sum_{\\|h\\|_\\infty>t}|C(h)|\\le c_d(1+t)^{-d}.\n\\]\nOne can require finite support and $C(e_i)<0$ for all coordinate vectors,\nretaining $\\Pr(R>t)\\le c_{d,\\phi}(1+t)^{-d}$ and nonpositive off-diagonal\ncovariances, in the following cases:\n\\begin{enumerate}\n\\item $d\\ge3$, $\\phi=1/2$. For every finite symmetric enlargement of the\noff-diagonal support there is a nonempty relatively open set of such kernels\nin the probability simplex $p_h=-8C(h)$ on representatives of opposite pairs.\n\\item $d=2$, every $\\phi\\in(0,1)$. Every stationary realization with the same\nmoments is number rigid.\n\\end{enumerate}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper1Tail.Pivotal.critical_tails",
+          "file": "Pilot/Paper1Tail/PivotalSharp.lean",
+          "line": 12,
+          "printLine": 34,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "850d7259c2c8503ce25f4e75dcc45c67be39b5e920cefb8ff88c7f3d7a467829"
+        },
+        {
+          "name": "Paper1Tail.Merge.critical_half_density",
+          "file": "Pilot/Paper1Tail/QuartetSharp.lean",
+          "line": 32,
+          "printLine": 54,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0ad5f98a0110ffb739fadce8f8d3c4794f25a4aab0d46fcd5a9d14ca0d8a2462"
+        },
+        {
+          "name": "Paper1Tail.critical_planar",
+          "file": "Pilot/Paper1Tail/PlanarLatticeSharp.lean",
+          "line": 16,
+          "printLine": 38,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "14d57cd8fd2af545a00b3a46d2be9697513507cf5db32317d1dff943bc7e5ebf"
+        },
+        {
+          "name": "Paper1Tail.CriticalFactor.hyperuniform",
+          "file": "Pilot/Paper1Tail/PlanarReadRigidity.lean",
+          "line": 14,
+          "printLine": 39,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "10cb64a4bac9e744da9b3cc69c4e22770bbc1ed6415ba7f6cae66badc763886c"
+        },
+        {
+          "name": "Paper1Tail.CriticalFactor.simultaneous_moments",
+          "file": "Pilot/Paper1Tail/PlanarReadMoments.lean",
+          "line": 66,
+          "printLine": 80,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "91be5cd200b38b62e1a422d61084efef3d64ae4b4458bb3bfb025a11955e00f6"
+        },
+        {
+          "name": "Paper1Tail.CriticalFactor.planar_rigidity",
+          "file": "Pilot/Paper1Tail/PlanarReadRigidity.lean",
+          "line": 27,
+          "printLine": 40,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "10cb64a4bac9e744da9b3cc69c4e22770bbc1ed6415ba7f6cae66badc763886c"
+        }
+      ]
+    },
+    "1/th:closure": {
+      "paper": "1",
+      "line": 139,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Real densities and closure]\\label{th:closure}\nFor $d\\ge2$ and all real $\\phi\\in(0,1)$, $\\FF_\\phi$ contains a kernel\nnonpositive off the origin and strictly negative at each $e_i$. Moreover,\n\\[\n \\HH_\\phi=\\overline{\\FF_\\phi}^{\\,\\ell^1}.\n\\]\nWrite $\\mathcal L=\\|C\\|_1$, $N=n^d$,\n$b_n=\\sum_h(1-w_n(h))|C(h)|$, $t_n=b_n+1/(3n)$.\nFor $C\\in\\HH_\\phi$, $n\\ge8/\\alpha$ and $\\eta>0$, some\n$C'\\in\\FF_\\phi$ satisfies\n\\begin{equation}\\label{eq:closure}\n \\|C'-C\\|_1\\le 3b_n+\\frac4\\alpha\\sqrt{\\mathcal L t_n}\n +t_n+2\\sqrt{t_n/N}+\\frac1{3n}+\\eta(2v+\\mathcal L).\n\\end{equation}\nIn particular the error can be $O(n^{-1/2})$ if\n$\\sum_h\\|h\\|_1|C(h)|<\\infty$.\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper1.Closure.real_density_and_closure",
+          "file": "Pilot/Paper1Closure/RealTopology.lean",
+          "line": 55,
+          "printLine": 84,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "73d090007f909fedce2a759b2b620f396c1d22dfd988cdef487a798ac78d071c"
+        }
+      ]
+    },
+    "1/th:phase": {
+      "paper": "1",
+      "line": 164,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Inverse filtering and cyclic factors]\\label{th:phase}\nIf the covariance on the $u$-line has spectral density $s$ with respect to\nnormalized Haar measure, then\n\\[\n I_m=\\int_{-\\pi}^{\\pi}\\frac{s(\\theta)}{|P_m(e^{i\\theta})|^2}\n \\frac{d\\theta}{2\\pi}\\ \\ge\\ \\frac vm,\\qquad\n I_m\\ge\\frac vm+\\frac{(m-1)\\alpha^2}{m^2}\n \\quad\\text{if $T^m$ is ergodic}.\n\\]\nEquality in the first inequality forces a uniform cyclic factor of order $m$\nin every stationary realization with these moments. Each parallel line\nconsists of constant blocks of length $m$ with a possibly line-dependent phase.\n\nFor $d\\ge2$ and every real density there are full-rank mixed-sign members\nof $\\HH_\\phi$ of finite support with this equality, hence with no mixing\nrealization. For rational $\\phi$ there is an explicit segment\n$(C_t)_{0\\le t\\le1}$ in $\\HH_\\phi$ with finite support, generating $\\Z^d$\nand having positive definite quadratic leading term at frequency zero.\nIt admits a mixing realization exactly for $t>0$, equivalently a finitary\nfactor realization on this segment exactly for $t>0$. The support and\nsign pattern are constant on $[0,1/2]$.\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper1Phase.Spectral.extended_obstruction",
+          "file": "Pilot/Paper1Phase/SpectralFilterExtended.lean",
+          "line": 16,
+          "printLine": 51,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "297c40fe395f8162e5ba1845923dcddc541801aee6666c1e7a2f2c6d53e8ce96"
+        },
+        {
+          "name": "Paper1Phase.Spectral.binary_spectral_phase",
+          "file": "Pilot/Paper1Phase/SpectralFilterBinary.lean",
+          "line": 14,
+          "printLine": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "fdfbda518caee2287f9e5019118ed3bbdccf44fd2f253c8666b2f8bd35fa0f26"
+        },
+        {
+          "name": "Paper1Phase.Spectral.lattice_spectral_equality",
+          "file": "Pilot/Paper1Phase/SpectralFilterLattice.lean",
+          "line": 14,
+          "printLine": 46,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "b88949a4ba1ef6c74667a5b2b331e17e0ca379ac81abcf7f6a115dc459793493"
+        },
+        {
+          "name": "Paper1.RankPhase.every_density",
+          "file": "Pilot/Paper1Phase/RankPhaseEvery.lean",
+          "line": 13,
+          "printLine": 25,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9e9e61786e9dc5b694643643e328cd345c6c9c6504528ff8a32160b6515a7e57"
+        },
+        {
+          "name": "Paper1.RankPhase.rational_phase",
+          "file": "Pilot/Paper1Phase/RankPhaseRational.lean",
+          "line": 50,
+          "printLine": 94,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "e0f220ceddae122e309972aea9b1a654f872872510aa2ac9143ea3a86945c8b7"
+        }
+      ]
+    },
+    "1/prop:boxes": {
+      "paper": "1",
+      "line": 1130,
+      "kind": "proposition",
+      "text": "\\begin{proposition}\\label{prop:boxes}\nThe affine hull is $\\mathcal H_n^0$, and every relative interior point of\n$\\mathcal B_n$ belongs to $\\FF_\\phi$. Relative interior is equivalent to\nthe existence of a representing law positive on every $k$-subset.\n\\end{proposition}",
+      "proofs": [
+        {
+          "name": "Paper1.Boxes.prop_boxes",
+          "file": "Pilot/Paper1Boxes/Proposition.lean",
+          "line": 96,
+          "printLine": 137,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "6b807eed47d775c812b6f03f3ae55a5efadfd4c83978ad699749b87a9e1a5c65"
+        },
+        {
+          "name": "Paper1.Boxes.witness_nonempty",
+          "file": "Pilot/Paper1Boxes/Proposition.lean",
+          "line": 108,
+          "printLine": 138,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "6b807eed47d775c812b6f03f3ae55a5efadfd4c83978ad699749b87a9e1a5c65"
+        },
+        {
+          "name": "Paper1.Boxes.half_density_example",
+          "file": "Pilot/Paper1Boxes/Proposition.lean",
+          "line": 115,
+          "printLine": 134,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "6b807eed47d775c812b6f03f3ae55a5efadfd4c83978ad699749b87a9e1a5c65"
+        }
+      ]
+    }
+  }
+}

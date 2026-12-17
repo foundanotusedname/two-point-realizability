@@ -1,0 +1,7 @@
+name = "stepBounds"
+version = "1.0.0"
+defaultTargets = ["TwoPoint"]
+
+[[lean_lib]]
+name = "TwoPoint"
+roots = ["TwoPoint.Law", "TwoPoint.EuclidA", "TwoPoint.OrderA", "TwoPoint.BandA", "TwoPoint.LineA"]

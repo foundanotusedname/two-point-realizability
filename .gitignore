@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.ilean
+*.aux
+*.bbl
+*.blg
+*.fls
+*.log
+!papers/*/scripts/verify.log
+*.out
+*.synctex.gz
+*.toc
+__pycache__/
+*.py[cod]

@@ -1,0 +1,179 @@
+{
+  "manuscript": "paper/main.tex",
+  "leanModule": "Pilot.Manuscripts.RadialGibbs",
+  "sourceAudit": "formalization/audit/v2.0.0.json",
+  "previousRepository": "https://github.com/foundanotusedname/paper2-radial-gibbs-closure",
+  "reviewedRevision": "171352786cba4f48dd26ea86ee6735ead2fb076f",
+  "previousManuscript": {
+    "tag": "v1.0.0",
+    "commit": "37a38bb0201a35e316b1be243fac766ff84f65b0",
+    "pathInOriginalReleaseIndex": "../releases/paper2-radial-gibbs-closure/paper/main.tex",
+    "sha256": "b1a2cebbcae7dc054685998a967009dfa56c5296e5e1a0c830fd421397c75aac"
+  },
+  "claims": {
+    "2/th:closure": {
+      "paper": "2",
+      "line": 140,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Weak closure at exact intensity]\\label{th:closure}\nLet $d\\ge2$. Let $P$ be a stationary simple point process with intensity\n$0<\\rho<\\infty$ and $\\E_P N_B^2<\\infty$ for every bounded $B$.\nWith normalized Haar measure on $O(d)$ set\n$\\bar P=\\int_{O(d)} Q_*P\\dd Q$.\nThere are translation-ergodic stationary infinite-volume grand\ncanonical DLR states $P_n$, each of intensity exactly $\\rho$, with\nfinite positive activities and bounded nonnegative pair potentials\n$v_n(x)=u_n(|x|)\\in C_c^\\infty(\\R^d)$, such that\n\\[\n P_n\\Rightarrow\\bar P,\\qquad\n \\alpha^{(2)}_{P_n}\\xrightarrow{\\rm vague}\\alpha^{(2)}_{\\bar P}.\n\\]\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.Period.radial_gibbs_weak_closure",
+          "file": "Pilot/Paper2Full/PeriodBorelClosure.lean",
+          "line": 16,
+          "printLine": 77,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "b57239fea748946d895880e49ae96a31c99331e3b5c448593edb93e7da5adeab"
+        }
+      ]
+    },
+    "2/th:geometry": {
+      "paper": "2",
+      "line": 177,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Containment from allowed distances]\\label{th:geometry}\nFor a template as in \\eqref{eq:template}, let $X\\subset\\R^d$ have\n$\\limsup_{R\\to\\infty}\\#(X\\cap B_R(0))/|B_R(0)|>0$. If\n$|x-y|\\in D$ for every distinct $x,y\\in X$, then\n$X\\subset QA+b$ for some $Q\\in O(d)$ and $b\\in\\R^d$.\nNo multiplicities, labels or periodicity of $X$ are prescribed.\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.containment_release",
+          "file": "Pilot/Paper2Full/RadialUpperDensity.lean",
+          "line": 56,
+          "printLine": 65,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "4c48339e7a4da5b1ceb77373ddc5c3867b691b69a3ba4f6fb24da5e6cb05a876"
+        },
+        {
+          "name": "Paper2.abundant_of_ball_limsup",
+          "file": "Pilot/Paper2Full/RadialUpperDensity.lean",
+          "line": 21,
+          "printLine": 64,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "4c48339e7a4da5b1ceb77373ddc5c3867b691b69a3ba4f6fb24da5e6cb05a876"
+        },
+        {
+          "name": "Paper2.containment_from_distances",
+          "file": "Pilot/Paper2Full/Geometry.lean",
+          "line": 436,
+          "printLine": 495,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0a8e2df1b9f02d46576b670c69c25514910c521233d546421d1f03e2d7305959"
+        }
+      ]
+    },
+    "2/th:exact": {
+      "paper": "2",
+      "line": 185,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Exact obstruction at positive spectrum]\\label{th:exact}\nLet $d\\ge1$, $\\rho,\\alpha>0$, and let $k\\in C_c^\\infty(\\R^d)$ be a\nradial probability density. Set $\\widetilde k(x)=k(-x)$ and\n$w=k*\\widetilde k$. Then\n\\begin{equation}\\label{eq:target}\n  g_2=1+\\alpha w,\\qquad S(t)=1+\\rho\\alpha|\\widehat k(t)|^2\\ge1\n\\end{equation}\nhas a stationary simple isotropic realization of intensity $\\rho$\nwith finite dependence, hence mixing of all orders, and no hard core.\nThe following statements hold.\n\\begin{enumerate}\n\\item No stationary realization of these moments satisfies either\nspecification above. No stability or ergodicity hypothesis is needed.\n\\item In the real even space $L^1\\cap L^\\infty$ with sum norm, in\ncoordinates $h=g_2-1$, the target is interior to the realizable set at\nfixed $\\rho$ whenever\n$0<\\alpha<\\min\\{1/(4\\|w\\|_\\infty),1/(2e\\rho)\\}$.\n\\item Among all stationary realizations the infimum of specific\nrelative entropy with respect to Poisson of intensity $\\rho$ is zero.\nNo realization attains it.\n\\item Let stationary grand canonical DLR states of intensity $\\rho$\nhave pair correlations $g_n$ with $\\|g_n-g_2\\|_\\infty\\to0$ in\nessential supremum norm. If their laws converge weakly to a process\nwith the prescribed factorial moments, then $\\|v_n\\|_1\\to\\infty$.\n\\end{enumerate}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.exact_obstruction_release",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 35,
+          "printLine": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.angularFT_eq",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 15,
+          "printLine": 86,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.angular_spectrum",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 27,
+          "printLine": 87,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.exact_obstruction",
+          "file": "Pilot/Paper2Full/ExactObstruction.lean",
+          "line": 16,
+          "printLine": 74,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "db23d912d11472e89bb4777e6897db80767c4c2a027ea375b6869eadca10bdc6"
+        },
+        {
+          "name": "Paper2.PairProcess.autocorrelation_interior",
+          "file": "Pilot/Paper2Full/AutocorrelationInterior.lean",
+          "line": 33,
+          "printLine": 46,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "c1cb5ebf37d937dcbf739160d0176dbf24938199420f52894a17aa305dfe72ff"
+        },
+        {
+          "name": "Paper2.Rare.specific_infimum",
+          "file": "Pilot/Paper2Full/SpecificInfimum.lean",
+          "line": 20,
+          "printLine": 48,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0141a1ab96a129042cd03ccde30730d448d9610feab764a5d3aabf705bfd155d"
+        }
+      ]
+    },
+    "2/prop:lattice": {
+      "paper": "2",
+      "line": 1132,
+      "kind": "proposition",
+      "text": "\\begin{proposition}\\label{prop:lattice}\nFor every fixed finite $R$ and $0<s\\le1$, no sequence of stationary\npositive-temperature Gibbs laws on $\\Z$ with translation-invariant\none-site and pair interactions of range at most $R$ can have means\ntending to zero and all correlations tending to $K_s$. Couplings\ncan be unbounded along the sequence, and one-site and pair exclusions\nare allowed.\n\\end{proposition}",
+      "proofs": [
+        {
+          "name": "Paper2.Lattice.Interval.fixed_range_obstruction",
+          "file": "Pilot/Paper2Full/ZeroRange.lean",
+          "line": 80,
+          "printLine": 93,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "396113b3b81f7ffb77cdb7fa48a1d475f9a00c5400f10faf21137243564672a5"
+        }
+      ]
+    }
+  }
+}
