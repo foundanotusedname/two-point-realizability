@@ -2,6 +2,8 @@
 
 **foundanotusedname** · Preprint v1.0.0 · 17 December 2026
 
+[v1.0.0 DOI](https://doi.org/10.5281/zenodo.25420298) · [All versions](https://doi.org/10.5281/zenodo.25420297)
+
 [Full preprint](paper/main.pdf) · [Step-only extract](paper/step.pdf) · [LaTeX source](paper/main.tex) · [Computational supplement](repro/README.md) · [Versioned files](https://github.com/foundanotusedname/two-point-realizability/tree/ergodic-hardcore-step-v1.0.0/papers/ergodic-hardcore-step)
 
 For the planar hard-core step we obtain the maximum intensity 1/π among stationary, translation-ergodic simple point processes. The full paper also gives the optimal intensity in a neighborhood of the step and proves sharpness of the second moment power for a uniform neighborhood. The shorter extract isolates the step theorem and its proof. It is part of this preprint.
