@@ -16,5 +16,10 @@ preferred-citation:
     - family-names: foundanotusedname
   year: 2026
   version: "1.1.0"
+  doi: 10.5281/zenodo.25407224
   license: CC-BY-4.0
+  identifiers:
+    - type: doi
+      value: 10.5281/zenodo.25407223
+      description: "Zenodo concept DOI for all versions of the preprint."
   url: https://github.com/foundanotusedname/two-point-realizability/tree/planar-covariance-v1.1.0/papers/planar-covariance-kernels

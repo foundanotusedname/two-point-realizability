@@ -2,6 +2,8 @@
 
 [foundanotusedname](https://github.com/foundanotusedname) · Preprint 1.1.0
 
+[10.5281/zenodo.25407224](https://doi.org/10.5281/zenodo.25407224) · [All versions](https://doi.org/10.5281/zenodo.25407223)
+
 [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Citation](CITATION.cff) · [Finite verification](verification/README.md)
 
 At half filling on the square lattice, we realize prescribed finite-support, zero-sum covariances with nonpositive off-diagonal coefficients whose support generates a rank-two group. The coding-radius tail is bounded above by a constant times (1 + r)⁻². Every representation has local prediction error at least a positive constant times (1 + r)⁻² at each radius. We also treat mixed-sign perturbations. For nearest neighbors with weak-axis weight ε, the optimal all-radius tail constant has order ε⁻².

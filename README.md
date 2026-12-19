@@ -9,7 +9,7 @@ These preprints study which second moments occur for lattice fields and continuu
 | Sharp coding-radius exponents, finite-support hyperuniformity, and ℓ¹ closure | [Paper and proof index](papers/hyperuniform-ffiid/README.md) · [PDF](papers/hyperuniform-ffiid/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334365) · [All versions](https://doi.org/10.5281/zenodo.25257389) |
 | Weak closure of radial Gibbs states and obstructions at strictly positive spectrum | [Paper and proof index](papers/radial-gibbs-closure/README.md) · [PDF](papers/radial-gibbs-closure/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334366) · [All versions](https://doi.org/10.5281/zenodo.25257392) |
 | Quantitative bounds for the continuum hard-core step correlation | [Paper and proof index](papers/hardcore-step-bounds/README.md) · [PDF](papers/hardcore-step-bounds/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334368) · [All versions](https://doi.org/10.5281/zenodo.25257394) |
-| Sharp coding tails for prescribed planar binary covariances | [Paper and verification](papers/planar-covariance-kernels/README.md) · [PDF](papers/planar-covariance-kernels/paper/main.pdf) | [Preprint archive](https://github.com/foundanotusedname/paper-b2-fixed-kernel) |
+| Sharp coding tails for prescribed planar binary covariances | [Paper and verification](papers/planar-covariance-kernels/README.md) · [PDF](papers/planar-covariance-kernels/paper/main.pdf) · [Preprint archive](https://github.com/foundanotusedname/paper-b2-fixed-kernel) | [v1.1.0 DOI](https://doi.org/10.5281/zenodo.25407224) · [All versions](https://doi.org/10.5281/zenodo.25407223) |
 
 ## Build and check
 
