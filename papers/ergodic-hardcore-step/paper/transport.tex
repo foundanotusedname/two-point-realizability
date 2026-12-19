@@ -1,0 +1,203 @@
+\section{Transport between rows}\label{app:transport}
+\begin{proof}[Proof of Lemma~\ref{lem:transport}]
+We first prescribe changes in the ordered displacement measure by matching
+points in different rows. Call a point before its sign displacement a
+\emph{centre}, retaining its jitter $\xi$. Write
+$\omega=(\varphi,a,d)$ and
+$\lambda(d\omega)=p(a,d)\,da\,dd\,d\varphi/(2\pi)$.
+At fixed $\omega$ each other row has intensity $dx/a$ along $e$,
+even conditional on the starting row. Indeed, integration over the
+independent phase unfolds the sum over labels into an integral over
+$\R$, which averaging over the jitters preserves. Each component has
+intensity $b/\pi$, so sampling a starting centre preserves $\lambda$.
+Thus the ordered cross-row displacements per centre have the representation
+\[
+ u=xe+\ell sn,\qquad
+ d\Lambda=\lambda(d\omega)\sum_{\ell\ne0}\frac{dx}{a},
+ \qquad D(u,v)=\delta_u-\tfrac12(\delta_{u+v}+\delta_{u-v}).
+\]
+Here and below $C$ may change from line to line and is uniform in $b$.
+
+Let $B(\omega,u)$ be real, Borel and even in $u$. Suppose that
+\begin{equation}\label{eq:line}
+ \sup_{\omega,\ell\ne0,x}|B(\omega,xe+\ell sn)|
+ +\sup_\omega\sum_{j\ne0}\int_{\R}|B(\omega,xe+jsn)|\,dx
+ \le\epsilon .
+\end{equation}
+For $\epsilon\le c\tau$, one branch of mass $\tau$ can contribute the
+change $\int B(\omega,u)D(u,de)\,d\Lambda$, including its weight.
+
+To see this, condition on the centres and parameters and independently
+propose each unordered cross-row edge $E$ with probability
+$q_E=4|B(\omega,u)|/\tau$. Keep a proposed edge if no other proposal
+meets either endpoint. For fixed endpoint labels let $\mathcal F_E$
+contain the parameters, all phases and the two endpoint jitters.
+Define $t_E$ to be the conditional probability given $\mathcal F_E$
+that no competing proposal meets $E$. In each row the remaining centres
+have conditional intensity density at most the jitter density bound
+$C_\xi$, since their possible horizontal intervals are disjoint.
+Excluding both endpoints and summing from each one, the union bound gives
+\[
+ t_E\ge 1-8C_\xi\epsilon/\tau\ge\tfrac12,\qquad
+ c=\min\{1/4,1/(16C_\xi)\}.
+\]
+This allows competing edges to share a third centre. Integrating the
+countable product of $1-q_{E'}$ over competing edges $E'$ against the
+remaining jitters gives a measurable, translation covariant version of
+$t_E$. The proposal coin of $E$ is independent of the competition given
+$\mathcal F_E$.
+
+Given the geometry and matching, assign independent signs to distinct
+unmatched centres and independent sign pairs to distinct kept edges,
+all groups mutually independent. Use fair marginals and on a kept edge
+give $(\alpha,\beta)\in\{-1,1\}^2$ probability
+$(1+\alpha\beta\,\operatorname{sgn}(B)/(2t_E))/4$.
+If $E$ is absent its endpoints belong to different groups. Thus their
+conditional correlation given $\mathcal F_E$ is
+$q_E t_E\operatorname{sgn}(B)/(2t_E)=2B/\tau$.
+All signs within any one row remain independent and fair. These countable
+choices commute in law with the relabellings induced by phase shifts,
+giving stationarity. The spacing within a row is at least
+$1.9-0.1-0.2=1.6$, and different rows are at least $s>1.4$ apart.
+
+A fair pair of correlation $v$ changes its displacement law by
+$(v/2)D(u,de)$ relative to independent signs. At fixed $\omega$ the
+stationary centre-pair measure marked by the displacement and both signs
+factors into Lebesgue measure in the starting position and a measure
+on the marks. Local finiteness for bounded displacements follows from
+the separation of centres. Moving the starting position by
+$d\alpha e/2$ preserves its Lebesgue factor, while the displacement
+becomes $u+(\beta-\alpha)de/2$. Multiplication by $\tau$ therefore
+gives the claimed change, absolutely integrable by \eqref{eq:line}.
+
+\medskip
+\noindent\emph{Parameters at a fixed displacement.}
+For $|z|>1000$ put $t=n\cdot z$ and
+$\chi(\varphi,z)=\mathbf{1}_{\{1/2\le |t|/|z|\le3/4\}}$.
+At fixed $\varphi,\ell,d$ the substitution $z=xe+\ell sn$ gives
+$x=e\cdot z$, $a=a_\ell=\ell\pi/(bt)$ and $dx\,da/a=dz/|t|$.
+Consequently $\chi\,d\Lambda=dz\,K_z$ with
+\begin{equation}\label{eq:kernel}
+ K_z(d\varphi,dd,\ell)=
+ \frac{\chi(\varphi,z)p(a_\ell,d)}{2\pi |t|}\,d\varphi\,dd .
+\end{equation}
+We sum over $\ell t>0$ with $1.9\le a_\ell\le2.1$, taking zero
+elsewhere, and evaluate $\omega$ at $a_\ell$ in these integrals.
+The projection onto $(\varphi,d)$ has bounded density since
+$O(|z|)$ indices contribute at most $C/|z|$ each. The mass
+$W(z)=\int K_z$ satisfies $c_0\le W(z)\le C$ for some $c_0>0$.
+Indeed $p$ has a positive minimum on
+$[1.95,2.05]\times[0.12,0.18]$. For each allowed angle the corresponding
+interval of indices has length $0.1b|t|/\pi>0.015|z|$, and the set of
+angles has fixed positive length. Negating $z$ only reverses $\ell$.
+
+\medskip
+\noindent\emph{First matching.}
+Choose an even Borel representative with $|H(z)|\le\|H\|_\infty$
+everywhere and $H(z)=0$ for $|z|\le2000$. The case $\delta=0$ is
+immediate. For $\delta>0$ we claim that
+\begin{equation}\label{eq:average}
+ L(\omega)=\sum_{j\ne0}\int_{\R}|H(xe+jsn)|\,dx,\qquad
+ \int L(\omega)\,dK_z\le C\delta\quad (|z|>1000).
+\end{equation}
+Fix an admissible $\ell$. Now $s=t/\ell$ and
+$1.4/0.75\le |z|/|\ell|\le1.7/0.5$. Put
+$y_j=(j/\ell)z$ and $q=x-(j/\ell)e\cdot z$. Then
+$y=xe+jsn=y_j+qe$. On each of $q>0$ and $q<0$ this is a polar
+substitution in $(q,\varphi)$ with Jacobian $|q|$. The set $q=0$
+is null. Integrating out $d$ and retaining $|y|\ge1.4|j|$, we bound
+the contribution by $C/|z|$ times
+\[
+ \sum_{j\ne0}\int_{|y|\ge1.4|j|}\frac{|H(y)|}{|y-y_j|}\,dy .
+\]
+At distance at least one the multiplicity is at most $C|y|$.
+Distances below $|j|^{-2}$ cost at most
+$2\pi\|H\|_\infty\sum_{j\ne0}|j|^{-2}$ in total. In the intervening
+range the kernel is at most $j^2\le C|y|^2$ and the unit balls have
+bounded overlap by the spacing of the $y_j$. Summing over $\ell$
+proves \eqref{eq:average}.
+
+Take $G=\{\omega\mid L(\omega)\le C_0\delta\}$ with $C_0$ large enough
+that Markov's inequality gives $W_G(z)=K_z(G)\ge c_0/2$ for every
+$|z|>1000$. Use
+\[
+ B_1(\omega,u)=\frac{\mathbf{1}_G(\omega)\chi(\varphi,u)H(u)}{W_G(u)}
+ \quad (|u|>2000),\qquad
+ \nu_z^1=\mathbf{1}_G K_z/W_G(z).
+\]
+Extend $B_1$ by zero. It is even in $u$ and the left side of
+\eqref{eq:line} is at most $C\delta$. By \eqref{eq:kernel} the change
+is $(H-H_1)\,dy$, with
+\[
+ H_1(y)\,dy=\int H(z)\,dz\int
+ \tfrac12(\delta_{z+de}+\delta_{z-de})\,d\nu_z^1 .
+\]
+The projected density of $\nu_z^1$ is uniformly bounded and the polar
+Jacobian is $d\ge0.1$. The polar density formula thus gives an even
+Borel version satisfying everywhere
+\begin{equation}\label{eq:smooth}
+ |H_1(y)|\le C\int_{|y-z|\le0.2}|H(z)|\,dz .
+\end{equation}
+In particular $H_1$ vanishes on $|y|\le1999$, has the same integral
+as $H$, and satisfies $L_2(H_1)\le C L_2(H)$.
+
+\medskip
+\noindent\emph{Second matching.}
+For $|z|>1000$ put $m(z)=\lfloor |z|\rfloor$ and
+$A(\omega,z)=\chi(\varphi,z)H_1(z)/W(z)$, extending both by zero.
+For $l\in\Z$ write $z_l=u-lde$ and set
+\[
+ B_2(\omega,u)=\sum_{l\in\Z}(m(z_l)-|l|)_+ A(\omega,z_l).
+\]
+Reversing $l$ gives evenness. Each contributing term satisfies
+$|u|\ge0.8|z_l|$, so the sum is pointwise finite.
+In \eqref{eq:smooth} each $y$ lies within $0.2$ of at most five $z_l$,
+since $d\ge0.1$, and then $m(z_l)\le |y|+0.2$.
+Hence $|B_2|\le C L_2(H)$.
+
+On each row translate $x$ by $-ld$ term by term. Writing $u_j=xe+jsn$
+and using $\sum_l(m-|l|)_+=m^2$ gives
+\[
+ \sum_{j\ne0}\int_{\R}\sum_l (m(u_j-lde)-|l|)_+
+        |A(\omega,u_j-lde)|\,dx
+ \le C\sum_{j\ne0}\int_{\R}(1+|u_j|^2)|H_1(u_j)|\,dx
+ \le C L_2(H).
+\]
+Indeed, after \eqref{eq:smooth} and Tonelli, each ball of radius $0.2$
+meets at most one row, in a chord of length at most $0.4$, and the
+weight varies by a bounded factor on the ball. This proves
+\eqref{eq:line} for $B_2$ with $\epsilon=C L_2(H)$. Taking $\delta$
+sufficiently small compared with $\tau$ permits both matchings.
+The total variation summed over the expanded terms is at most
+\[
+ 2\int\sum_l(m(z_l)-|l|)_+|A(\omega,z_l)|\,d\Lambda
+ \le C L_2(H).
+\]
+We may therefore translate each term and regroup at the original
+vector $z=u-lde$. The horizontal measure is invariant, and $m,\chi,W$
+are all evaluated at $z$. For every positive integer $m$,
+\begin{equation}\label{eq:triangle}
+ \sum_{l\in\Z}(m-|l|)_+ D(z+lv,v)=D(z,mv).
+\end{equation}
+The triangular weights are affine between $-m,0,m$, leaving just the
+three coefficients $-1/2,1,-1/2$. Taking $v=de$ and applying
+\eqref{eq:kernel} yields a change $(H_1-H_2)\,dy$, where
+\[
+ H_2(y)\,dy=\int H_1(z)\,dz\int
+ \tfrac12(\delta_{z+m(z)de}+\delta_{z-m(z)de})\,\frac{dK_z}{W(z)} .
+\]
+This preserves the integral and evenness. The image satisfies
+$0.8|z|\le |y|\le1.2|z|$, hence $|y|>1500$. For fixed $z$ the
+Jacobian in $(\varphi,d)$ is $m(z)^2d\ge c'|z|^2$ on the contributing
+set, with $c'>0$. Thus
+\[
+ |H_2(y)|\le C|y|^{-2}
+ \int_{|y|/1.2\le |z|\le |y|/0.8}|H_1(z)|\,dz .
+\]
+For $j\le|y|<j+1$, $j\ge1$, enlarge the radial interval of integration
+to $[j/1.2,(j+1)/0.8]$. After multiplication by $(j+1)^2|y|$ the
+coefficient is at most $Cj$. For each $z$ the sum of such $j$ is at
+most $C(1+|z|^2)$. Tonelli now bounds the required sum of essential
+suprema by $C L_2(H_1)\le C L_2(H)$. Adding the two changes cancels
+$H_1$ and proves the lemma.
+\end{proof}

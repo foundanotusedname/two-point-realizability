@@ -1,0 +1,224 @@
+\section{Inputs at a nearby intensity}\label{sec:local}
+We turn to the second claim. Here the difficulty is that small area
+integrals do not give uniform control on rays. Even truncation in
+radius need not converge in $\mathcal Y$. We first build stationary
+inputs for which a small fraction of the points can later move.
+
+\begin{theorem}[Stationary neighborhood, computer-assisted]\label{th:local}
+For $\yn h<10^{-220}$, a stationary realization exists precisely at
+$0<\rho\le\rho_*(h)$. It may be taken rotation invariant for radial
+$h$. This statement allows mixtures.
+\end{theorem}
+
+We first give a continuity proof for some positive radius.
+Appendix~\ref{app:radius} gives the stated numerical choice with a
+fixed table. Set $\rho=\rho_*(h)$ and $b=\pi\rho$. Retain the notation
+$R_1,E_*,Q,\theta_0$ and the bounds \eqref{eq:room} of
+Section~\ref{sec:balance}.
+
+\subsection{Changing the intensity without changing the starting weights}
+Use the original records at spacing $s=\pi/(ba)$. Let $\varphi$ be
+the uniform row angle in $[0,2\pi)$ and $e,n$ the unit tangent and
+normal obtained by rotating the coordinate axes by $\varphi$. All
+components have intensity $b/\pi$. For the qualitative argument
+compress the range of $a$ only in records with $i=38$, replacing $a$ by
+\[
+ a_*+[1-12(b-1)_+](a-a_*),\qquad a_*=1+38h_0 .
+\]
+Keep $d$ fixed for $j=-1$ and keep $z_0=a-d$ fixed otherwise.
+In the latter case $1<z_0\le a_*$ almost surely. For $b>1$ the
+new maximum times $b$ is at most
+$b[1+44h_0-72h_0(b-1)]\le1+44h_0<\pi$, as $72h_0>1+44h_0$.
+Other records have $a\le1+43h_0$. Thus for $b$ close enough to one
+we have $a-d>1$, $d>0$ and $s>1$ throughout, up to null sets.
+The two reserve estimates use only indices $i\le36$.
+
+Denote the resulting marginal of $a$ by $f_b$. With $G_b$ defined
+by \eqref{eq:G} using $f_b$, write $S_b$ for the sum of same-row
+rightward densities and set
+\[
+ C_b(v)=\sum_{k\ge1}G_b(\pi k/v),\qquad
+ R_b(r)=br-S_b(r)-C_b(br)\quad(r>1).
+\]
+The argument $br$ follows by substituting $s=\pi/(ba)$ in
+Lemma~\ref{lem:pairs}. Define
+\[
+ T_b=\E_b(a/12+d^2/(4a)),\qquad
+ Z_b=\E_b[\zeta(3)/(4a^3)],\qquad
+ \gamma_b=b/3-T_b-b^{-2}Z_b .
+\]
+Here $\E_b$ averages the modified table before any transfer.
+Then
+\begin{equation}\label{eq:move}
+ \xn{R_b-R_1}\longrightarrow0,\qquad
+ \int R_b=(1-b)/2,\qquad \int rR_b=-\gamma_b .
+\end{equation}
+All unmarked radial integrals run from one to infinity.
+Indeed the estimates of Section~\ref{sec:tail} at order zero apply
+record by record. The affine changes keep the first six distributional
+derivatives bounded in total variation uniformly and the support away
+from zero. The constants in the two expansions are therefore uniform,
+\[
+ S_b(r)=\E_b(1/a)+O(r^{-6}),\qquad
+ C_b(br)=br-\E_b(1/a)+O(r^{-5}).
+\]
+On compact intervals there are finitely many lags. The scaled densities
+of $a$ converge uniformly, and each nondegenerate same-row term is
+a dilation and an average of translates. The short side depending
+only on $z_0$ at $k=1$ is unchanged. With $a=\sqrt{t^2+x^2}$
+the integrand for $G_b(t)$ becomes $2f_b(a)/a$ on a common bounded
+$x$-interval. This gives uniform convergence on compact intervals,
+and the summable bounds give $X$ convergence.
+
+In the Laplace calculation of Lemma~\ref{lem:moment} the coefficient
+of the linear term for $S_b$ is $T_b$. If $\mathcal L$ denotes the
+Laplace transform, the other term gives
+\[
+ b^{-1}(\mathcal L C_b)(u/b)
+ =b/u^2-\E_b(1/a)/u+u b^{-2} Z_b+O(u^3).
+\]
+Subtract both transforms and the core contribution
+$b/2-ub/3+O(u^2)$ from $b/u^2$ to get \eqref{eq:move}.
+
+\subsection{How much smoothing is needed?}
+Direct use of Lemma~\ref{lem:stable} would require control in $X$.
+For $f(r,\psi)=rh(r e_\psi)$, $e_\psi=(\cos\psi,\sin\psi)$, we have
+\[
+ \|h\|_\infty\le\xn f,\qquad
+ \int |z|^2|h(z)|\,dz\le 2\pi\xn f.
+\]
+The converse fails. In each $2^j<r<2^j+1$ for $j\ge1$ let $h$ equal
+$t>0$ on a sector of angular width $2^{-5j}$ modulo $\pi$, and zero
+elsewhere. The integral costs $O(t\sum_j2^{-2j})$, yet $\xn f=\infty$.
+If the sectors are nested about a fixed ray, even their integrated
+mass along rays has no uniform essential bound. We therefore first
+modify the \emph{planar} displacement density.
+
+Choose a smooth probability density $p(a,d)$ supported on
+$[1.9,2.1]\times[0.1,0.2]$, positive in its interior. This rectangle
+lies in the second reserve. From the guaranteed excess split off
+three labelled components, each of mass $\tau$ and conditional density
+$p$, independent of the angle, where $3\tau\|p\|_\infty<0.000063$.
+The split can be made after reserving the maximum possible transfer
+from its source record. The three components are alternatives in a
+mixture. On the first two add independent horizontal jitters $\xi_{il}$
+with a bounded density on $[-1/20,1/20]$, independent of the phases.
+The positions in either component are
+\begin{equation}\label{eq:jitter}
+ (U_i+la+\xi_{il}+d\sigma_{il}/2)e+(Y+is)n,\qquad i,l\in\Z.
+\end{equation}
+Initially use independent fair signs. Each row still has horizontal
+intensity $1/a$, and other rows are independent. Let $J$ denote the
+change in same-row density per unit mass caused by these jitters.
+Then
+\begin{equation}\label{eq:J}
+ J\in X,\qquad \int J=0.
+\end{equation}
+Indeed the original density is bounded on compact intervals, vanishes
+below $1.7$, and equals $\E_p(1/a)+O(r^{-6})$ at infinity. For the
+last assertion use the same-row calculation of Section~\ref{sec:tail}
+at fixed $d$ with the smooth joint density, then integrate in $d$.
+Jitter convolves the density with the law of the difference of two
+independent jitters, leaving the constant unchanged. Its Laplace
+multiplier is $1+u^2\operatorname{Var}(\xi)+O(u^4)$. The original
+transform is $O(1/u)$ at zero, giving the integral assertion.
+
+\begin{lemma}[Transport between rows]\label{lem:transport}
+Let $0.99\le b\le1.01$, $s=\pi/(ba)$, $0<2\tau\le1$, and use
+two components \eqref{eq:jitter} of mass $\tau$ as above. For even
+measurable $H$ vanishing on $|z|\le2000$, put
+\[
+ L_2(H)=\int_{\R^2}(1+|z|^2)|H(z)|\,dz,\qquad
+ \delta=\|H\|_\infty+L_2(H).
+\]
+If $\delta$ is sufficiently small for the fixed $\tau$, changing only
+the joint sign laws increases the full ordered displacement measure
+per starting point by $(H-H_2)(z)\,dz$, including both mixture weights.
+The single-row laws, stationarity and strict separation are preserved.
+Here $H_2$ is even, vanishes on $|z|\le1500$, and satisfies
+\begin{equation}\label{eq:H2}
+ \int H_2=\int H,\qquad
+ \sum_{j\ge1}(j+1)^2\esssup_{j\le|z|<j+1}|z|\,|H_2(z)|
+ \le C L_2(H).
+\end{equation}
+The constants are uniform in $b$.
+\end{lemma}
+
+Appendix~\ref{app:transport} proves the lemma. The first matching
+averages each concentration over displacements of bounded length.
+The second combines short second differences into one with step
+comparable to the radius. It costs the square of the number of steps.
+The resulting planar averaging has a density of order $|z|^{-2}$.
+
+Apply the lemma with $H=\rho h\ind_{\{|z|>2000\}}$. By \eqref{eq:fold}
+the residual folded error is $R_b-2\tau J+F$, where
+\begin{equation}\label{eq:F}
+ F(r,\psi)=\pi r\,[\rho h\ind_{\{|z|\le2000\}}+H_2](r e_\psi).
+\end{equation}
+By \eqref{eq:H2} and the bounded range of the first term,
+\begin{equation}\label{eq:mass}
+ \xn F\le C\yn h,\qquad
+ \int_{\ang}\int_1^\infty F(r,\psi)\,dr\,\frac{d\psi}{\pi}
+ =\frac{\rho}{2}\int_{\R^2}h=\frac{b-1}{2}.
+\end{equation}
+This cancels the mean of \eqref{eq:move}. The next step makes the
+cancellation hold in almost every direction.
+
+
+\subsection{Reusing the directional inverse}
+Use the third component for the adjacent-row matching of
+Section~\ref{sec:balance} at the new spacing. Put $M(\psi)=\int(R_b-2\tau J+F)\,dr$. By
+\eqref{eq:move}, \eqref{eq:J} and \eqref{eq:mass} the mean of $M$
+is zero. Since only $F$ depends on angle,
+$\|M\|_\infty\le2\xn F$. Set
+\begin{align}
+ w&=4(I-K)^{-1}M/\tau,\qquad U=R_b-2\tau J+F-T_w,\notag\\
+ \theta(\psi)&=-\Delta^{-1}\int r U(r,\psi)\,dr,\qquad
+ E=U-\theta Q .\label{eq:balance}
+\end{align}
+For fixed $\tau$ and small enough $\yn h$ we have $\|w\|_\infty\le1$
+and $\xn{T_w}\le C\xn F$. Equation~\eqref{eq:angular} gives
+$\int U=0$ in almost every direction. By \eqref{eq:Q}, $\int rQ=-\Delta$
+so $\int E=\int rE=0$ in those directions. In the table at row angle
+$\varphi$ transfer mass $\theta(\varphi\bmod\pi)$ as in
+Section~\ref{sec:law}. This changes only same-row distances and hence
+produces precisely the term $\theta Q$ in the folded density.
+
+\begin{proof}[Completion of the proof for a sufficiently small neighborhood]
+We verify that this is an admissible probability transfer and that
+the final correction is possible. From \eqref{eq:move} at $b=1$,
+\[
+ \|\theta-\theta_0\|_\infty\le \xn{U-R_1}/\Delta,\qquad
+ \xn{E-E_*}\le(1+\xn Q/\Delta)\xn{U-R_1}.
+\]
+Both $E$ and $E_*$ have zero moments of orders zero and one.
+Lemma~\ref{lem:stable} applied to their difference and the strict
+inequalities \eqref{eq:room} therefore give an $\eta>0$ such that
+$\xn{U-R_1}<\eta$ suffices for \eqref{eq:criterion} and
+$0<\theta<5\cdot10^{-11}$ almost everywhere.
+
+First fix the auxiliary densities and $\eta$. Then fix $\tau>0$
+satisfying the reserve condition and $2\tau\xn J<\eta/3$.
+Finally choose $\varepsilon$ small enough for the two matching
+constructions, for $\xn{R_b-R_1}<\eta/3$ and for
+$\xn{F-T_w}<\eta/3$. This proves the desired strict inequality.
+On exceptional directions take $\theta=\theta_0$ and use independent
+signs wherever a choice is needed. Clipping Borel versions of $w$
+and the other sampled functions to their bounds preserves every
+measure identity. Proposition~\ref{prop:correct} applies to the
+two remaining reserves of densities $m_0,m$. It fills the residual
+$E$, giving \eqref{eq:fold}. Evenness and multiplication by the
+starting intensity recover \eqref{eq:pair}. Thinning proves the full
+range. For radial data an independent uniform rotation preserves the
+target. The construction uses a single random choice of component
+on the whole plane.
+\end{proof}
+
+\begin{remark}
+If $\xn{rh}$ is sufficiently small, with the angle understood, take
+$F=brh$ and omit the two jittered components and the term $2\tau J$.
+Only the adjacent-row matching is then needed before the directional
+transfer. For example $h=t\ind_{\{1<r<2\}}\operatorname{sgn}(\cos2\psi)$
+has angular discontinuities and integral zero. For small $|t|$ the
+maximum intensity remains $1/\pi$.
+\end{remark}

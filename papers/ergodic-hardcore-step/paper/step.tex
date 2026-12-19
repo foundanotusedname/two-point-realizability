@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\def\StepOnly{1}
+\input{preamble}
+\hypersetup{pdftitle={The planar hard-core step under translation ergodicity},
+ pdfsubject={An independent reading of the step theorem}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The planar hard-core step under\\[3pt] translation ergodicity\par}
+\vspace{10pt}
+\input{status}
+\end{center}
+\begin{abstract}
+We construct a stationary, translation-ergodic planar point process
+of intensity $1/\pi$ whose pair correlation is zero within the unit
+disc and one outside it. This attains the spectral upper bound.
+The proof uses a computer-assisted estimate for a stationary row
+process and corrects the error incurred by joining independent blocks.
+Only compactly supported errors of integral zero occur.
+The target is isotropic at the level of pairs. Rotation invariance
+of the ergodic law is left open.
+\end{abstract}
+
+\section{The spectral bound for the step}\label{sec:statement}
+Let $\Xi$ be a stationary simple locally finite point process in
+$\R^2$ of intensity $\rho>0$. We say that it realizes $g$ if
+\begin{equation}\label{eq:pair}
+ \E\sum_{x,y\in\Xi,\,x\ne y}\ind_C(x,y)
+ =\rho^2\int_C g(y-x)\,dx\,dy
+\end{equation}
+for all Borel $C\subset\R^2\times\R^2$. The pairs are ordered.
+Translation ergodicity means that any event invariant modulo null
+sets under each translation has probability zero or one.
+Write $\bd=\{z:|z|\le1\}$ and $g_0=\ind_{\R^2\setminus\bd}$.
+We impose no restrictions on higher factorial moments.
+
+\begin{theorem}[The step]\label{th:ergstep}
+Among stationary, translation-ergodic simple point processes on
+$\R^2$, the intensity range for $g_0$ is $0<\rho\le1/\pi$.
+In particular the endpoint has ordered second factorial moment
+$\pi^{-2}\ind_{\{|x-y|>1\}}\,dx\,dy$.
+\end{theorem}
+
+Taking $N_R=\Xi([0,R]^2)$ and $Q_R=[0,R]^2$, we have
+\begin{equation}\label{eq:spectral}
+ 0\le\frac{\operatorname{Var}N_R}{\rho R^2}
+ =1-\rho\int_{\bd}\frac{|Q_R\cap(Q_R-z)|}{R^2}\,dz
+ \longrightarrow 1-\pi\rho .
+\end{equation}
+Indeed, expanding the square gives a diagonal term $\rho R^2$.
+The off-diagonal contribution outside $\bd$ cancels that part of
+the squared mean by \eqref{eq:pair}. Apply dominated convergence.
+At the endpoint the ratio thus tends to zero. Inside any bounded
+square the expected number of pairs at distance at most one
+vanishes, including the contact circle. A countable exhaustion
+gives strict separation almost surely.
+
+It suffices to attain the endpoint. Independent retention with
+probability $p$ multiplies intensity by $p$ and pair density by $p^2$.
+Lemma~\ref{lem:averages} proves that it preserves ergodicity.
+The rotation-invariant input in Theorem~\ref{th:main} retains a
+global direction, as explained in Remark~\ref{rem:invariant}.
+The rotation invariance of \eqref{eq:pair} alone gives no proof
+that the ergodic law is invariant under rotations.
+
+Kuna, Lebowitz and Speer discuss the step as a realizability problem
+in \cite[Appendix A]{KLS07}. Their Theorem~3.1 gives, for example,
+a sufficient range $\pi\rho\le 1/e$ by taking $b=1$ and $C(g)=\pi$.
+The same appendix discusses an improvement based on the
+hard-sphere activity criterion of Fern\'andez, Procacci and Scoppola
+\cite{FPS}. Its planar evaluation $0.5107$ uses Monte Carlo estimates
+of configuration integrals. The hard-core moment criterion of Kuna,
+Lebowitz and Speer \cite[Theorem~3.4]{KLS11} tests
+positivity on all quadratic polynomials nonnegative on the admissible
+configurations. Evaluating all these inequalities at the spectral bound
+would itself require a substantial argument.
+
+Torquato and Stillinger compute the terminal packing fraction
+$2^{-d}$ for the step under the pair and structure factor constraints
+\cite[Sec.~5.2]{TS06}. Their large-dimensional conjecture has a different
+quantifier from the planar problem. In dimension two Wang, Stillinger
+and Torquato report a numerical realization at $\phi=1/4$ using
+effective interactions \cite[Sec.~IV.B and Fig.~4]{WST22}.
+Their reported discrepancy is $0.053$ in the metric of that paper.
+Our question concerns exact equality of measures in infinite volume.
+A Gibbs realization by an effective pair potential would address a
+further question discussed in \cite[Sec.~VII]{ZT}. Also, independence
+of restrictions to sets separated by more than one is a stronger
+requirement than pair decorrelation. See Hofer-Temmel \cite{HT}
+for the corresponding one-dependent hard-core problem.
+Invariance of a realization for invariant data, as in
+\cite[Proposition~4.6(a)]{KLS11}, leaves the ergodicity requirement
+to be proved.
+
+\paragraph{Guide to the construction.}
+Sections~\ref{sec:rows}--\ref{sec:close} and Appendix~\ref{sec:finite}
+give the stationary endpoint and quantify the unused probability
+in the row construction. Section~\ref{sec:balance} uses this margin
+to absorb small anisotropic errors. Section~\ref{sec:seams} joins
+independent blocks, preserving the integrated deficit exactly.
+Section~\ref{sec:flow} supplies the required edge fluxes.
+Section~\ref{sec:ergstep} constructs a law satisfying both the exact
+moments and ergodicity. All these sections share their sources with
+the full paper. No long-range transport or marked reserve is needed.
+
+\input{rows}
+\input{seams}
+\input{flow}
+\input{endpoint}
+\clearpage
+\input{certificate}
+\section{Computation for the step}\label{sec:formal}
+The 274 records are in
+\texttt{repro/frozen/TwoPoint\_A/experiments/mixA14.json},
+with SHA-256 digest
+\begin{center}
+\small\texttt{ca14fa9d79e22d224fbb172b094f038337528596ae89a2be5596dcc45286bb54}.
+\end{center}
+To check Theorem~\ref{th:main} separately, run the following from the
+supplement root using Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+    python -B repro/verify_freeze.py
+    cd repro/frozen
+    python -B TwoPoint_A/auditA14.py
+\end{verbatim}
+This computation uses only the standard library. It regenerates the
+bounds from the table and checks the reported integers, disregarding
+timings. The preceding full run agreed with the archived record. No fitted arrays
+or search procedures enter this proof.
+
+\paragraph{Independent comparison.}
+A second implementation uses the same records with exact rational
+arguments for the row integrals, a grid with $K=40000$ for the other
+rows, and an expansion from the left end of each integration cell.
+Both calculations cover 519 unit intervals with 46990 subintervals.
+In units of $10^{-12}$ the original upper sum on $[A,520)$ is
+$165494752$, the independent one $165494750$. Truncation differs
+at 150 of the 47509 entries. Only the intervals starting at 399 and
+451 change their maxima, by one unit each. Both computations include
+their own numerical and interpolation allowances. We use the larger
+bound. The combined check recomputed the comparison from the four
+stored node arrays. Instructions for rebuilding the arrays and the
+independent error analysis accompany the code.
+
+\paragraph{Scope of verification.}
+The numerical part uses the integer table and the bounds in
+Appendix~\ref{sec:finite}. The supplement includes the corresponding
+source code. In Lean 4.19.0 the eight auxiliary declarations in
+\texttt{TP.EndpointA14} concern eligibility, multiplicities, finite
+charges, budget implications, affine cancellation and inverse
+arithmetic. Six more in \texttt{TP.ErgodicA16} cover hexagon and count
+arithmetic, centering, a corner inequality, finite cancellation and
+restoration. The combined command \texttt{python -B replay.py --quick --lean}
+in \texttt{repro/} rechecks these and the auxiliary declarations of
+the longer paper. The interval estimates and algorithms, the random
+constructions, decay, joining and ergodic limit require separate
+mathematical verification.
+\clearpage
+\input{endmatter}
+\end{document}

@@ -1,0 +1,813 @@
+\section{Rows and directional pair measures}\label{sec:rows}
+\begin{theorem}[Stationary input for the step, computer-assisted]\label{th:main}
+Without requiring ergodicity, the step has a rotation-invariant
+realization for every $0<\rho\le1/\pi$, with
+\begin{equation}\label{eq:target}
+ \alpha^{(2)}(dx\,dy)=\rho^2\ind_{\{|x-y|>1\}}\,dx\,dy .
+\end{equation}
+\end{theorem}
+We will need both the construction and the slack in its inequalities.
+\subsection{A normalization for both constructions}
+Write the factorial moment in variables $(x,z)=(x,y-x)$ as
+$\rho\,dx\,\nu(dz)$. This disintegration follows by translation
+invariance in $x$ for each displacement set, using uniqueness of
+Lebesgue measure up to scale. The hard core gives local finiteness.
+Exchanging the points makes $\nu$ even. Push $\nu/2$ forward by
+$z\mapsto(r,\psi)=(|z|,\arg z\bmod\pi)$ and take its density with
+respect to $dr\,d\psi/\pi$ whenever it exists. We call this the
+folded density. An even density $H(z)$ of $\nu$ contributes
+$\pi rH(z)$, by the two preimages and the polar Jacobian. Conversely
+evenness recovers $\nu$ uniquely from this pushforward. Thus at
+$b=\pi\rho$ the target folded density on $r>1$ is
+\begin{equation}\label{eq:fold}
+ br+\pi r\rho h(z),\qquad z=r(\cos\psi,\sin\psi),\quad
+ \psi\in\ang:=\R/\pi\Z .
+\end{equation}
+For an isotropic law the folded density is just half the radial density
+per starting point. We first compute it for $b=1$.
+
+\subsection{The row law at the step}
+Choose a common parameter with a probability law $\mu$. It specifies
+numbers
+\[
+ 1<a<\pi,\qquad 0<d<a-1,\qquad s=\pi/a,\qquad z=a-d,
+\]
+and a law for a stationary sequence of fair signs on $\Z$. Distinct
+labels may specify the same $(a,d)$. Given this parameter, draw
+$Y$ uniformly on $[0,s)$ and, independently for each $m\in\Z$, a
+uniform $U_m$ on $[0,a)$ and an independent copy $(\sigma_{m,l})_{l\in\Z}$
+of the sign sequence. Place points at
+\begin{equation}\label{eq:rows}
+ \bigl(U_m+la+d\sigma_{m,l}/2,\ Y+ms\bigr),\qquad m,l\in\Z.
+\end{equation}
+Finally apply one independent uniform rotation to the entire configuration.
+
+The successive horizontal gaps are at least $a-d>1$, and $s>1$.
+Horizontal translation reduces $U_m$ modulo $a$ and shifts the labels
+by an integer depending on $U_m$. Conditional stationarity of the
+signs preserves their law under this shift. Vertical translation reduces
+$Y$ modulo $s$ and relabels the independent rows. Thus the process is
+stationary even before rotation. Averaging both phases gives intensity
+$1/(as)=1/\pi$ for every parameter.
+
+\subsection{The ordered pair measure}
+Write $c_k=\E(\sigma_{m,0}\sigma_{m,k}\mid\text{parameter})$ for $k\ge1$.
+Let $D_k$ be the $\mu$-average of
+\begin{equation}\label{eq:dist}
+ \frac{1+c_k}{2}\delta_{ka}
+ +\frac{1-c_k}{4}(\delta_{ka-d}+\delta_{ka+d}).
+\end{equation}
+Indeed, fairness gives equal probabilities to the two possible
+ordered pairs of unequal signs. We use $D_k(r)$ for the corresponding
+density when it exists. Let $f$ be the marginal density of $a$ and set
+\begin{equation}\label{eq:G}
+ G(t)=2\int_{a>|t|}\frac{f(a)}{\sqrt{a^2-t^2}}\,da .
+\end{equation}
+
+\begin{lemma}\label{lem:pairs}
+For bounded nonnegative compactly supported test functions $g,\psi$,
+\[
+ \E\sum_{x\ne y\in\Xi}g(x)\psi(|y-x|)
+ =\frac1\pi\int_{\R^2}g(x)\,dx\ \cdot\
+ 2\sum_{k\ge1}\left(\int\psi\,dD_k+
+             \int_0^\infty\psi(r)G(\pi k/r)\,dr\right).
+\]
+\end{lemma}
+\begin{proof}
+Work before rotation. In a fixed row and for a fixed lag, stationarity
+makes the joint law of the two signs independent of the starting label.
+For each possible pair, summing over $l$ and integrating $U_m$ unfolds
+the starting abscissa over $\R$ with density $1/a$, even with the
+first sign displacement included. The distance to the right has law
+\eqref{eq:dist}, as does the distance to the left. Summing over $m$
+and integrating $Y$ similarly gives density $1/s$.
+
+For a point $k$ rows above, independence of the other row gives mean
+horizontal measure $du/a$ relative to any starting abscissa. The change
+$r=\sqrt{u^2+k^2s^2}$ pushes this to
+\[
+ \frac{2r\ind_{\{r>ks\}}}{a\sqrt{r^2-k^2s^2}}\,dr .
+\]
+Averaging in $a$ gives \eqref{eq:G} at $\pi k/r$, and the lower row
+doubles the result. The same starting-point integration applies. Its
+constant $1/\pi$ leaves $\mu$ unchanged. Rotation preserves the integral
+of $g$. All sums are locally finite in the lag since distances exceed $k$.
+\end{proof}
+
+Thus the error in half the radial density per starting point is
+\begin{equation}\label{eq:error}
+ E(r)=r-\sum_{k\ge1}D_k(r)-\sum_{k\ge1}G(\pi k/r),\qquad r>1.
+\end{equation}
+We extend errors by zero for $r\le1$. Right limits at one are
+used only for the polynomial interpolation in Appendix~\ref{sec:finite}. If $E=0$ almost everywhere, the radial measure
+is $2r\ind_{\{r>1\}}\,dr$. Rotation averages every displacement direction
+uniformly, since integration over the starting point already gave
+Lebesgue measure before rotation. In polar coordinates the displacement
+measure is then $\pi^{-1}\ind_{\{|u|>1\}}\,du$. Multiplication by $dx/\pi$
+and the change $y=x+u$ give \eqref{eq:target}.
+
+\begin{remark}[A visible invariant]\label{rem:invariant}
+Almost surely, the row direction is the unique unoriented direction
+of a collinear triple. A nonparallel triple would have to use three
+distinct rows. Conditional on all signs, the geometry and two of their
+phases, the third phase has a continuous uniform law, and collinearity
+fixes its value for any given three labels. Take a countable union.
+Every row still has infinitely many points after any positive independent
+thinning. The event that some collinear triple has direction in
+$[0,\pi/2)$ modulo $\pi$ is measurable by testing triples in increasing
+bounded squares. It is translation invariant and has probability $1/2$.
+In particular these particular row realizations are nonergodic. Conditional
+on the row direction, pairs within a row contribute a singular component.
+The equality of pair measures uses the full mixture.
+\end{remark}
+
+\section{Exact correction by changing the signs}\label{sec:correct}
+Starting with independent signs on a submeasure of the parameter law,
+we can add to the half radial measure, per unit mass of that submeasure,
+\begin{equation}\label{eq:second}
+ -\frac{c_k}{4}\bigl(\delta_{ka-d}-2\delta_{ka}+\delta_{ka+d}\bigr)
+\end{equation}
+at lag $k$. This follows by subtracting \eqref{eq:dist} at $c_k=0$.
+Every such change annihilates affine functions.
+
+\begin{lemma}\label{lem:signs}
+Measurable $c_k$ with $2\sum_{k\ge1}|c_k|\le1$ are simultaneously
+the correlations of a measurably chosen stationary fair sign law.
+\end{lemma}
+\begin{proof}
+Select lag $k$ with probability $2|c_k|$ and use independent signs
+with the remaining probability. In the selected branch, pair successive
+labels in each residue class modulo $k$ using a uniform choice of the
+two pairing phases, independently between classes. In each pair take
+an independent fair first sign and multiply it by $\operatorname{sgn}c_k$
+to obtain the second. A unit shift permutes the classes and changes
+the indexing of one of them by a single step, preserving the law.
+A specified pair at lag $k$ belongs to the matching with probability
+$1/2$. All unmatched pairs have zero product expectation. A uniform
+variable realizes the countable choice measurably, and all other
+randomness consists of countably many fair bits.
+\end{proof}
+
+Allow errors to depend measurably on $\psi\in\ang$. We suppress
+this argument when integrating in $r$. For functions vanishing below
+one put
+\[
+ H_F(r)=\int_1^r F(u)\,du,\qquad
+ J_F(r)=\int_1^r(r-u)F(u)\,du,\qquad
+ \sn F=\sum_{n\ge1}\esssup_{\substack{n\le r<n+1\\ \psi\in\ang}}|F(r,\psi)|.
+\]
+For $D>0$ set
+\begin{equation}\label{eq:B}
+ \B F=F+\beta H_F+\lambda J_F,\qquad
+ \beta=\frac9{4D},\qquad \lambda=\frac3{D^2}.
+\end{equation}
+The norm controls sampling at any sequence with spacings greater than
+one. The primitives compensate for the two cancellations in
+\eqref{eq:second}.
+
+\begin{proposition}[Correction criterion]\label{prop:correct}
+Consider a stationary mixture with common intensity $\rho$, including
+labelled row components with uniform direction $\varphi$ and independent
+fair signs. Their spacing is $s=1/(\rho a)>1$ and $a-d>1$.
+Let $E(r,\psi)$ be the target folded density minus the current folded
+density. At the step it is given by \eqref{eq:error}. Let
+$1+D\le A$, $2A\le\pi$, and let $I\subset[A,\pi]$ be an interval of
+length $L>0$. Suppose two disjoint such parts dominate the following
+measures conditional on direction, respectively,
+\[
+ \begin{array}{ll}
+ m_0\,da\,dz & a\in I,\quad 1<z<A,\\
+ m\,da\,dd & A<a<2A,\quad 0<d<D ,
+ \end{array}
+\]
+where $z=a-d$ is scalar and $m_0,m>0$ refer to mass in the full
+probability law. Assume that the target and current measures both
+vanish for $r\le1$. Set
+$e=E\ind_{(1,A)}$ and
+\begin{equation}\label{eq:P}
+ Pe(r)=e(r)-\frac{2\ind_I(r)}L\int e
+          +\frac1L\int_I e(2a-r)\,da,\qquad V=E-Pe .
+\end{equation}
+If
+\begin{equation}\label{eq:criterion}
+ 8\|e\|_\infty\le m_0 L,\qquad 32\sn{\B V}\le mD ,
+\end{equation}
+then changing only the sign laws realizes the target folded density.
+\end{proposition}
+
+\subsection{A convolution inverse}
+Use locally finite measures supported on the nonnegative half-line,
+identifying a density with its measure. Consider
+\[
+ K_D=\frac1D\int_0^D(\delta_0-2\delta_v+\delta_{2v})\,dv,\qquad
+ B_D=\delta_0+(\beta+\lambda x)\ind_{\{x>0\}}\,dx .
+\]
+Averaging second differences over a uniform displacement gives $K_D$.
+Its first two moments of orders zero and one vanish, so $K_D*B_D$
+vanishes beyond $2D$. The constants in \eqref{eq:B} permit a short
+polynomial approximation to its inverse.
+
+\begin{lemma}\label{lem:inverse}
+There is a finite signed measure $M_D$ on $[0,\infty)$ satisfying
+$M_D*K_D*B_D=\delta_0$ and $\|M_D\|_{\tv}<2$.
+\end{lemma}
+\begin{proof}
+Dilation by $D$ reduces the computation to $D=1$. The density of
+$K_1-\delta_0$ is $-3/2$ on $(0,1)$ and $1/2$ on $(1,2)$.
+Convolving with $B_1$ gives $\delta_0+R$. In the basis
+$u_{ij}(x)=(x-i)_+^j/j!$ the coefficients of $R$ are
+\[
+ \begin{array}{c|rrr}
+ i\backslash j&0&1&2\\ \hline
+ 0&3/4&-3/8&-9/2\\
+ 1&2&9/2&6\\
+ 2&-1/2&-9/8&-3/2
+ \end{array}
+\]
+with the zeroth power interpreted as a step. Write $T=\sum_{j=1}^8(-R)^{*j}$.
+The rational computation in \texttt{volterra13.py} gives
+\begin{equation}\label{eq:inverse}
+ \|T\|_1\le0.832548,\qquad \|R^{*9}\|_1\le0.038150 .
+\end{equation}
+For reproducibility, use $u_{ij}*u_{kl}=u_{i+k,j+l+1}$ by the beta
+integral. Expand on each integer interval and check the final polynomial
+is zero. Split each interval into quarters and rescale each quarter
+to $[0,1]$. For a polynomial $\sum_{l=0}^p a_l x^l$, the Bernstein
+coefficients of degree $p$ are
+\begin{equation}\label{eq:bern}
+ b_j=\sum_{l=0}^j a_l\binom jl\big/\binom pl .
+\end{equation}
+The basis functions are nonnegative and integrate to $1/(p+1)$.
+Summing $\sum_j|b_j|/[4(p+1)]$ over the quarters gives
+\eqref{eq:inverse} with upward rounding. Now
+$(\delta_0+R)*(\delta_0+T)=\delta_0+R^{*9}$. The latter has a
+Neumann inverse in finite measures, giving a bound
+$(1+0.832548)/(1-0.038150)<2$ for the required inverse.
+\end{proof}
+
+\subsection{From a signed correction to a probability law}
+\begin{proof}[Proof of Proposition~\ref{prop:correct}]
+Split off the two constant densities in the hypothesis, keeping the
+remaining law unchanged. Work at row angle $\varphi$ and evaluate
+the error at $\psi=\varphi\bmod\pi$. Same-row pairs then fold onto
+this direction, and the two orders cancel the factor $1/2$.
+Consequently \eqref{eq:second} acts on the folded density in this
+direction alone. Independent row choices preserve the cross-row term
+by the phase integration of Lemma~\ref{lem:pairs}. On the first set take
+$c_1=-4e(z)/(m_0L)$ and $c_k=0$ for $k>1$. The first inequality in
+\eqref{eq:criterion} allows this by Lemma~\ref{lem:signs}. Integrating
+\eqref{eq:second} at the distances $z,a,2a-z$ gives exactly $Pe$.
+Only the first distance is below $A$. Thus $V$ and $U=\B V$ vanish
+almost everywhere below $A$. Take representatives identically zero
+there, including at $r=1$.
+
+Put $F=M_D*U$. Then $K_D*F=V$ by Lemma~\ref{lem:inverse} and
+$U=B_D*V$. All convolutions have supports bounded below, so on compact
+sets associativity follows from Fubini's theorem for locally finite
+measures. Choose joint Borel versions, clipping $e$ and $U$ to the common
+essential bounds on their respective cells, and use independent
+signs in any exceptional null set of directions. Define $F$ pointwise
+by convolution with that version. For $a>1$,
+\begin{equation}\label{eq:sample}
+ \sum_{k\ge1}|F(ka-d)|
+ \le\int\sum_{k\ge1}|U(ka-d-y)|\,d|M_D|(y)
+ \le 2\sn U .
+\end{equation}
+Each translated sequence meets a half-open unit interval at most once.
+
+For $t>A$ write $N(t)=\#\{k\ge1:A<t/k<2A\}$. Off the multiples
+of $A$, put $b=\lfloor t/A\rfloor$. The eligible integers are
+$\lfloor b/2\rfloor+1,\ldots,b$, so $N(t)\ge1$ and $k\le 2N(t)$.
+On the second set use
+\begin{equation}\label{eq:far}
+ c_k(a,d)=-\frac{4k}{mD\,N(ka)}F(ka-d),
+\end{equation}
+setting the values at exceptional endpoints to zero. By
+\eqref{eq:sample}, $2\sum_k|c_k|\le32\sn U/(mD)\le1$.
+For any continuous compactly supported test function $\psi$, write
+$\Delta_d^2\psi(x)=\psi(x)-2\psi(x+d)+\psi(x+2d)$. The change in
+the half radial measure tested against $\psi$ equals
+\begin{align*}
+ &\frac1D\int_0^D\sum_{k\ge1}\int_A^{2A}
+  \frac{k F(ka-d)}{N(ka)}\Delta_d^2\psi(ka-d)\,da\,dd\\
+ &\qquad=\frac1D\int_0^D\int_A^\infty F(t-d)\Delta_d^2\psi(t-d)\,dt\,dd
+ =\int\psi(r)V(r)\,dr .
+\end{align*}
+Here $t=ka$ cancels the numerator $k$ and the multiplicity cancels
+$N(t)$. Since $F$ vanishes below $A$, the last integral uses the
+full convolution $K_D*F$. The two changes sum to $E$. They leave all
+geometric constraints intact. Changes on radial null sets do not
+affect this computation, since at fixed lag the map $(a,d)\mapsto ka-d$
+pulls back such sets to null sets. This also explains the pointwise
+choice before sampling an inverse that may have atoms.
+\end{proof}
+
+
+\subsection{Stability under moment-preserving perturbations}
+The same criterion can be used uniformly in angle. Define
+\[
+ \xn F=\sum_{j\ge1}(j+1)^2
+ \esssup_{\substack{j\le r<j+1\\\psi\in\ang}}|F(r,\psi)|.
+\]
+In the rest of the paper use $A=706/491$ and $I=[2.22,2.31]$.
+For $F$ put $e_F=F\ind_{(1,A)}$ and $\mathcal V F=F-Pe_F$.
+
+\begin{lemma}\label{lem:stable}
+Suppose $\xn F<\infty$ and $\int F=\int rF=0$ in almost every
+direction. If $\beta<10$ and $\lambda<51$, then
+\[
+ \sn{\B\mathcal V F}\le62\cdot201\,\xn F .
+\]
+\end{lemma}
+\begin{proof}
+For a function $V$ with these two cancellations,
+$H_V(r)=-\int_r^\infty V$ and
+$J_V(r)=\int_r^\infty(u-r)V(u)\,du$.
+Each input cell $j$ affects at most $j$ output cells and the
+kernels there have modulus at most $j+1$. Hence both primitive norms
+in $\mathcal S$ are at most $\xn V$. The three parts of $Pe_F$ have
+supports in the first, second and third cells, respectively, since
+$4.44-A>3$ and $4.62-1=3.62$. Their suprema in units of $\|e_F\|_\infty$
+are at most $1,2(A-1)/L,1$. Thus $\xn{Pe_F}\le200\|e_F\|_\infty$.
+Its two moments vanish by the affine cancellation in \eqref{eq:second}.
+Apply the primitive estimates to $\mathcal V F$.
+\end{proof}
+
+\section{The initial law and its two moments}\label{sec:law}
+
+\subsection{An integer specification}
+All terminating decimals in bounds denote rationals. Put
+\[
+ P=10^{45},\quad p_0=\lfloor P\pi\rfloor,\quad
+ h_0=\frac{p_0-P}{44P},\quad D=5h_0,\quad A=\frac{706}{491}.
+\]
+In particular $1+D<A<2A<\pi$. The row spacing $s=\pi/a$ always uses
+the true value of $\pi$. The file \texttt{mixA14.json} in the
+supplement (Appendix~\ref{sec:formal}) is part of the specification.
+Its 274 records are tuples of integers
+\[
+ (i,j,p,w,b_{5,+},b_{5,-},b_{10,+},b_{10,-},v_1,\ldots,v_{12}),
+ \qquad W=\sum(p+w)=10000000009549612 .
+\]
+Select a record with probability $(p+w)/W$.
+Let $x=i+\sum_{\nu=1}^6 U_\nu$ for independent standard uniforms and
+set $a=1+h_0x$. Write $M$ for the density of their sum. With knots
+$t_l=2\max(0,l-5)$, let $N_{j,0}=\ind_{[t_j,t_{j+1})}$ and put
+\[
+ N_{j,q}(y)=
+ \frac{y-t_j}{t_{j+q}-t_j}N_{j,q-1}(y)
+ +\frac{t_{j+q+1}-y}{t_{j+q+1}-t_{j+1}}N_{j+1,q-1}(y),
+ \qquad B_j=\frac{6 N_{j,5}}{t_{j+6}-t_j}.
+\]
+A term with zero denominator is zero. The $N_{j,5}$ sum to one on
+the positive axis by telescoping the recursion. For the indices used
+here the integrals of the nonnegative $B_j$ are checked to equal one.
+
+For $j=-1$, draw $d$ independently of $x$ and uniformly on $(0,D)$.
+For $j\ge0$, independently draw $y$ with density $B_j$ and set
+$z=1+h_0y$, $d=a-z$. The table has $2\le i\le38$ and either $j=-1$
+with $i\ge5$ or $j\ge0$ with $2(j+1)\le i$. As $t_{j+6}=2(j+1)$
+in the latter case, the required strict inequalities hold almost surely.
+
+In units of $1/W$, reserve $p$ for independent signs. From the remaining
+$w$ assign $b_{l,\epsilon}$ to a uniform block phase of length $l$
+with independent fair first signs in successive blocks, multiplying
+by $\epsilon\in\{1,-1\}$ at each step within a block. Two labels at
+distance $k$ lie in the same block with probability $(1-k/l)_+$.
+Assign $2|v_k|$ to the matching at lag $k$ in Lemma~\ref{lem:signs}
+with product $\operatorname{sgn}v_k$. Use independent signs for the balance.
+The table satisfies $p,w,b_{l,\epsilon}\ge0$ and
+$\sum b_{l,\epsilon}+2\sum_k|v_k|\le w$. Thus the unnormalized
+correlation of the record is
+\begin{equation}\label{eq:lag}
+ b_k=v_k+\sum_{l,\epsilon}b_{l,\epsilon}(1-k/l)_+\epsilon^k ,
+\end{equation}
+where $v_k=0$ for $k>12$. All correlations vanish beyond lag twelve.
+Denote the error of this law by $E_0$.
+
+\subsection{A scalar constraint}
+For now allow a transfer of probability $\theta$ from the independent
+part of $(34,-1)$ to the displacement distribution of $(34,0)$, still
+using independent signs. This leaves the marginal $f$ unchanged.
+The following calculation explains how to choose $\theta$.
+
+\begin{lemma}\label{lem:moment}
+For such a law with error $E$ and $\int_1^\infty r|E(r)|\,dr<\infty$,
+\begin{equation}\label{eq:mom}
+ \int_1^\infty E=0,\qquad
+ -\int_1^\infty rE(r)\,dr
+ =\frac13-\E\left(\frac a{12}+\frac{d^2}{4a}
+                   +\frac{\zeta(3)}{4a^3}\right)=:\gamma .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u>0$ tend to zero. By \eqref{eq:dist} the Laplace transform
+of the contribution from the starting row is
+\begin{align*}
+ &\E\left[\frac{1+\cosh(ud)}{2(e^{ua}-1)}
+      +\frac{1-\cosh(ud)}2\sum_{k=1}^{12}c_k e^{-kua}\right]\\
+ &\hspace{20mm}=\frac{\E(1/a)}u-\frac12
+        +u\,\E\left(\frac a{12}+\frac{d^2}{4a}\right)+O(u^2).
+\end{align*}
+For the other rows, substitution $t=a\cos v$ in \eqref{eq:G}
+gives $\widehat G(\omega)=2\pi\int f(a)J_0(a\omega)\,da$ with
+Fourier kernel $e^{-i\omega t}$. Here $J_p$ with an integer subscript
+denotes a Bessel function of the first kind. Periodize $G$ at step
+$\pi/r$, remove the central term and divide by two. The result is
+\begin{equation}\label{eq:poisson}
+ \sum_{k\ge1}G(\pi k/r)=r-\E(1/a)
+       +2r\sum_{\ell\ge1}\E J_0(2\ell ra),\qquad r>0 .
+\end{equation}
+Indeed $G$ is compactly supported and $C^4$, using
+$G(t)=2\int_0^\infty f(t\cosh v)\,dv$ for $t>0$ and the original
+formula near zero. The Fourier series thus converges absolutely.
+Two integrations by parts as in Section~\ref{sec:tail} give
+$|\E J_0(2\ell ra)|\le C\min(1,(\ell r)^{-2})$, summable after
+multiplication by $re^{-ur}$ and integration (split at $\ell r=1$).
+
+The angular representation of $J_0$ gives the transform
+$\int_0^\infty e^{-ur}J_0(br)\,dr=(u^2+b^2)^{-1/2}$ by integrating
+the cosine first and substituting the tangent of the angle.
+Differentiation in $u$ now gives the transform of \eqref{eq:poisson} as
+\[
+ \frac1{u^2}-\frac{\E(1/a)}u+
+ \sum_{\ell\ge1}\E\frac{2u}{(u^2+4\ell^2a^2)^{3/2}}
+ =\frac1{u^2}-\frac{\E(1/a)}u+
+     u\,\E\frac{\zeta(3)}{4a^3}+O(u^3).
+\]
+Subtract both transforms and $\int_0^1 re^{-ur}\,dr=1/2-u/3+O(u^2)$
+from $u^{-2}$. The remainder is $u\gamma+O(u^2)$. The absolute moment
+hypothesis justifies evaluation and right differentiation at zero.
+\end{proof}
+
+Let $\gamma_0$ be the expression in \eqref{eq:mom} for the original
+table and $\Delta=\gamma_{34,-1}-\gamma_{34,0}$ the difference of
+the two single-record values. Appendix~\ref{sec:finite} verifies
+\begin{equation}\label{eq:theta}
+ 8\cdot10^{-12}<\gamma_0<9\cdot10^{-12},\qquad
+ \Delta>1/5,\qquad \theta:=\gamma_0/\Delta<5\cdot10^{-11}.
+\end{equation}
+Make this transfer with the \emph{exact} ratio. Henceforth $E$ refers
+to the transferred law before either correction in
+Proposition~\ref{prop:correct}. By linearity $\gamma=0$. We verify the
+integrability hypothesis below using bounds uniform in the indicated
+range of transfers.
+
+\subsection{Mass available for correction}
+Use
+\[
+ I=[2.22,2.31],\qquad L=0.09,\qquad m_0=0.009,\qquad m=0.039 .
+\]
+The two density conditions in Proposition~\ref{prop:correct} follow
+from the following checks on $p=p_{ij}$ in \texttt{params14.py}.
+For $20\le i\le26$ and $0\le j\le9$,
+\[
+ p_{ij}/W\ \ge\ m_0 h_0^2(t_{j+6}-t_j)/6 .
+\]
+Indeed $a\in I$, $1<z<A$ imply $25<x<27$, $0<y<10$, so these
+indices cover every active spline. After normalization the products
+$M(x-i)N_{j,5}(y)$ sum to one. Here the integer translates of $M$
+sum to one by convolution with a unit uniform density.
+
+For $5\le i\le36$ one has
+$p_{i,-1}/W-5\cdot10^{-11}\ge0.0449h_0D$, which also verifies that
+the transfer is possible. On $A<a<2A$ one has $8.9<x<38.7$.
+The missing translates of $M$ can contribute only at the left
+($i=3,4$) or at the right ($i=37,38$), never at both. By symmetry
+and $M(u)\le u^5/120$ for $u\ge0$ the omitted sum is at most
+$(1.7^5+0.7^5)/120<0.13$. Thus the density in $(a,d)$ is at least
+$0.0449\cdot0.87=m+0.000063$. The two sets of labels are disjoint.
+
+\section{Oscillatory estimates on the infinite tail}\label{sec:tail}
+The primitive terms in \eqref{eq:B} would lose two powers of decay
+if we integrated absolute values. Instead we construct primitives
+frequency by frequency, including the boundary term in the second
+Bessel primitive.
+
+\begin{proposition}\label{prop:tail}
+Both $E_0$ and $E$ are $O(r^{-5})$. For the transferred law,
+\[
+ \sn{\ind_{[520,\infty)}\B E}<54\cdot10^{-6}.
+\]
+\end{proposition}
+\begin{proof}
+Let $f_j$ be the marginal density of $a$ contributed by column $j$,
+including its probability, so $f=\sum_j f_j$. For later use, if
+$g(a)=\sum_i w_i M((a-1)/h_0-i)/(Wh_0)$, set
+$\nabla w_i=w_i-w_{i-1}$ with zero padding. For $0\le q\le6$,
+$g^{(q)}$ is the sum, with coefficients $\nabla^q w_i/(Wh_0^q)$,
+of probability measures on
+\begin{equation}\label{eq:support}
+ [1+ih_0,1+(i+6-q)h_0].
+\end{equation}
+Indeed differentiating a uniform density gives the difference of
+endpoint masses divided by $h_0$. The remaining $6-q$ uniforms give
+the indicated supports, with a point mass when $q=6$.
+
+\paragraph{The starting row.}
+For $r\ge520$ no lag through twelve contributes. Within column
+$j\ge0$ the random variables $a,z$ are independent. Reindex the two
+sides of \eqref{eq:dist} by $k-1,k+1$. Along with the central term
+this gives the three sums
+\[
+ \sum_{\nu\ge1}\nu^{-1} f_j(R/\nu),
+ \qquad R=r,\ r-z,\ r+z ,
+\]
+with weights $1/2,1/4,1/4$ and an average over $z$. All omitted or
+added small indices contribute zero by support. For $j=-1$ use $d$
+in place of $z$ and keep the index $k$. Always $R>r-4$.
+
+Periodize $t^{-1}f_j(R/t)$ on the positive half-line, extended by zero.
+The mean is $\int f_j(a)\,da/a$. The other Fourier coefficients are
+$I_{\ell,0}(R)$, where, for $\ell\in\Z\setminus\{0\}$, $m=0,1,2$,
+\[
+ I_{\ell,m}(R)=\int a^{m-1} f_j(a)e^{-2\pi i\ell R/a}\,da .
+\]
+These are the transforms of $R^m t^{-1-m}f_j(R/t)$ at $2\pi\ell$.
+Six integrations by parts in $t$, followed by $a=R/t$, give
+\[
+ |I_{\ell,m}(R)|\le \frac{S_{j,m}}{(2\pi|\ell|R)^6},\qquad
+ S_{j,m}=\sum_{q=0}^6 c_{6,q}\int a^{5+m+q}\,d|f_j^{(q)}|(a).
+\]
+Here $c_{0,0}=1$, missing coefficients are zero, and
+$c_{v+1,q}=(1+m+v+q)c_{v,q}+c_{v,q-1}$. Each derivative supplies
+$-1/t$ and differentiating the spline supplies a further $a$.
+One may first smooth the splines, then take limits against the
+continuous weights on a compact subset of $(0,\infty)$ using the
+convolution bound on total variation.
+
+For $S_m$ bounding $\sum_j S_{j,m}$, use the right endpoints in
+\eqref{eq:support} on the original table and absolute coefficients.
+In the sum for derivative $q$ add, before multiplying by $c_{6,q}$,
+\[
+ 2(5\cdot10^{-11})\,2^q h_0^{-q}(1+40h_0)^{5+m+q}
+\]
+for the two records affected by the transfer. The primitives of order
+$m=1,2$ are $I_{\ell,m}(R)/(-2\pi i\ell)^m$ since $dR/dr=1$.
+Consequently the sum of the absolute nonconstant terms, including
+these primitives with weights $\beta,\lambda$, is at most
+\begin{equation}\label{eq:stail}
+ \frac{2\zeta(6)}{6^6(r-4)^6}
+ \left(S_0+\frac{\beta S_1}{6}+\frac{\lambda S_2}{36}\right).
+\end{equation}
+This also justifies the Fourier expansions and termwise differentiation
+of the primitives by absolute uniform convergence.
+
+\paragraph{The other rows.}
+For a positive integer $\ell$ put $t=2\ell$ and
+$B_{mp}(r)=\int a^{-m} f(a)J_p(tar)\,da$.
+Use $(a^{p+1}J_{p+1}(tra))'=tr a^{p+1}J_p(tra)$, differentiating
+in $a$. After six transfers of the derivative, $|J_{p+6}|\le1$
+by the angular integral for integer order, so
+\[
+ |B_{mp}(r)|\le\frac{T_{mp}}{(tr)^6},\qquad
+ T_{mp}=\sum_{q=0}^6 |b_{6,q}|\int a^{q-m-6}\,d|f^{(q)}|(a).
+\]
+Starting with $b_{0,0}=1$ and zeros outside the range, the recursion is
+$b_{v+1,q}=b_{v,q-1}-(2v+1+p+m-q)b_{v,q}$, by applying
+$\partial_a-(p+v+1)/a$ at step $v+1$ up to overall sign.
+Bound these integrals using the left endpoints of \eqref{eq:support}
+for the combined marginal. The transfer has no effect here.
+
+Two successive primitives of $rB_{00}(r)$ vanishing at infinity are
+\[
+ \frac r t B_{11}(r),\qquad
+ -\frac1{t^2}\left(rB_{20}(r)+\int_r^\infty B_{20}(u)\,du\right).
+\]
+Indeed $(rJ_1(tar))'=ta rJ_0(tar)$ and $J_0'=-J_1$. Differentiating
+the integral cancels the undifferentiated $B_{20}$. Its absolute
+integral is bounded by $T_{20}/(5t^6r^5)$. Including the factor two
+in \eqref{eq:poisson}, the analogue of \eqref{eq:stail} is
+\begin{equation}\label{eq:btail}
+ \frac{\zeta(6)}{2^5 r^5}
+ \left(T_{00}+\frac{\beta T_{11}}2+\frac{6\lambda T_{20}}{20}\right).
+\end{equation}
+The last coefficient uses $(1+1/5)/4$.
+
+\paragraph{Constants of integration.}
+The two zero-frequency contributions sum to $r$. The order-zero
+estimates alone therefore give $E,E_0=O(r^{-5})$. Lemma~\ref{lem:moment}
+now applies. After the transfer both moments vanish, so
+\[
+ H_E(r)=-\int_r^\infty E(u)\,du,\qquad
+ J_E(r)=\int_r^\infty(u-r)E(u)\,du .
+\]
+Write $P_i,Q_i$ for the order-$i$ primitives of the nonzero
+frequencies from the starting row and the other rows, respectively.
+Since $E=r-\sum D_k-\sum G$, the vanishing conditions and derivatives give
+$H_E=-P_1-Q_1$ and $J_E=-P_2-Q_2$.
+
+Finally $\zeta(6)<1.05$ by the integral test starting after the second
+term. The sums over $n\ge520$ of $(n-4)^{-6}$ and $n^{-5}$ are at most
+$1/(5\cdot515^5)$ and $1/(4\cdot519^4)$. Using these rational upper
+bounds in \eqref{eq:stail} and \eqref{eq:btail},
+\texttt{bound14.py} gives respectively $44954004$ and $8320545$
+in units of $10^{-12}$, proving the assertion.
+\end{proof}
+
+\section{Closing the two inequalities}\label{sec:close}
+We collect the finite part in one lemma. The distinction between
+$E_0$ and $E$ matters for the primitives.
+
+\begin{lemma}[Finite calculation]\label{lem:finite}
+With the parameters of Section~\ref{sec:law}, the following are upper
+bounds. The near estimates include the transfer.
+\[
+\begin{array}{lr}
+\hline
+\text{Quantity}&\text{Upper bound}\\ \hline
+\|E\|_{L^\infty(1,A)} &17\cdot10^{-6}\\
+\|H_E\|_{L^\infty(1,A)} &160\cdot10^{-9}\\
+|H_E(A)|,\quad |J_E(A)| &25\cdot10^{-9},\quad 2\cdot10^{-9}\\
+\sn{\ind_{[A,520)}\B E_0} &170\cdot10^{-6}\\
+\sn{\ind_{[A,520)}\B(E-E_0)} &12\cdot10^{-6}\\ \hline
+\end{array}
+\]
+\end{lemma}
+The proof, including the interval enclosures between sampled radii,
+is given in Appendix~\ref{sec:finite}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+The interpolation convention is material here. The right limit of
+the transferred error at one is
+\[
+ E(1+)=1-\frac{3}{4h_0}\left(\frac{648967059387689}{W}+\theta\right).
+\]
+Only the short side at $k=1,j=0$ contributes, with $B_0(0+)=3$,
+and the integer is $\sum_{j=0}(p+w-b_1)$ over the records in that
+column. This limit is about $6.34\cdot10^{-7}$. The value used in
+the measurable correction is zero at one.
+
+The first condition in \eqref{eq:criterion} holds since
+$8\cdot17\cdot10^{-6}<0.009\cdot0.09$. We must charge the part of
+$Pe$ lying beyond $A$ to the second condition. Its last two terms
+in \eqref{eq:P} are supported respectively in $I\subset[2,3)$ and
+$[4.44-A,3.62]\subset[3,4)$. Also $\int Pe=\int rPe(r)\,dr=0$
+by \eqref{eq:second}. Thus $\B Pe$ vanishes above $3.62$.
+
+In units of $10^{-9}$ the middle term is bounded by $50/L$. The reflected
+term is a difference of two values of $H_e$ divided by $2L$, hence
+bounded by $160/L$. Their sum of suprema is below $2400$.
+From $A$ to $3$, $H_{Pe}$ interpolates between $H_E(A)$ and
+$-H_E(A)$ across $I$ and is constant elsewhere. From $3$ to $3.62$ it
+is the average over $a\in I$ of $-H_e(2a-r)$. Thus on $[A,3.62]$,
+in the same units,
+\[
+ |H_{Pe}|\le160,\qquad
+ |J_{Pe}|\le2+25(3-A)+160\cdot0.62<141 .
+\]
+Since $\beta<10$ and $\lambda<51$, the cost over three unit intervals is
+\[
+ \sn{\ind_{[A,\infty)}\B Pe}
+ \le [2400+3(10\cdot160+51\cdot141)]10^{-9}<30\cdot10^{-6}.
+\]
+Now $\B V$ vanishes below $A$. Lemma~\ref{lem:finite} and
+Proposition~\ref{prop:tail} give
+\begin{equation}\label{eq:total}
+ \sn{\B V}\le(170+12+30+54)10^{-6}
+ =0.000266< mD/32 ,
+\end{equation}
+using $D>0.24$. Proposition~\ref{prop:correct} gives the endpoint.
+Every choice is made on a common parameter space with countably many
+independent random variables, so the construction defines one law on
+the whole plane. The variance bound and thinning in
+Section~\ref{sec:statement} finish the proof.
+\end{proof}
+
+
+\section{A supply of laws for compact errors}\label{sec:balance}
+The pure step proof will join many independent copies of an input
+law. The joining operation introduces a compact, generally anisotropic
+error. This section supplies corrections at the original intensity.
+
+\begin{proposition}\label{prop:compact}
+There is an $\varepsilon_X>0$ such that any even measurable $h$,
+compactly supported outside the core in the sense that $h=0$ on
+$\bd$ and outside some bounded set, with
+\begin{equation}\label{eq:compact}
+ \int_{\R^2}h=0,\qquad
+ \xn{rh}=\sum_{j\ge1}(j+1)^2
+ \esssup_{j\le |z|<j+1}|z|\,|h(z)|<\varepsilon_X
+\end{equation}
+admits a stationary row realization at $1/\pi$.
+\end{proposition}
+
+Write $R_1=E_0$ for the untransferred error of the table,
+$\theta_0=\gamma_0/\Delta$ and $E_*$ for the error after the
+transfer and before changing correlations.
+The estimates of Section~\ref{sec:close} are strict,
+\begin{equation}\label{eq:room}
+ \|e_{E_*}\|_\infty\le17\cdot10^{-6}<m_0L/8,\qquad
+ \sn{\B\mathcal V E_*}\le266\cdot10^{-6}<mD/32 .
+\end{equation}
+Moreover, even allowing every transfer up to $5\cdot10^{-11}$, the
+available density on the second rectangle is at least $m+0.000063$.
+
+Let $Q$ be the change in same-row density upon replacing unit
+independent-sign mass of $(34,-1)$ by $(34,0)$, new minus old.
+The marginals of $a$ coincide. Subtraction in the same-row tail
+formula and Lemma~\ref{lem:moment} gives
+\begin{equation}\label{eq:Q}
+ Q\in X,\qquad \int Q=0,\qquad \int rQ=-\Delta,\qquad
+ E_*=R_1-\theta_0Q.
+\end{equation}
+Indeed the constant terms cancel, leaving $Q=O(r^{-6})$ at infinity.
+Unmarked radial integrals are over $(1,\infty)$.
+
+Take a smooth probability density $p(a,d)$ supported on
+$[1.9,2.1]\times[0.1,0.2]$, positive in its interior, and fix
+$\tau>0$ with $\tau\|p\|_\infty<0.000063$. Split this component
+from the guaranteed excess, independently of the row angle $\varphi$.
+The density estimate was made after subtracting the largest possible
+transfer, so the source mass remains available. In the following
+calculation $s=\pi/(ba)$ with $b=1$. We also record uniform bounds
+for $b$ near one, for later use.
+
+\subsection{A matching on adjacent rows}
+In this component choose
+one fair parity to pair adjacent rows. In each pair of rows match
+every center in the lower one to the unique center above whose horizontal
+offset $x$ lies in $[-a/2,a/2)$. This is a bijection. The offset is
+common to that pair of rows and uniform conditional on $a,d$, by the
+independent phases. The matching commutes with translations, with the
+uniform parity absorbing row relabellings.
+
+For $v=0,\pm d$ let
+\[
+ r_v=\sqrt{(x+v)^2+s^2},\qquad
+ \alpha_v=\arg(x+v+\mathrm i s)\bmod\pi .
+\]
+Given the phases and common parameters, take independent sign pairs
+with fair marginals and correlation $w(\varphi+\alpha_0)$ for some
+real Borel $w$ on $\ang$ of modulus at most one. Unmatched pairs
+retain their joint law. Every starting center has one matched neighbor.
+A correlation $w$ adds $w/2$ to the central probability and subtracts
+$w/4$ from each side. Folding divides by two. Thus the change in the
+folded measure, including the component weight, is
+\begin{equation}\label{eq:adj}
+ \frac{\tau}{4}\E\left[w(\varphi+\alpha_0)
+ \left(\delta_{(r_0,\varphi+\alpha_0)}
+ -\tfrac12\sum_{v=\pm d}\delta_{(r_v,\varphi+\alpha_v)}\right)\right].
+\end{equation}
+Indeed, before folding, reversing an edge negates its displacement.
+Moving a starting center by its sign displacement preserves the
+Lebesgue factor in the stationary marked pair measure. Indeed, for
+each Borel set of relative displacements and paired signs the intensity
+in the starting position is translation invariant. Disintegrating in
+these marks therefore gives a Lebesgue factor to which one may apply
+the sign translation separately for every mark.
+
+Write $T_w$ for the density of \eqref{eq:adj}. For fixed $d$ the
+Jacobian of $(a,x)\mapsto(s,x+v)$ has modulus $s/a$. The resulting
+planar density is bounded. Polar coordinates with $1.4<r_v<3$
+and averaging over $\varphi$ give
+$\xn{T_w}\le C\tau\|w\|_\infty$. Integrating in radius instead gives
+\begin{equation}\label{eq:angular}
+ \int T_w(r,\psi)\,dr=\frac{\tau}{4}(I-K)w(\psi),\qquad
+ Kw(\psi)=\E w(\psi-\alpha_v+\alpha_0)
+\end{equation}
+where $v=\pm d$ with equal probabilities.
+
+On the mean-zero subspace of $L^\infty(\ang,d\psi/\pi)$, $I-K$
+has a bounded inverse uniformly for $b$ close to one. Indeed the
+offset law dominates a positive multiple of length measure on a
+fixed arc. Take $v=d$, $a$ near two, $x$ near zero and
+$0.12<d<0.18$. The derivative of $\alpha_d-\alpha_0$ in $d$ is
+$-s/(s^2+(x+d)^2)$. Its modulus is bounded above and away from
+zero. By continuity the images cover a common inner arc on a small
+parameter rectangle where the density has a positive lower bound.
+Take $q\ge2$ with $q$ times the arc length greater than $\pi$.
+The $q$-fold convolution of its indicator is continuous and positive
+on the circle, since the interior of the sum interval projects onto
+the circle. Thus $K^q$ dominates $\kappa>0$ times normalized Haar
+measure. Its norm on mean-zero functions is at most $1-\kappa$.
+The inverse $\sum_{j\ge0}K^j$ has norm at most $q/\kappa$ there.
+
+
+\subsection{One transfer in each direction}
+\begin{proof}[Proof of Proposition~\ref{prop:compact}]
+Here $F(r,\psi)=rh(r e_\psi)$, $e_\psi=(\cos\psi,\sin\psi)$.
+By \eqref{eq:fold} the desired change from the table is $R_1+F$.
+Set $M(\psi)=\int (R_1+F)\,dr=\int F\,dr$. Its angular mean is
+$(2\pi)^{-1}\int_{\R^2}h=0$. Use
+\[
+ w=4(I-K)^{-1}M/\tau,\qquad U=R_1+F-T_w,\qquad
+ \theta(\psi)=-\Delta^{-1}\int rU(r,\psi)\,dr .
+\]
+For small $\xn F$, $\|w\|_\infty\le1$ and $\xn{U-R_1}\le C\xn F$.
+Equation~\eqref{eq:angular} cancels the radial integral of $U$.
+The directional transfer is implemented at the row angle
+$\varphi\bmod\pi$ and changes no cross-row measure since it keeps
+the $a$ marginal. The remaining error $E=U-\theta Q$ has both
+moments zero by \eqref{eq:Q}. More generally, for any such $U$ with
+zero mass in each direction,
+\begin{equation}\label{eq:transferstable}
+ \|\theta-\theta_0\|_\infty\le\xn{U-R_1}/\Delta,\qquad
+ \xn{E-E_*}\le (1+\xn Q/\Delta)\xn{U-R_1}.
+\end{equation}
+Thus $0<\theta<5\cdot10^{-11}$ almost everywhere for sufficiently
+small $\xn F$. On exceptional directions take the original transfer
+and independent signs. Lemma~\ref{lem:stable} applied to $E-E_*$
+preserves the strict inequalities \eqref{eq:room}. Now
+Proposition~\ref{prop:correct} realizes the target.
+\end{proof}

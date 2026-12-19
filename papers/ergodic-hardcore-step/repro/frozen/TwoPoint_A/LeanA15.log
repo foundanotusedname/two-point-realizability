@@ -1,0 +1,6 @@
+F:\openproblem\TwoPoint_A > lake env lean TwoPoint/TransportA15.lean
+'TP.TransportA15.long_step' depends on axioms: [propext, Quot.sound]
+'TP.TransportA15.total_cost' depends on axioms: [propext, Quot.sound]
+'TP.TransportA15.fair_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.TransportA15.isolation' depends on axioms: [propext]
+TransportA15.lean: 4.80s, exit 0

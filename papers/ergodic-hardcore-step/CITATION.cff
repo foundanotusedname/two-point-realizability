@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the paper or its verification files."
+title: "Translation-ergodic realizations of the planar hard-core step and nearby pair correlations"
+type: software
+authors:
+  - family-names: foundanotusedname
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: https://github.com/foundanotusedname/two-point-realizability
+url: https://github.com/foundanotusedname/two-point-realizability/tree/ergodic-hardcore-step-v1.0.0/papers/ergodic-hardcore-step
+preferred-citation:
+  type: unpublished
+  title: "Translation-ergodic realizations of the planar hard-core step and nearby pair correlations"
+  authors:
+    - family-names: foundanotusedname
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: https://github.com/foundanotusedname/two-point-realizability/tree/ergodic-hardcore-step-v1.0.0/papers/ergodic-hardcore-step

@@ -1,0 +1,16 @@
+mixA14 sha256 = ca14fa9d79e22d224fbb172b094f038337528596ae89a2be5596dcc45286bb54
+W = 10000000009549612, records = 274, p0 = 3141592653589793238462643383279502884197169399
+conditional on 0 <= theta <= 5e-11
+row coefficients = [[720, 4320, 5400, 2400, 450, 36, 1], [5040, 15120, 12600, 4200, 630, 42, 1], [20160, 40320, 25200, 6720, 840, 48, 1]]
+cross coefficients = [[10395, -10395, 4725, -1260, 210, -21, 1], [135135, -89055, 26685, -4680, 510, -33, 1], [135135, -89055, 26685, -4680, 510, -33, 1]]
+ceil S(0,1,2) = [10856082971802, 30650456902437, 87291975154731]
+ceil T(00,11,20) = [4290824, 4192100, 3285312]
+The following values are exact upward roundings in units of 1e-12.
+A14 constants
+  row contributions    [2697608, 11735989, 30520408]  sum 44954004
+  across contributions [485122, 2190987, 5644437]  sum 8320545
+  combined 53274549
+2*pi > 6.28 and separate zeta(6+m) integral tests
+  row contributions    [1987956, 8189976, 20262875]  sum 30440807
+  across contributions [470034, 2104077, 5397573]  sum 7971683
+  combined 38412489

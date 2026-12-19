@@ -10,6 +10,7 @@ These preprints study which second moments occur for lattice fields and continuu
 | Weak closure of radial Gibbs states and obstructions at strictly positive spectrum | [Paper and proof index](papers/radial-gibbs-closure/README.md) · [PDF](papers/radial-gibbs-closure/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334366) · [All versions](https://doi.org/10.5281/zenodo.25257392) |
 | Quantitative bounds for the continuum hard-core step correlation | [Paper and proof index](papers/hardcore-step-bounds/README.md) · [PDF](papers/hardcore-step-bounds/paper/main.pdf) | [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334368) · [All versions](https://doi.org/10.5281/zenodo.25257394) |
 | Sharp coding tails for prescribed planar binary covariances | [Paper and verification](papers/planar-covariance-kernels/README.md) · [PDF](papers/planar-covariance-kernels/paper/main.pdf) · [Preprint archive](https://github.com/foundanotusedname/paper-b2-fixed-kernel) | [v1.1.0 DOI](https://doi.org/10.5281/zenodo.25407224) · [All versions](https://doi.org/10.5281/zenodo.25407223) |
+| Translation-ergodic realizations of the planar hard-core step and nearby pair correlations | [Paper and verification](papers/ergodic-hardcore-step/README.md) / [PDF](papers/ergodic-hardcore-step/paper/main.pdf) / [Step only](papers/ergodic-hardcore-step/paper/step.pdf) | [v1.0.0 source](https://github.com/foundanotusedname/two-point-realizability/tree/ergodic-hardcore-step-v1.0.0/papers/ergodic-hardcore-step) |
 
 ## Build and check
 

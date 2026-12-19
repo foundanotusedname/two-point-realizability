@@ -1,0 +1,351 @@
+\section{A bounded flow for the row law}\label{sec:flow}
+
+To apply Proposition~\ref{prop:seam} we must control the discrepancy
+in each cell jointly with distant point counts. A primitive along
+each row transports the discrepancy to a uniform line density.
+A second primitive accounts for the spacing between the lines.
+
+\begin{proposition}\label{prop:flow}
+There exists $\varepsilon_X>0$ with the following property. Suppose
+$h$ is real, even, measurable, compactly supported and zero on the
+closed unit disk. If
+\[
+ \int_{\R^2}h=0,\qquad \xn{rh}<\varepsilon_X ,
+ \qquad (rh)(r,\psi)=r h(r e_\psi),
+\]
+then at $\rho=1/\pi$ there is an admissible input on every hexagonal
+grid of side $L\ge10$ with $n=\rho |Q_i|\in\Z$. Its point marginal
+is stationary on the plane and its ordered factorial density on the
+fixed grid is
+$\rho^2(\ind_{\{|x-y|>1\}}+h(y-x))$.
+The bound $5L$ on the integer flow is uniform in $h$.
+The constants in \eqref{eq:decay} may depend on $h$ and $L$.
+\end{proposition}
+
+\begin{proof}
+Use Proposition~\ref{prop:compact} with $b=1$ and the single
+adjacent-row component. Its construction already gives the required
+point marginal. Compact support gives exact constant density at large
+distance. We prove the additional estimates needed for the flow.
+
+\paragraph{Decay in the lag.}
+\ifdefined\StepOnly
+Here $b=1$. There are no extra horizontal jitters or planar displacements.
+\else
+We give the details also for the variant used below at $b=\pi\rho$
+with $|b-1|\le10^{-220}$. In that variant we use the uncompressed
+table, $s=\pi/(ba)>1$, and the two additional matching components
+with independent centered horizontal jitters $|\xi_{il}|\le1/20$.
+When computing the flow we use row positions before any independent
+planar displacements. We allow their effect on the folded error in
+the sign correction to be a term $O(r^{-5})$, uniformly in angle.
+The estimates below apply once the two directional moments have
+been cancelled and the correction inequalities verified.
+\fi
+
+Write $V=E-Pe_E$ for the error after the short-range correction.
+Here $V=O(r^{-5})$ uniformly in direction. Indeed, $Pe_E$ and
+the adjacent-row contribution have bounded support. In the first
+construction the remaining tail is $R_1-\theta Q$.
+Proposition~\ref{prop:tail} bounds $R_1$, and the same-row estimate
+in its proof gives $Q=O(r^{-6})$ because the two records have
+identical $a$ marginals.
+\ifdefined\StepOnly\else
+For variable $b$ the cross-row calculation
+is evaluated at $br$, with the same cancellation of the constant
+term. The change from independent horizontal jitters is $O(r^{-6})$
+since a bounded convolution preserves the constant term. For a
+compactly supported input the two transport matchings have bounded
+range. The first shifts by at most $0.2$ and the second uses a
+total step at most one fifth of the radius. Their residual
+therefore also has compact support.
+\fi
+
+The two vanishing moments of $V$ allow us to take both primitives
+from infinity. In each direction
+\[
+ H_V(r)=-\int_r^\infty V(u)\,du=O(r^{-4}),\qquad
+ J_V(r)=\int_r^\infty(u-r)V(u)\,du=O(r^{-3}).
+\]
+The inverse of Lemma~\ref{lem:inverse} has an exponential absolute
+moment. In its notation $R$ is supported in $[0,2]$. Choose
+$\alpha>0$ such that $e^{18\alpha}\|R^{*9}\|_1<1$. The series
+\[
+ (\delta_0+T)*\sum_{j\ge0}(-R^{*9})^{*j}
+\]
+converges in the norm $\int e^{\alpha x}\,d|\mu|(x)$ by
+submultiplicativity. Dilation gives the assertion for $M_D$.
+Choose a joint Borel version of $\mathcal B V$ bounded pointwise
+on each half-open radial cell by the common essential bound on that
+cell, with zero values below $A$. We can discard exceptional
+directions and use the unperturbed law there. The chosen cell
+bounds are $O((1+r)^{-3})$. Splitting the convolution at $r/2$
+gives
+\[
+ Z(r,\psi)=(M_D*\mathcal B V)(r,\psi)=O((1+r)^{-3})
+ \qquad (r\ge 1)
+\]
+pointwise. On the first half use the bound on the integrand and on
+the second use the exponential tail of $|M_D|$. On the far reserve
+the correction samples $Z(ka-d,\varphi\bmod\pi)$ with coefficient
+$-4k/(mD\,N(ka))$, where the multiplicity $N(ka)$ is at least $k/2$
+away from exceptional endpoints. Set the correlation to zero at
+those endpoints. Since $a>A$ and $d<D$, the resulting same-row
+correlations satisfy
+\begin{equation}\label{eq:lagflow}
+ |c_k|\le C(1+k)^{-3}\qquad(k\ge1).
+\end{equation}
+The other components have zero correlations for $k>12$.
+Here $c_k$ conditions on the component, direction and geometric
+parameters, averaging over the random choice of sign law within a row.
+In particular one must integrate out the selected lag of a matching.
+The pointwise choice before convolution is useful since $M_D$ may
+have atoms.
+
+\paragraph{A real flow.}
+Use coordinates $(u,t)=(e\cdot x,v\cdot x)$ with
+$e=(\cos\varphi,\sin\varphi)$ and $v=(-\sin\varphi,\cos\varphi)$.
+Write $N^0$ for the point measure in row positions. In the proposition
+this is the actual point measure. Row $i$ at height $Y+is$ has
+centers $q_{il}=U_i+la$ and horizontal displacements
+$\eta_{il}=\xi_{il}+d\sigma_{il}/2$.
+\ifdefined\StepOnly
+Throughout this proof $\xi_{il}=0$.
+\else
+We have $\xi_{il}=0$ outside the two transport components.
+\fi
+At fixed common parameters the phases $Y,U_i$ are independent
+uniforms of periods $s,a$ respectively.
+All sign marginals are fair even given the phases and jitters.
+For $P_a(u)=1/2-\{u/a\}$ define
+\[
+ H_i(u)=P_a(u-U_i)+
+ \sum_{l\in\Z}
+ \big(\ind_{\{u\ge q_{il}+\eta_{il}\}}-\ind_{\{u\ge q_{il}\}}\big).
+\]
+The intervals of possible changes are disjoint since
+$2\sup_l|\eta_{il}|<a$. Thus $|H_i|\le3/2$. Its distributional
+derivative is the row count minus $du/a$. The expectation given the
+phases and common parameters is
+\[
+ H_i^0(u)=\E_\eta P_a(u-U_i-\eta),
+\]
+where $\eta$ has the one-label displacement law. Indeed averaging
+the sum uses only this marginal, so one may translate all centers
+by the same $\eta$ for that computation. The linear term introduced
+by translation averages to zero since $\E_\eta\eta=0$.
+Consequently $H_i^0$ averages to zero over $U_i$.
+
+The vector measure
+\[
+ \mathcal J=e\sum_{i\in\Z}H_i(u)\,du\,\delta_{Y+is}(dt)
+       +v\,a^{-1}P_s(t-Y)\,du\,dt
+\]
+has divergence $N^0-\rho\,dx$. For an edge $E$ with chosen outward
+normal $\nu_E$ define its flux $F_E^0$ as the sum of
+$\operatorname{sgn}(e\cdot\nu_E)H_i(u)$ at all row crossings plus
+the line integral of $(v\cdot\nu_E)P_s(t-Y)/a$ along $E$.
+Almost surely no point lies on a grid edge, no row hits a vertex
+and no row coincides with an edge, simultaneously on this countable
+grid. This follows from the intensity and the uniform vertical phase.
+On each cell the endpoint differences of $H_i$ give the number of
+points minus the sum of horizontal chord lengths divided by $a$.
+Integrating the vertical primitive along vertical slices gives that
+same sum divided by $a$ minus $|Q_i|/(as)$. Hence
+\begin{equation}\label{eq:rowflux}
+ \sum_{j\sim i}F^0_{ij}=N^0(Q_i)-n,\qquad
+ |F_E^0|\le\tfrac32(L+1)+L/2 .
+\end{equation}
+Indeed at most $L+1$ rows meet an edge since $s>1$. The flux is
+antisymmetric, centered by the phase averages, and jointly invariant
+with the points under grid translations.
+
+\paragraph{The vertical part.}
+We prove \eqref{eq:decay} for $F^0,N^0$. The mixed terms between the
+two flux components vanish on averaging the horizontal phases and
+displacements at fixed row heights. Given those heights and the
+common parameters the mean point measure is
+$a^{-1}du\sum_i\delta_{Y+is}(dt)$. For a flux at $x$ and a point at
+$y$, averaging $Y$ therefore gives, apart from the normal projection,
+the density
+\[
+ a^{-2}s^{-1} P_s(v\cdot(x-y)).
+\]
+For two vertical fluxes the kernel is $a^{-2}$ times the periodic
+autocorrelation of $P_s$ with normalized phase measure, times the
+two normal projections. Both kernels have zero constant mode. The
+nonzero modes have factors of order $|m|^{-1}$ and $|m|^{-2}$,
+respectively, multiplying smooth amplitudes and
+\[
+ \exp\big(2\mathrm i m b a\,v\cdot(x-y)\big).
+\]
+The row direction is uniform and the total $a$ marginal is independent
+of that direction. The transfer preserves it because its two records
+use identical $a$ laws. Splitting the reserves and changing the signs
+also preserves it. Thus the joint change of variables $\omega=av$
+gives a density on a fixed annulus equal to a radial spline times
+smooth factors, including $1/a$ and the normal projections.
+The spline is a finite mixture of sixfold uniform convolutions of
+mesh $h_0$. Its zero extension has four integrable weak derivatives.
+The same bound holds uniformly for fourth directional derivatives
+of the amplitude in $\omega$, by the chain rule away from zero.
+Four integrations by parts along $x-y$ give
+$O((|m|\,|x-y|)^{-4})$ for the oscillatory integral.
+One may first use Fej\'er means of the sawtooth. They are uniformly
+bounded, and for $x\ne y$ the discontinuities have zero parameter
+measure after this change of variables. Dominated convergence and
+summability of the estimates justify the limit. Integration along
+one edge or both now gives the vertical part of \eqref{eq:decay}.
+
+\paragraph{Different rows.}
+For the horizontal terms consider first two locations on distinct
+rows, the second location carrying either a primitive or a point.
+At sufficiently large separation their product has the same mean
+as with independent fair signs. In the adjacent-row component only
+paired centers with horizontal offset at most $a/2$ can give a
+difference.
+\ifdefined\StepOnly\else
+In the transport components every retained pair is
+also at bounded distance for the compact input under consideration.
+\fi
+Conditional on all phases, jitters and the retained matching,
+different sign groups are independent with fair marginals.
+A primitive depends on a sign only within bounded distance of its
+center, and the same holds for a point at a specified location.
+These statements apply to point measures by testing against bounded
+functions supported in the distant region. Thus possible dependence
+among matching events does not affect the distant product.
+For independent signs, the jitters and horizontal phases of distinct
+rows are independent and the first primitive has mean zero. This
+proves vanishing of the different-row contribution there.
+
+\paragraph{Two locations on one row.}
+We first integrate the horizontal phase, keeping the angle fixed.
+Write $w=u'-u$ for the separation along the row. For large $|w|$
+the two locations involve disjoint sets of labels. Compute first
+with independent signs, and let $\eta,\eta'$ be independent copies
+of the marginal displacement. The kernels for a pair of primitives
+and for a primitive followed by a point, respectively, are
+\[
+ \E_{\eta,\eta'}\int_0^a
+ P_a(q)P_a(q+w+\eta-\eta')\,\frac{dq}{a},
+ \qquad
+ \frac1a\E_{\eta,\eta'}P_a(-w+\eta'-\eta).
+\]
+The second is a density in $u'$. For each label set
+$u'=U_i+la+\eta'$ and sum over $l$ to unfold the phase interval.
+Independence at the two locations permits use of $H_i^0$ at the
+first. Both formulas follow also by taking the independent
+displacement average in each factor separately.
+
+The modes again have sizes $O(|m|^{-2})$ and $O(|m|^{-1})$ and no
+constant term. Up to a sign the phase is
+$2\pi m(w+\epsilon d+\xi-\xi')/a$ with $\epsilon=0,\pm1$.
+To average the zero-correlation kernels, first recombine all pieces
+of the reserves into the full transferred records, temporarily
+removing the horizontal jitters. In each record fix $d$ or
+$z_0=a-d$, whichever is independent of $a$. In the second case
+$\epsilon a$ contributes an integer multiple of $2\pi$ to the phase.
+For either case the phase is now $\pm2\pi m(w+c)/a$ with $c$ bounded
+and independent of $a$. Include the vertical factor $1/s$ from
+unfolding the row heights. The amplitude in $1/a$ is the transformed
+spline times smooth factors, with uniformly bounded fourth weak
+derivative in $L^1$. The possibly merely measurable transfer weight
+is bounded and fixed at this angle.
+\ifdefined\StepOnly\else
+The jitter correction consists
+of two differences of kernels with and without jitters, each
+integrated against the smooth density $p(a,d)$ of its component.
+Fixing $d,\xi,\xi'$ yields the same estimates.
+\fi
+Consequently four integrations by parts in $1/a$, followed by
+summation, give $O(|w|^{-4})$ for both averaged kernels. As above,
+Fej\'er means justify the expansions since $|w+c|>0$ for large
+$|w|$. Applying this argument to an individual cut rectangle could
+introduce boundary terms.
+
+We next bound the change caused by correlations.
+\ifdefined\StepOnly
+In each component the primitive
+\else
+The components with horizontal jitter have independent signs within a row given
+the phases and jitters. In each remaining component the primitive
+\fi
+at $u$, given the phase, equals $H_i^0(u)$ plus at most one term
+$A_l(u)\sigma_{il}$ with $|A_l|\le1$. If the other label is $l'$,
+then $k=|l-l'|$ satisfies $ka\ge |w|-d$.
+The correlation change for two primitives is therefore
+$O((1+|w|)^{-3})$ by \eqref{eq:lagflow} and boundedness of $a$.
+For the point term, expand the mass at $U_i+l'a+\beta d/2$ with
+weight $(1+\beta\sigma_{il'})/2$ for $\beta=\pm1$.
+The change in expected weight multiplied by the primitive is
+$\beta A_l(u)c_k/2$ when that label $l$ is active, and zero otherwise.
+For fixed $\beta,u'$ there is a unique phase in $[0,a)$ and label
+$l'$ in the unfolding, with density factor $1/a$. This proves a
+pointwise bound $C(1+|w|)^{-3}/a$ on the change of density.
+Thus after the parameter average both kernels, including $1/s$,
+are bounded by $C(1+|w|)^{-3}$ uniformly in angle.
+
+\paragraph{The geometric factor.}
+Unfold the sum over the common row and the average of $Y$ to
+$dt/s$. If $x=x(l)$ parametrizes the first edge by arc length,
+$|dt/dl|=|e\cdot\nu_E|$. The crossing sign turns this factor into
+$e\cdot\nu_E$. For a point on that row write $y=x+we$.
+The map $(w,\varphi)\mapsto y$ is at most two-to-one off $x$,
+with absolute Jacobian $|w|=|x-y|$. Thus the additional factor
+in the density is bounded by $C/|x-y|$.
+
+For a second edge $F$ with arc length parameter $l'$ and
+$y=y(l')$, the relation $v\cdot(y-x)=0$ gives
+\[
+ \left|\frac{d\varphi}{dl'}\right|
+ =\frac{|v\cdot y'(l')|}{|e\cdot(y-x)|}
+ =\frac{|e\cdot\nu_F|}{|x-y|}.
+\]
+Use this substitution on the intervals of transverse intersection
+with the interior of $F$. Each pair of distinct positions gives at
+most two directions. If $x$ lies on the supporting line outside $F$,
+no transverse line through $x$ meets $F$. In particular disjoint
+collinear edges receive no contribution from the exceptional parallel
+direction, which has zero angular measure. These changes of variables
+apply to the bounded Borel kernels above, without restricting an
+almost-everywhere planar estimate to a line. They supply the fourth
+power of decay in both cases. Integrating over the finite edge
+lengths proves \eqref{eq:decay} at large distances, in total variation
+for the edge and point measure. Bounded distances follow from
+\eqref{eq:rowflux} and the first intensity.
+\ifdefined\StepOnly\else
+The proof of these two
+real flux estimates also applies separately to the normalized row
+component with density $p$, independent uniform direction, independent
+fair signs and no jitter. Its $a$ marginal has the same differentiability
+and there is no correlation correction.
+\fi
+
+\paragraph{Integer values.}
+Orient each cell boundary counterclockwise and denote the associated
+outward flux on a side from vertex $p$ to vertex $q$ by $F^0_{pq}$.
+Its sum around each face is an integer. Every finite closed walk
+is an integer combination of face boundaries, by splitting into
+simple cycles and summing the enclosed faces. Hence there are vertex
+potentials $u_p$ modulo one with $u_q-u_p=F^0_{pq}\pmod1$.
+Start at a fixed root with an independent uniform circle variable
+and integrate along finite paths. Conditional on the original
+construction, rerooting adds a deterministic shift to that uniform
+variable, so the conditional law is independent of the root and
+the joint law is invariant under grid translations.
+
+Choose representatives $0\le u_p<1$. Given the entire construction
+and potentials take independent Bernoulli variables $B_p$ with
+success probabilities $u_p$. Set
+\[
+ D_p=B_p-u_p,\qquad J_{pq}=F^0_{pq}+D_q-D_p .
+\]
+The resulting flow is integer valued and antisymmetric. The added
+differences telescope around every face, preserving the divergence.
+The conditional errors are centered and independent at distinct
+vertices. This preserves every edge and point moment and every
+product moment for edges without a common vertex. For incident edges
+the uniform bound suffices, since $|J_{pq}|\le |F^0_{pq}|+2\le5L$.
+This proves admissibility.
+\end{proof}

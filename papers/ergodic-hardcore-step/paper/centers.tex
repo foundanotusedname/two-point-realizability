@@ -1,0 +1,184 @@
+\section{Keeping a supply of movable points}\label{sec:mark}
+Fix $\rho=\rho_*(h)$ at the desired endpoint, with $\yn h<10^{-220}$.
+Then $0.31<\rho<0.32$ and $|b-1|=\rho|\int h|\le10^{-220}$.
+In Sections~\ref{sec:mark}--\ref{sec:spikes}, $D$ denotes the uniform probability on the disc of
+radius $a_0=1/20$ and $K=D*\check D$ is a planar probability kernel.
+These replace the scalar width and angular operator used earlier. Set
+\[
+ R_0=10^6,\quad p_*=10^{-95},\quad \tau=10^{-100},\quad
+ \beta_*=10^{-180}.
+\]
+The auxiliary targets may have norm up to $\beta_*$. Their common
+integral keeps the intensity at the much narrower scale just specified.
+
+\subsection{Why a reserve is necessary}
+Consider a fixed small positive height on the discs of radius $2^{-3j}$
+about $\pm 2^j(1,0)$, $j\ge21$. The weighted integral is finite by
+$\sum_j 2^{-4j}<\infty$, yet the distance in $L^\infty$ from every
+compactly supported function is at least that height. Write
+\begin{equation}\label{eq:pretail}
+ h_t=h\ind_{\{|z|>R_0+1\}},\qquad
+ h_s=h-h_t+2K*h_t-K*K*h_t .
+\end{equation}
+This even function still vanishes on the core, $\int h_s=\int h$,
+and $\yn{h_s}\le20\yn h$. Indeed shifts of length at most $0.2$
+increase the tail weight by a factor below two. Both convolution
+kernels have densities bounded by $1/(\pi a_0^2)<130$. Hence for
+$R>R_0+1$,
+\[
+ \esssup_{|z|>R}|h_s(z)|
+ \le390\int_{|u|>R-0.2}|h_t(u)|\,du\longrightarrow0.
+\]
+We can approximate $h_s$ in $\mathcal Y$ by compact targets.
+The missing term $(I-K*)^2h_t$ will be restored by moving marked
+points after taking an ergodic limit.
+
+\subsection{The stored configuration}
+Fix a grid as in Section~\ref{sec:seams}, with $L\ge100$ and
+$|Q_i|=n/\rho$. Write $D^-$ for the union of the closed inner
+hexagons at distance at least three from their cell boundaries.
+Store ordinary points and marked centers, with marks
+$\sigma\in\{0,1\}$ respectively, and a flow. Marked centers lie in
+$D^-$. Require distances at least $1+a_0(\sigma+\sigma')$.
+The \emph{actual} process adds independent $D$ displacements to
+marked centers and forgets the marks. These displacements are independent
+of all stored data. The actual process and flow must be admissible at
+the fixed grid. We use $g_\nu$ for the pair correlation of the
+actual process after the uniform grid shift, with $\nu$ the stored law.
+
+For a number $v>0$ the required lower bounds on the marked intensities
+at fixed grid are the measure inequalities
+\begin{align}
+ \alpha_M^{(1)}(dx)&\ge v\rho\ind_{D^-}(x)\,dx,\notag\\
+ \alpha_M^{(2)}(dx\,dy)&\ge v^2\rho^2\ind_{D^-}(x)\ind_{D^-}(y)
+                 \ind_{\{|x-y|>R_0\}}\,dx\,dy .
+ \label{eq:reserve}
+\end{align}
+They allow singular mass in the center pair measure.
+
+\begin{proposition}\label{prop:reserve17}
+Let $f$ be even, real and measurable, vanishing on the core and
+outside a bounded set, with
+\[
+          \yn f<\beta_*,\qquad \int f=\pi-1/\rho .
+\]
+There is a grid-invariant stored law as above satisfying
+\eqref{eq:reserve} with $v=p_*$, whose actual process already has
+the target $g_0+f$ before the uniform grid shift.
+\end{proposition}
+\begin{proof}
+Use the uncompressed table and the product density $p$ from
+Appendix~\ref{app:radius}. In addition to the three components there,
+split off mass $p_*$ with the same $p$ and independent signs.
+This is possible since $500(3\tau+p_*)<0.000063$. In this component
+call all the points before the additional disc displacements centers.
+Their spacing is greater than $1.4$ because the horizontal gaps are
+at least $1.7$ and $s>1.4$. Even after displacement the gaps exceed
+$1.3$. For now displace every center independently by $D$.
+
+\paragraph{Effect on the correction.}
+Write $g_c$ for the radial pair correlation of the center component
+at unit mixture weight before the disc displacements. The change in
+folded density per unit weight is
+\[
+ J_c(r)=br[K*(g_c-1)-(g_c-1)](r).
+\]
+Indeed, integrating the two independent displacements convolves the
+ordered pair density with $K$. The following bounds suffice,
+\begin{equation}\label{eq:gc}
+ \begin{aligned}
+ 0\le g_c(r)&\le10^5 &&(0<r\le12),\\
+ |g_c(r)-1|&\le10^{26}r^{-6} &&(r\ge10),\\
+ \xn{J_c}&<10^{32},\qquad &\int_1^\infty J_c(r)\,dr&=0 .
+ \end{aligned}
+\end{equation}
+For the first estimate the density of $a$ is below 34.
+There are at most fifteen terms of each type, each same-row density
+bounded by 100 and each cross-row term by $2\cdot34\cdot2.1/1.9$
+using $a=\sqrt{t^2+x^2}$. Divide by $br$ outside the core.
+For the second estimate the derivatives through order six have
+variation at most $100^q$ at order $q$, and $a,d$ are independent.
+By the calculations leading to \eqref{eq:rough}, the deviations from
+the two leading terms are at most
+$4\cdot14^6 4^{11}10^{12}/(3r)^6$ and $4\cdot14^6 10^{12}/(br)^5$.
+Their leading terms sum to $br$. This proves the second estimate,
+in particular $g_c\ge1/2$ beyond $R_0$. Shifts are at most $0.1$ in
+$K$, so $|J_c(r)|\le10^{28}r^{-5}$ for $r\ge11$. Use the first
+estimate on the remaining interval and $\sum(j+1)^2/j^5<8$.
+The integral is zero by integrability of $g_c-1$, preservation of
+its planar integral under convolution, and the common hard core.
+
+Apply the two transports and the adjacent matching to $f$ as in
+Section~\ref{sec:local}, subtracting $p_*J_c$ in the definition of
+$U$ in \eqref{eq:balance}. The radial integral of this change is
+zero, so the angular equation is unaffected. Appendix~\ref{app:radius}
+gives $\delta\le2\beta_*$ and the bounds in \eqref{eq:line} are at
+most $2\cdot10^{33}\beta_*<\tau/160$.
+Furthermore $\xn F\le10^{26}\beta_*$,
+$\|w\|_\infty\le8\cdot10^{21}\xn F/\tau<1$,
+$\xn{T_w}\le10^{57}\beta_*$. Thus
+\[
+ \xn{U-R_1}\le10^{30}|b-1|+2\tau10^{30}+p_*10^{32}
+                     +(10^{26}+10^{57})\beta_*<10^{-60}.
+\]
+The final estimates of Appendix~\ref{app:radius} give the exact
+target. The resulting pair density equals $\rho^2$ at sufficiently
+large distance since $f$ has bounded support.
+
+\paragraph{A flux for the displaced law.}
+Let $N^0$ use the original centers in the new component and actual
+positions elsewhere. First compute the real edge flux $F_E^0$ from
+Section~\ref{sec:flow}. The full $a$ marginal is independent of
+the angle, giving the required fourth weak derivatives after the
+polar change of variables. For compact $f$ both cross-row matchings
+have finite range, since the first shift has size at most $0.2$
+and the second reaches at most $1.2$ times its source radius.
+The added term $J_c=O(r^{-5})$ leaves the inverse estimate
+\eqref{eq:lagflow} unchanged in order. Thus the real-flow estimates
+of Section~\ref{sec:flow} apply to $N^0$. They also apply in the
+center component alone by the smooth parameter density and independent
+signs.
+
+In the center component defer displacement for centers in $D^-$,
+marking precisely these. Displace the others immediately and store
+them as ordinary points. For each outward edge $E$ let $G_E$ count
+signed outward crossings of the displacement segments. Marked centers
+cannot cross. Use
+\[
+                         F_E=F_E^0-G_E .
+\]
+An outward crossing reduces the starting cell count. Segment sums
+therefore give the actual divergence, outside the null events of
+vertex crossings and endpoints on edges. Centers within $0.05$ of
+an edge have projections separated by more than one on a segment
+of length $L+0.1$. Hence $|G_E|\le L+2$.
+
+For clarity let $\E_c$ denote expectation in the center component
+and $g_E(x)$ the expected signed crossing from a center at $x$.
+The map $(x,v)\mapsto(x+v,-v)$ preserves $dx\,D(dv)$ and reverses
+the crossing, so $\int g_E=0$ and $\E_cG_E=0$.
+For distant $y$ and the actual count $N$ we have
+\begin{equation}\label{eq:crossing}
+ \E_c[G_E N(dy)]
+   =\rho^2\int g_E(x)[(g_c*D)(y-x)-1]\,dx\,dy .
+\end{equation}
+The same center cannot contribute at both locations. Integrate
+the displacement at the second point, then use the zero integral
+to remove the constant. This is $O_L(r^{-6})\,dy$ by
+\eqref{eq:gc}. Likewise for distant edges the $G_EG_{E'}$ moment
+uses $g_E(x)g_{E'}(y)[g_c(y-x)-1]$. The mixed $F_E^0G_{E'}$
+moment integrates the single-component flux--point moment against
+$g_{E'}$, giving $O_L(r^{-4})$. All crossing terms in the full
+law acquire a single factor $p_*$. The change from $\E[F_E^0N^0]$
+to $\E[F_E^0N]$ is the convolution of the corresponding center
+component moment with $p_*(D-\delta_0)$, which preserves the bound
+at large distance. Thus \eqref{eq:decay} holds. Apply vertex rounding
+only now. The bound becomes
+$3(L+1)/2+L/2+L+2+2=3L+5.5<5L$.
+Neither the crossings nor the rounding use any deferred displacement.
+
+The marked first intensity is $p_*\rho$ on $D^-$, and the second
+on the indicated sets is at least $p_*\rho^2/2$. Both endpoints
+belong to one global component, so its probability enters once.
+Since $p_*/2>p_*^2$, this proves \eqref{eq:reserve}.
+\end{proof}

@@ -1,0 +1,8 @@
+F:\openproblem\TwoPoint_A > lake env lean TwoPoint/ErgodicA16.lean
+'TP.ErgodicA16.hexagon' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA16.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.ErgodicA16.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.ErgodicA16.centered' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA16.internal_cancel' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA16.restore' depends on axioms: [propext, Quot.sound]
+ErgodicA16.lean: 2.93s, exit 0

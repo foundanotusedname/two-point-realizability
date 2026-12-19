@@ -1,0 +1,9 @@
+F:\openproblem\TwoPoint_A > lake env lean TwoPoint/ErgodicA17.lean
+'TP.ErgodicA17.fair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.ErgodicA17.unfilter' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA17.update_target' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA17.variance_step' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA17.retention_step' depends on axioms: [propext, Quot.sound]
+'TP.ErgodicA17.square_retention' does not depend on any axioms
+'TP.ErgodicA17.budget' depends on axioms: [propext, Quot.sound]
+ErgodicA17.lean: 2.59s, exit 0

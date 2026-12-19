@@ -1,0 +1,11 @@
+py -3 -B lean_step.py TwoPoint_A/TwoPoint/EndpointA14.lean
+F:\openproblem\TwoPoint_A > lake env lean TwoPoint/EndpointA14.lean
+'TP.EndpointA14.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.EndpointA14.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.EndpointA14.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.EndpointA14.far_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TP.EndpointA14.short_budget' depends on axioms: [propext, Quot.sound]
+'TP.EndpointA14.moments' depends on axioms: [propext, Quot.sound]
+'TP.EndpointA14.residual' depends on axioms: [propext, Quot.sound]
+'TP.EndpointA14.inverse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndpointA14.lean: 3.13s, exit 0

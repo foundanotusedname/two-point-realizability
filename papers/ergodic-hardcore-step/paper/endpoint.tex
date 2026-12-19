@@ -1,0 +1,121 @@
+\section{An ergodic law with the exact step}\label{sec:ergstep}
+We now keep a fixed grid and work with laws of configurations.
+Ergodicity is not closed under weak convergence. For instance the
+uniform shifts of the periodic words $0^m1^m$ converge to an equal
+mixture of constant sequences. We will control the invariant
+projection of every continuous test on the limiting configuration.
+
+\subsection{Spatial averages, shifts and independent marks}
+Let $\Omega$ consist of locally finite counting measures with mutual
+distances at least one, including the empty configuration. Endow it
+with the vague topology. This space is compact metrizable. Indeed,
+the disjoint discs of radius $1/2$ give uniform counts on compact
+sets, and diagonal extraction on growing balls yields a locally finite
+limit with the same closed separation condition. The argument extends
+to a finite set of colors with closed constraints on the positions
+and pair distances.
+
+For a grid-invariant law $\nu$ let $\bar\nu$ denote its average over
+a uniform fundamental-domain shift. For a continuous compactly supported
+test $f$ on pairs the functional
+\begin{equation}\label{eq:paircontinuity}
+ N\longmapsto \int f\,d(N\otimes N)-\int f(x,x)\,dN(x)
+\end{equation}
+is bounded continuous. Use the uniform count bound and approximate
+$f$ by finite sums of product tests on a larger compact set with
+cutoffs. Translation averaging also preserves weak convergence,
+by continuity of shifts and dominated convergence. Thus prescribed
+moments of the shifted law pass to limits.
+
+\begin{lemma}\label{lem:averages}
+Let $A_m$ average over the $m$ by $m$ square of shifts in a basis
+of $\Lambda$. For a countable uniformly dense family $f_l$ in the
+real unit ball of continuous functions, write
+\[
+ V_{l,m}(\nu)=\int\left|A_m f_l-\int f_l\,d\nu\right|^2d\nu .
+\]
+On invariant laws these are continuous, and grid ergodicity is
+equivalent to $\inf_m V_{l,m}=0$ for all $l$. A uniform
+fundamental-domain shift of a grid-ergodic law is plane-stationary
+and translation-ergodic. Independent identically distributed marks
+on a stationary ergodic point process, with their law allowed to
+depend on the color, preserve translation ergodicity.
+\end{lemma}
+\begin{proof}
+Continuity is immediate. The two commuting unitary shifts give
+$A_m f\to\Pi f$ in $L^2$ by applying the mean ergodic theorem in
+each coordinate. Here $\Pi$ is projection onto their common invariant
+subspace. Since $\Pi A_m=\Pi$, the stated infima force $\Pi f_l$
+to equal its mean. Density in $L^2$ gives ergodicity, and the converse
+follows from the same convergence.
+
+Write $\tau_u$ for translation by $u$. Reducing the random shift
+modulo $\Lambda$ proves stationarity. If $f$ is invariant under each
+plane translation almost surely, countability of $\Lambda$ and Fubini
+show that $N\mapsto f(\tau_uN)$ is grid invariant for almost every
+$u$, hence constant $c(u)$ almost surely. For each $t$ one has
+$c(u+t)=c(u)$ almost everywhere on the torus. Integrating in $t$
+shows $c$ is constant.
+
+Finally, center a bounded local function of the marked process
+conditionally on the underlying configuration. Translates with
+disjoint observing windows then have zero covariance by conditional
+independence. Thus the square-window averages of the centered part
+converge to zero in mean square. The conditional mean averages to a
+constant by ergodicity of the base action. Equivalently one can prove
+this last assertion by approximating the orthogonal complement of
+invariants by sums of translation differences, whose averages vanish
+by the boundary-to-area ratio. Local functions are dense in $L^2$.
+This proves the marking assertion, including for a sequence of
+independent marks at each point. Every measurable translation-equivariant
+image preserves ergodicity. In particular independent thinning does.
+\end{proof}
+
+\subsection{Exact correction inside the moment constraint}
+\begin{proof}[Proof of Theorem~\ref{th:ergstep}]
+We prove the stronger assertion for any $h$ satisfying
+\eqref{eq:compact}, including $h=0$. Fix $\rho=1/\pi$ and the grid
+of Section~\ref{sec:seams}. Let $\mathcal D$ consist of point marginals
+of admissible laws whose uniform shift has pair correlation $g_0+h$.
+This set is nonempty by Proposition~\ref{prop:flow}. Finite mixtures
+of admissible laws are admissible. The point intensity and the mean
+flow agree at fixed grid, and the finite range and decay constants
+may be enlarged to finite maxima.
+
+Choose $\nu\in\mathcal D$ and one admissible lift. Apply
+Proposition~\ref{prop:seam}, writing $\nu_R$ for the grid-ergodic
+output marginal and $d_R$ for its pair error after shifting. Put
+\[
+ a_R=\xn{rd_R},\qquad t_R=\sqrt{a_R}+R^{-1},\qquad
+ h_R'=h-\frac{1-t_R}{t_R}d_R .
+\]
+For large $R$ the correction is even and compactly supported, vanishes
+on the core, and has integral zero. Also
+$\xn{rh_R'}\le\xn{rh}+\sqrt{a_R}<\varepsilon_X$.
+Let $\zeta_R$ be the corresponding input marginal from
+Proposition~\ref{prop:flow}. By linearity at common intensity,
+\begin{equation}\label{eq:restore}
+ \eta_R=(1-t_R)\nu_R+t_R\zeta_R\in\mathcal D,\qquad
+ \eta_R\Rightarrow\nu .
+\end{equation}
+The first summand need not itself have the prescribed pair correlation.
+
+Let $\mathcal K=\overline{\mathcal D}$ in the weak topology. It is
+compact metrizable and nonempty. All its elements are grid invariant
+and have the correct intensity and shifted pair measure by
+\eqref{eq:paircontinuity}. For every $l,k\ge1$ the relatively open set
+\[
+ \bigcup_{m\ge1}\{\mu\in\mathcal K: V_{l,m}(\mu)<1/k\}
+\]
+is dense. Indeed, in any nonempty relatively open set choose $\nu$
+from $\mathcal D$, then $\eta_R$ in the same set with $4t_R<1/(2k)$.
+Choose $m$ with $V_{l,m}(\nu_R)<1/(2k)$ by ergodicity. Using
+$\int f_l\,d\nu_R$ as a common center in the two terms of
+\eqref{eq:restore} gives
+$V_{l,m}(\eta_R)\le(1-t_R)V_{l,m}(\nu_R)+4t_R<1/k$.
+Baire's theorem and Lemma~\ref{lem:averages} give a grid-ergodic
+law in $\mathcal K$ and then a plane-ergodic law with the exact target.
+The closed separation condition by itself allows contact. The limiting
+factorial measure rules it out by exhaustion over bounded squares.
+Independent thinning and \eqref{eq:spectral} finish the argument.
+\end{proof}

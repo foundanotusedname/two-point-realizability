@@ -1,0 +1,21 @@
+{
+  "zip": "08fce7889b058129a8ba0bf0b97c4d818d6559b4b423e516fe09b1d7e28017b1",
+  "experiments/mixA14.json": "ca14fa9d79e22d224fbb172b094f038337528596ae89a2be5596dcc45286bb54",
+  "experiments/certA14.py": "5b301f7e26c9d677311ae5cf9372e308f9ff608a58ddda294c137572995acb42",
+  "experiments/grid14.py": "f40770b51bb88bfdf2110fc6e932e6d6595012e7ee085ade7e62e20e8ebcf872",
+  "experiments/params14.py": "86b11a231e03dfd17f3e8b69cff14b1ed0aea876626479015a45121d1c9a2478",
+  "experiments/row14.py": "d284bc679e16ee58a4756cd6acf5d7d11c24ed63da7252ba4cfdfb0c3ed6d819",
+  "experiments/bound14.py": "09ea6cd00a5b569880a76f8cddbe6c9c35e3dfa9b9e2e821a9cc25a2a2e5b697",
+  "experiments/check14.py": "ffa05c072fd30a2d491172ead2a396a96330e76d68bd73f3216f026bf1faae64",
+  "experiments/algebra14.py": "6c3c3060cf8566c452df52fe4f90fdf125dedb860085bb818be346b5ae36fb7f",
+  "experiments/volterra13.py": "3720f59f947adf3812501752b5354c7b6b5b7f8a38e6461e965f6753f67eb780",
+  "PLANE_A14.md": "1f8217da58046a8df454f0e8dd191f0affd1ba068ba165d3df300f0327c71d50",
+  "TABLE_A14.md": "83ebcc101e198821bb94881e8e45ae354687d53be0827dfc3b6fc0ed854ad8cd",
+  "TAIL_A14.md": "065cf75eba41ff0eda226ec4419c4d9cc9663198cb9993a1d33aaa9e5b081fc2",
+  "MOMENT_A13.md": "5a0ba992d7e19bf5568e7f48bce5a78d9db6be7b3563be78c8e3bfbd8f2dcd93",
+  "VOLTERRA_A13.md": "ee8b034eb962df0f97c82add3d31be66b20afb8619c151e2b7a8a1f5472af115",
+  "PLANE_A12.md": "93bfc9fca387ee1adb23b7fc2ee57a0e598bfe82bc36093e747472d22db9060e",
+  "BOUNDS_A12.md": "5ae4f1fda7e73480abe9f6145b58e8c40576348d81d76d0af68ad6f965c9b9b7",
+  "TwoPoint/EndpointA14.lean": "2a8025cda026523ed8232b2e5d1364f529db0834e82066e7fbd59c2b65eff8dc",
+  "TwoPoint/Law.lean": "e17edef44061d1cf2366c71a562d1218f81bfd53bb139bf0898c028e9d2754cf"
+}

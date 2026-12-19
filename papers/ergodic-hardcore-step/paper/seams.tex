@@ -1,0 +1,375 @@
+\section{Joining independent blocks}\label{sec:seams}
+
+A block of an independent copy of a process can retain all the points
+far from its boundary. At the boundary we need both room to separate
+points and a way to prescribe their number. A flow on the edges of a
+hexagonal tiling supplies the number. We first describe the laws to
+which the construction applies.
+
+Fix $0.31\le\rho\le0.32$ and choose a large integer $n$. Tile the plane
+by regular hexagons $Q_i$ of side $L$ with
+\[
+ |Q_i|=\tfrac{3\sqrt3}{2}L^2=n/\rho .
+\]
+The centres form a triangular lattice $\Lambda$. Identify it with
+$\Z^2$ using two shortest vectors at angle $\pi/3$, so each of the six
+neighbour steps has coordinate maximum norm one. Write $i\sim j$ for
+neighbours. Assign common boundaries by a translation invariant
+convention. All point intensities below give these boundaries zero mass.
+The lower threshold for $L$ can be chosen uniformly in $\rho$.
+
+An \emph{admissible law} $\mu$ is a joint law of a point measure $N$ and
+an integer flow $F$, invariant under translations by $\Lambda$, with the
+following properties.
+\begin{itemize}
+\item The points have mutual distances strictly greater than one,
+$\E N(dx)=\rho\,dx$, and the ordered second factorial measure has a
+bounded density $p(x,y)$ equal to $\rho^2$ for $|x-y|>D_\mu$, for some
+finite $D_\mu$. These conditions hold with the grid fixed.
+\item On the common edge $E$ oriented out of $Q_i$ towards $Q_j$,
+write $F_E=F_{ij}$. We require
+\[
+ F_{ij}=-F_{ji},\qquad \E F_{ij}=0,\qquad |F_{ij}|\le5L,\qquad
+ N(Q_i)-n=\sum_{j\sim i}F_{ij}.
+\]
+For oriented edges $E,E'$ we use Euclidean distances to
+the edge segments. For some $C$ depending on $\mu,L$ we require
+\begin{equation}\label{eq:decay}
+ \begin{aligned}
+ |\E F_E F_{E'}|&\le C(1+\operatorname{dist}(E,E'))^{-4},\\
+ \big|\E[F_E N(dx)]\big|&\le C(1+\operatorname{dist}(E,x))^{-4}\,dx .
+ \end{aligned}
+\end{equation}
+The second inequality bounds the variation of a signed measure.
+On bounded distance ranges both follow from the preceding bounds
+after increasing $C$.
+\end{itemize}
+
+Shifting the point configuration by an independent uniform vector in a
+fundamental domain gives a stationary law $\bar\mu$. Its pair correlation is
+\begin{equation}\label{eq:grid-average}
+ g_\mu(z)=\frac{1}{\rho^2|Q_0|}\int_{Q_0}p(x,x+z)\,dx .
+\end{equation}
+This follows by periodicity in $x$ at fixed displacement. We take even
+versions throughout.
+
+\begin{proposition}\label{prop:seam}
+For each admissible $\mu$ and all sufficiently large integers $R$ there
+are admissible laws $\mu_R$ on the same grid, ergodic under $\Lambda$,
+whose point marginals converge locally in law to that of $\mu$.
+The difference $d_R=g_{\mu_R}-g_\mu$ is even, compactly supported,
+vanishes on the closed unit disc and satisfies
+\[
+ \int_{\R^2}d_R(z)\,dz=0,\qquad
+ \xn{rd_R}=\sum_{j\ge1}(j+1)^2
+ \esssup_{j\le |z|<j+1}|z|\,|d_R(z)|\longrightarrow0 .
+\]
+In the construction each cell is retained from its block except on an
+event of probability at most $C/R$, uniformly in the cell. The decisions
+to retain cells are independent of the input samples. Given the block
+offset and all these decisions, the retained cells in each block have
+the input marginal, independently across blocks.
+\end{proposition}
+
+\subsection{Filling a cell with a prescribed number of points}
+
+\begin{lemma}\label{lem:fill-cell}
+Let $D$ be obtained from a regular hexagon $Q$ of side $L$ by moving
+any subset of its supporting lines inward by one unit. Let $\lambda$
+vanish outside $D$, lie in $[0.2,1]$ on $D$ and be constant on the
+inner hexagon at distance greater than one from every original side.
+If $\int_D\lambda=k$ is an integer and $L$ is sufficiently large,
+there is a law of exactly $k$ points in $D$ with intensity $\lambda\,dx$,
+mutual distances greater than one and uniformly bounded ordered second
+factorial density. The threshold and the density bound are absolute.
+\end{lemma}
+
+\begin{proof}
+Take a triangular lattice $\Gamma$ of minimum spacing one, dilate it
+by a uniform $t\in[1.01,1.03]$, rotate it by an independent uniform
+angle and translate it uniformly in the resulting fundamental domain.
+The candidates are the sites in $D$. Conditional on the scale and
+angle their intensity there is $d_t=2/(\sqrt3\,t^2)>1.08$. Their
+unconditional ordered pair density on $D^2$, with $r=|x-y|>0$, is
+\[
+ B(r)=\frac1{0.02}\sum_{v\in\Gamma\setminus\{0\}}
+ \ind_{\{1.01|v|\le r\le1.03|v|\}}
+ \frac{d_{r/|v|}}{2\pi r|v|}.
+\]
+Indeed, integrating the translate gives the first-site intensity, and
+polar coordinates for the rotated $tv$ give the remaining factor.
+Comparison with translates of a bounded fundamental domain gives
+$\pi u^2d_1+O(1+u)$ sites in a disc of radius $u$. Thus for large $r$
+there are order $r^2$ contributing vectors, each term comparable to
+$r^{-2}$. It follows that $B$ is bounded everywhere and $B(r)\ge b_0>0$
+for $r\ge r_0$ with absolute $b_0,r_0$. Any subset of the candidates
+inherits the upper bound and the separation.
+
+Enumerate the candidates measurably as $x_1,\ldots,x_M$. Start with
+$p_i=\lambda(x_i)/d_t$, uniformly separated from zero and one. Counting
+fundamental domains along the boundary of the inner hexagon gives,
+uniformly in the lattice realization,
+\[
+ M=d_t|D|+O(L),\qquad \sum_i p_i=k+O(L).
+\]
+Here the outer strips contain only $O(L)$ sites, and the density is
+constant on the inner hexagon. Averaging the translation gives
+$\E\sum_i p_i f(x_i)=\int_D f\lambda$ for continuous $f$ on $Q$.
+Put $p'_i=p_i+(k-\sum_jp_j)/M$. The adjustment is $O(1/L)$, so for
+large $L$ we have $\gamma\le p'_i\le1-\gamma$ for some absolute
+$\gamma>0$. In particular $M\ge k$.
+
+For a real continuous test $f$, put $f_i=f(x_i)$ and
+\[
+ p''_i=p'_i+\frac{\gamma}{M}\sum_{j=1}^M\operatorname{sgn}(f_i-f_j).
+\]
+These fractions belong to $[0,1]$ and sum to $k$. The sum of the $k$
+largest $f_i$ is therefore at least
+\[
+ \sum_i p''_i f_i=\sum_i p'_i f_i+
+ \frac{\gamma}{2M}\sum_{i,j}|f_i-f_j|.
+\]
+Both the desired integral and the sum of the $k$ largest values shift
+by the same amount under addition of a constant. Centre $f$ by
+$\bar f=|D|^{-1}\int_D f$. The expected loss from replacing $p_i$ by
+$p'_i$ is then at most $CL^{-1}\int_D|f-\bar f|$ by the intensity
+bound. Use the deterministic lower bound $\gamma/(2M)\ge c/L^2$
+before averaging the gain. By the lower bound on $B$ the gain is at least
+\[
+ \frac{c}{L^2}\int_{D^2}\ind_{\{|x-y|\ge r_0\}}|f(x)-f(y)|\,dx\,dy
+ \ \ge\ \frac{c}{L^2}(|D|-2\pi r_0^2)\int_D|f-\bar f|.
+\]
+Indeed, integrate in $y$ over all of $D$ first, then bound the removed
+pairs by $|f(x)-\bar f|+|f(y)-\bar f|$. The gain covers the loss for
+large $L$. Thus the expected maximum over all $k$-subsets dominates
+$\int_D f\lambda$ for every $f$.
+
+To select a single law for all tests, pad the enumeration to a
+deterministic finite upper bound for $M$. Consider the conditional
+selection probabilities for all $k$-subsets of these indices. They are
+nonnegative, sum to one and vanish on the event that the subset uses a
+missing index. These constraints are weak-star closed in a finite product
+of $L^\infty$ unit balls on the candidate probability space. By weak-star
+compactness their image under the map to mean counting measures is
+compact and convex in the weak topology of measures on $Q$. Indeed,
+each continuous test pairs the probabilities with bounded measurable
+coefficients. The support function of this image is precisely the
+expected maximum above, by measurable tie breaking in a fixed order.
+Separation now places $\lambda\,dx$ in the image. The selection can be
+sampled with one additional independent uniform variable.
+\end{proof}
+
+\subsection{The boundary region and its conditional intensity}
+
+\begin{proof}[Proof of Proposition~\ref{prop:seam}]
+Divide the lattice coordinates into $R\times R$ blocks with a uniform
+offset $B$ modulo $R$. In each block take an independent copy of the
+entire input, translated from the block origin. The construction uses
+only local cells and incident edges in each copy. Call a cell a
+boundary cell if some neighbour belongs to another block.
+
+Independently of these samples, conditional on $B$, make each boundary
+cell a seed and each other cell a seed with probability $1/R$,
+independently. Write
+\[
+ q=1-0.001,\qquad K=\left\lceil\frac{6\log R}{-\log q}\right\rceil .
+\]
+Give each seed an independent radius $\min(T,K)$ with
+$\PP(T\ge l)=q^l$ for integers $l\ge0$. Mark every cell within this
+graph distance of a seed for filling. Write $A_i$ for this event and
+$p_i=\PP(A_i\mid B)$. Call the remaining cells retained. We have
+\begin{equation}\label{eq:seam-mask}
+ p_i\ge R^{-1},\qquad \E_B p_i\le C/R,\qquad
+ \PP(A_j^c\mid A_i,B)\le0.002\quad(j\sim i).
+\end{equation}
+The first bound uses the seed at $i$. For the second, each potential
+seed has probability $O(1/R)$ after averaging the offset and there
+are $O(l+1)$ sites at distance $l$. Sum the union bound with weights
+$q^l$. For the last bound inspect these sites in a fixed order and
+take the first seed covering $i$. If its distance is $l<K$, its
+conditional probability of covering $j$ is at least $q$, since earlier
+failures are independent of its radius. The conditional probability
+that a seed at distance $K$ covers $i$ is at most
+$C(K+1)q^K/p_i\le CR(K+1)R^{-6}<0.001$ for large $R$. This proves
+\eqref{eq:seam-mask}. Given $B$, sets of mask variables at graph
+distance greater than $2K$ are independent.
+
+Retained cells keep their input points. Adjacent retained cells
+necessarily come from the same block. Give all cells independent
+uniform priorities, independent of everything else. A cell to be
+filled loses the strip of width one along every side facing a retained
+cell. Between two cells to be filled the lower priority loses the strip.
+Write $D_i$ for the region left in a cell to be filled. Except for null
+boundaries this rule puts one side of each such interface at distance
+greater than one from the separating line. Nonadjacent cells are at
+distance at least $L$ since their centres are at least $3L$ apart.
+
+Let $\mathcal G$ consist of $B$, the mask and all priorities, and let
+$\mathcal H$ also contain all input samples. On an edge between two
+cells to be filled set $F'_E=0$. On every other edge use the input
+flow of the block of a retained endpoint, with opposite signs for the
+two orientations. This is unambiguous and preserves the divergence
+identity at retained cells. At each cell to be filled the required
+count is the integer
+\[
+ k_i=n+T_i,\qquad T_i=\sum_{j\sim i}F'_{ij},\qquad |T_i|\le30L .
+\]
+Every selected flow has mean zero given $\mathcal G$, so
+$\E[k_i\mid\mathcal G]=n$ there.
+
+Let $C_i$ be the inner hexagon at distance greater than one from all
+six supporting lines, and $S_i=Q_i\setminus C_i$. For $x\in S_i$ put
+\[
+ a_i(x)=\PP(x\in D_i\mid A_i,B).
+\]
+For large $L$ at most two strips contain $x$, since the corresponding
+nonadjacent faces of the unit hexagon are disjoint compact sets.
+It suffices that the neighbours across these strips are also to be
+filled and that $i$ has highest priority among the cells involved.
+By \eqref{eq:seam-mask},
+\[
+ a_i(x)\ge(1-2\cdot0.002)/3=83/250,\qquad
+ 0.2<\rho\le\rho/a_i(x)\le80/83<1 .
+\]
+Conditionally on $\mathcal H$, fill the designated cells independently
+using Lemma~\ref{lem:fill-cell} with intensity
+\begin{equation}\label{eq:seam-fill}
+ \lambda_i(x)=\ind_{S_i\cap D_i}(x)\frac{\rho}{a_i(x)}
+ +\frac{\ind_{C_i}(x)}{|C_i|}
+ \left(k_i-\int_{S_i\cap D_i}\frac{\rho}{a_i(u)}\,du\right).
+\end{equation}
+The first term is understood as zero off the strip. The interior
+value is $\rho+O(1/L)$ since $|S_i|=O(L)$ and $|C_i|\asymp L^2$.
+Thus the lemma applies uniformly for large $L$, chosen independently
+of $R$ and the constants in \eqref{eq:decay}. It gives exactly $k_i$
+points. For fixed $R,L$ only finitely many relative cell positions
+modulo the blocks, strip patterns and integer counts occur. The
+survival function is constant on each combination of strips. We may
+therefore choose finitely many filling kernels and translate them
+with the grid.
+
+Denote by $\lambda_i^0$ the intensity density given $\mathcal G$.
+On retained cells it is $\rho$. On cells to be filled it is
+\eqref{eq:seam-fill} with $n$ in place of $k_i$. There the density
+given $\mathcal H$ satisfies
+\begin{equation}\label{eq:seam-affine}
+ \lambda_i(x)=\lambda_i^0(x)+b_i(x)T_i,\qquad
+ b_i(x)=\ind_{C_i}(x)/|C_i|.
+\end{equation}
+Averaging given $A_i,B$ gives density $\rho$ at each strip position
+by the definition of $a_i$. The expected count is $n=\rho|Q_i|$,
+so the constant interior density also averages to $\rho$.
+In particular $\E[\lambda_i^0(x)\mid B]=\rho$ almost everywhere
+for every offset. This pointwise identity will remove dependence
+on the common offset in distant pair densities.
+
+\medskip
+\noindent\emph{Admissibility and ergodicity.}
+The geometry and the filling lemma give strict separation, since the
+countable collection of strip and cell boundaries has zero intensity.
+The flow bound, centring and divergence hold by construction.
+Given $\mathcal G$, two output flows have the original covariance or
+zero, according as they come from one copy or independent copies or
+include a zero flow. The same argument applies to an output flow
+and the points of a retained cell. For a filled cell,
+\eqref{eq:seam-affine} reduces the corresponding signed moment to a
+bounded linear combination of at most six flow moments. Hence
+\eqref{eq:decay} holds, allowing a bounded change of distances within
+cells. In fact these moments vanish beyond a finite distance for fixed $R$.
+
+The ordered pair density given $\mathcal G$ is uniformly bounded.
+For two retained cells use the input density or the product of
+intensities. Within one filled cell use Lemma~\ref{lem:fill-cell}.
+For distinct filled cells first condition on $\mathcal H$ and multiply
+the bounded densities in \eqref{eq:seam-fill}, then average over input
+samples. With one retained cell the latter averaging is essential.
+Given $\mathcal H$ the retained points are fixed. Integrate the filling
+randomness first, bounding its density by one, and only then use the
+first moment of the retained sample given $\mathcal G$.
+For cells at Euclidean distance greater than $C_LR$ the sets of input
+blocks and auxiliary random variables they read are disjoint for large
+$R$, as $K=O(\log R)$. They are independent given $B$ and their
+conditional intensities equal $\rho$. Thus the unconditional pair
+density $p_R$ there equals $\rho^2$.
+
+For fixed offset the construction is an equivariant function under
+$R\Lambda$ of independent identically distributed blocks of randomness,
+grouping the cell marks with the input copies. The output is therefore
+ergodic under $R\Lambda$ conditionally on that offset. The translations
+of $\Lambda$ permute the offset laws transitively, so their uniform
+mixture $\mu_R$ is invariant and ergodic under $\Lambda$. For any
+fixed finite set of cells the probability that they lie in one block
+and are all retained tends to one by uniformity of $B$ and
+\eqref{eq:seam-mask}. On this event the joint point marginal is exactly
+the input marginal, which proves local convergence.
+
+\medskip
+\noindent\emph{Comparison of pair densities.}
+Put $r=|x-y|$ for $x\in Q_i$, $y\in Q_j$. Constants here can depend
+on $\mu,L$. For $r\le D_\mu$ the probability of a filled cell or
+a block boundary separating the pair is $O(1/R)$. Off that event the
+conditional pair density given $\mathcal G$ is $p(x,y)$. For
+$r>D_\mu$ two retained cells have density $\rho^2$ even if they
+come from different blocks. The conditional bounds therefore give
+$|p_R-p|\le C/R$ everywhere in the essential sense.
+
+For $r>C_{\mu,L}(K+1)$ take the constant large enough that
+$r>D_\mu$ and the cells are distinct with disjoint neighbourhoods
+of graph radius $K+1$. Subtract
+$\lambda_i^0(x)\lambda_j^0(y)$ from the pair density given
+$\mathcal G$. For two retained cells the remainder is zero.
+If $i$ is retained and $j$ filled it is the density in $x$ of
+\[
+ b_j(y)\E[N_i(dx)T_j\mid\mathcal G],
+\]
+where $N_i$ is the retained counting measure. The reversed case
+interchanges $i,j$. For two filled cells, conditional independence
+given $\mathcal H$ and subsequent averaging give the remainder
+\[
+ b_i(x)b_j(y)\E[T_iT_j\mid\mathcal G].
+\]
+These expressions involve at most six point and flow moments or
+thirty-six flow covariances. Different input blocks contribute zero.
+Within a block use \eqref{eq:decay}. Thus the absolute remainder is
+bounded by $C\ind_{A_i\cup A_j}(1+r)^{-4}$. Given $B$, the two
+functions $\lambda_i^0,\lambda_j^0$ are independent here, since each
+reads only the mask and priorities in its own cell and its neighbours.
+Their product averages to $\rho^2$. Averaging also over $B$ and using
+\eqref{eq:seam-mask} gives
+\[
+ |p_R(x,y)-p(x,y)|\le (C/R)(1+r)^{-4}
+ \qquad (r>C_{\mu,L}(K+1)).
+\]
+The difference is zero for $r>C_{\mu,L}R$. The same bounds up to a
+constant apply to $d_R$ by \eqref{eq:grid-average}. Both processes
+have the strict hard core, so $d_R$ vanishes on the closed unit disc.
+Each shell contributes at most $C(j+1)^3/R$ in the near range and
+$C/(R(j+1))$ in the far range. Consequently
+\[
+ \xn{rd_R}\le \frac{C}{R}\big((1+K)^4+1+\log R\big)\longrightarrow0 .
+\]
+
+\medskip
+\noindent\emph{The integral constraint.}
+For any admissible law take the union $W_M$ of an $M\times M$ block
+of cells. Antisymmetry cancels the interior flows in
+$N(W_M)-nM^2$, leaving $O(M)$ boundary edges. For each edge the sum
+of the absolute covariances over all edges is bounded by
+\eqref{eq:decay}, since a unit annulus at radius $j$ meets $O_L(j+1)$
+edges. Hence $\operatorname{Var}N(W_M)=O_{\mu,L}(M)$. On the other hand,
+\[
+ \operatorname{Var}N(W_M)=\rho|W_M|
+ +\int_{W_M}\int_{\R^2}\ind_{W_M}(x+z)
+       \big(p(x,x+z)-\rho^2\big)\,dz\,dx .
+\]
+Removing the indicator costs $O_{\mu,L}(M)$, since the integrand
+difference has bounded displacement support and the fixed-width
+boundary region has area $O_{\mu,L}(M)$. The remaining average in
+$x$ is exactly the fundamental domain average. Dividing by $|W_M|$
+and sending $M$ to infinity yields
+\[
+ 0=\rho+\rho^2\int_{\R^2}(g_\mu(z)-1)\,dz .
+\]
+Apply this identity also to $\mu_R$ with $R$ fixed. Subtraction proves
+$\int d_R=0$ for each $R$.
+\end{proof}

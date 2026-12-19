@@ -1,0 +1,213 @@
+\section{An ergodic limit with a prescribed reserve}\label{sec:limit}
+The actual laws at intermediate steps have compactly supported
+deviations from the constant pair density. The support radii and the
+constants in \eqref{eq:decay} may increase. We need uniform control
+of the marked intensities and of a growing finite list of tests.
+
+\subsection{What survives a join}
+Apply Proposition~\ref{prop:seam} to a stored input. Keep both
+colors in retained cells and fill every replacement cell with
+ordinary points. A marked center stays at distance at least three
+from the cell boundary before displacement. It cannot affect the
+flow, the filling kernels or the required separation across an edge.
+The actual process has the same joint law with the flow whether
+we sample the independent displacements before joining or at the
+end. For the two-color marginal the same independent-block argument
+gives grid ergodicity of the output and local weak convergence to the
+input. Its pair error $d_R$ for the actual shifted process is even,
+compactly supported, zero on the core, of integral zero, and satisfies
+\[
+        \yn{d_R}\le(1+2\pi)\xn{rd_R}\longrightarrow0 .
+\]
+
+Suppose the input satisfies \eqref{eq:reserve}. The probability
+of replacing a given cell is at most $C/R$ after averaging over
+the block offset. For a given pair of cells condition on the offset
+and replacement mask. If both survive and come from the same block,
+use the old second moment lower bound, also for two locations in one
+cell. Across different blocks multiply the two first moment bounds
+by independence. Integrate over the geometry and sum over cell pairs.
+The new coefficient can therefore be taken to be $v(1-2C/R)$, since
+$1-2C/R\ge(1-2C/R)^2$ for large $R$. The one-point estimate is
+immediate. Mixing two such laws at common intensity preserves the
+smaller coefficient.
+
+\subsection{Updating the target and the spatial averages together}
+Let $t_j=2^{-j-10}$ for $j\ge1$. Choose bounded-support even
+approximations $f_j$ of \eqref{eq:pretail}, zero on the core, with
+\begin{equation}\label{eq:compactapprox}
+ \int f_j=\int h_s=\pi-1/\rho,\qquad
+ \yn{f_j-h_s}<\beta_* t_j/16 .
+\end{equation}
+Truncate on a large ball and replace the lost signed integral times
+a fixed even bounded probability density on $2<|z|<3$. The uniform
+tail estimate following \eqref{eq:pretail} and integrability of the
+weighted tail prove the assertion. In particular $\yn{f_j}<\beta_*/8$.
+Take the first stored law $\nu_1$ from Proposition~\ref{prop:reserve17}
+for $f_1$.
+
+Use Lemma~\ref{lem:averages} on the compact space of stored configurations
+with the two colors and closed separation conditions, omitting flows
+from all tests. Suppose $g_{\nu_j}=g_0+f_j$. Choose the join scale
+$R_j$ so large that the grid-ergodic output $\sigma_j$ and its error
+$d_j=g_{\sigma_j}-g_{\nu_j}$ satisfy
+\[
+ 2C/R_j<t_j,\qquad \yn{d_j}<\beta_* t_j/16,\qquad
+ |V_{l,m_i}(\sigma_j)-V_{l,m_i}(\nu_j)|<t_j
+       \quad (l\le i<j).
+\]
+Only finitely many previously chosen tests occur. Local convergence
+and continuity give the last inequalities. By grid ergodicity choose
+a common $m_j$ so that $V_{l,m_j}(\sigma_j)<t_j$ for $l\le j$.
+
+Now take the compact auxiliary perturbation
+\[
+       u_j=f_j+\frac{f_{j+1}-f_j}{t_j}-\frac{1-t_j}{t_j}d_j .
+\]
+Its integral is $\pi-1/\rho$, and by \eqref{eq:compactapprox}
+its norm is below $\beta_*(1/8+1/16+1/32+1/16)=9\beta_*/32$.
+Take $\zeta_j$ from Proposition~\ref{prop:reserve17} for $u_j$ and put
+\[
+       \nu_{j+1}=(1-t_j)\sigma_j+t_j\zeta_j .
+\]
+Linearity gives $g_{\nu_{j+1}}=g_0+f_{j+1}$ exactly. Admissibility
+is preserved by finite mixtures. The marked coefficient remains at least
+$p_*\prod_j(1-t_j)\ge p_*(1-2^{-10})>p_*/2$. Using the common
+center estimate of \eqref{eq:restore}, the new tests cost at most
+$5t_j$ and each subsequent stage adds at most $5t_i$ to an old test.
+
+Pass to any weakly convergent subsequence of the two-color marginals.
+The limit $\nu_\infty$ is grid invariant, and for $l\le j$,
+\[
+                   V_{l,m_j}(\nu_\infty)\le5\sum_{i\ge j}t_i=10t_j .
+\]
+It is grid ergodic by Lemma~\ref{lem:averages}. We retain
+\eqref{eq:reserve} with $v=p_*/2$ by nonnegative continuous compact
+tests and \eqref{eq:paircontinuity}. The limiting assertions require
+neither the flows nor a common cutoff distance.
+
+A uniform fundamental-domain shift gives a stationary ergodic
+two-color law. Under independent $D$ displacements the actual process
+has intensity $\rho$ and pair correlation $g_0+h_s$. Indeed, integrating
+a continuous compact test over the common shift and the independent
+displacements first gives a continuous compact test of the stored
+positions for each color pair. Use \eqref{eq:paircontinuity} and
+local $L^1$ convergence in \eqref{eq:compactapprox}. In particular
+the actual law has no contact mass.
+
+Write $dx\,\Lambda_M(du)$ for the ordered marked pair measure in
+starting position and displacement after the common shift, before
+independent displacements. The interior area fraction is
+$(1-3/(\sqrt3 L/2))^2>0.9$, so the overlap fraction with any translate
+is greater than $0.8$. Averaging \eqref{eq:reserve} gives
+\begin{equation}\label{eq:pairreserve}
+ \Lambda_M(du)\ge0.8(10^{-95}/2)^2(0.31)^2\,du
+               \ge10^{-194}\,du \qquad (|u|>R_0).
+\end{equation}
+
+\section{Restoring a measurable tail}\label{sec:spikes}
+Unlike the folded density calculations, the next computation is per
+unit area and counts both orders. This accounts for the factor
+$\rho^2$ in the final choice of $H$.
+
+\begin{lemma}\label{lem:spikes}
+Take the stationary ergodic two-color law just obtained. For any even
+real measurable $H$ vanishing on $|z|\le R_0+1$ and satisfying
+$\|H\|_\infty+\|H\|_1\le2\cdot10^{-220}$, one can couple the
+displacements while preserving each conditional marginal $D$ and
+translation ergodicity, so as to change the actual ordered displacement
+measure per unit area by
+\[
+                  (H-2K*H+K*K*H)(z)\,dz .
+\]
+\end{lemma}
+\begin{proof}
+Choose an even Borel version of $H$ satisfying its bound and support
+restriction everywhere. By \eqref{eq:pairreserve} there is an even
+Borel function $w$, zero inside the cutoff and bounded between zero
+and $10^{194}$, such that
+\[
+                 w(u)\Lambda_M(du)=\ind_{\{|u|>R_0\}}\,du .
+\]
+Use the Radon--Nikodym derivative of restricted Lebesgue measure with
+respect to the center measure. This works also for a center measure
+with an additional singular part.
+
+Draw independent $A_i,B_i\sim D$ at each marked center $x_i$.
+A fair sign will choose one of the candidates. Write $u=x_j-x_i$,
+$z_{AA}=u+A_j-A_i$, $z_{AB}=u+B_j-A_i$ and likewise for the
+other two choices. Define
+\[
+ b_{ij}=w(u)H(z_{AA}),\qquad q_{ij}=8|b_{ij}|\le1.6\cdot10^{-25}.
+\]
+The weight uses the displacement \emph{before} motion, while $H$
+uses the displacement \emph{after} both first choices. Reversing
+an edge preserves $b_{ij}$. Given the configuration and candidates,
+independently propose each unordered marked edge with probability
+$q_{ij}$. Keep exactly those proposals meeting no other proposal.
+
+For a fixed edge condition on the configuration and its four endpoint
+candidates, leaving all other candidates random. Let $t_{ij}$ be the
+conditional probability that no competing proposal touches either
+endpoint. Other centers shifted by their first candidates have total
+conditional density at most $1/(\pi a_0^2)<130$, by disjointness of
+their discs. A union bound over both endpoints gives
+\[
+ 1-t_{ij}\le16\cdot130\cdot10^{194}\|H\|_1
+       \le4.16\cdot10^{-23}.
+\]
+Competition at the two ends can involve a common third point. Use
+the joint survival probability, obtained by integrating the countable
+product of the competitors' failure probabilities over the remaining
+candidates. The proposal coin of the chosen edge is conditionally
+independent of this event.
+
+On a kept edge draw a sign pair with fair marginals and correlation
+$\operatorname{sgn}(b_{ij})/(2t_{ij})$. Use independent groups for
+all kept edges and unmatched singletons. When the chosen edge is not
+kept its ends belong to different groups. Averaging at the stated
+conditioning level yields correlation
+$q_{ij}t_{ij}\operatorname{sgn}(b_{ij})/(2t_{ij})=4b_{ij}$.
+Consequently the change from independent choices is
+\begin{equation}\label{eq:four}
+ b_{ij}(\delta_{z_{AA}}-\delta_{z_{AB}}-\delta_{z_{BA}}+\delta_{z_{BB}}).
+\end{equation}
+Pairs involving an ordinary point are unchanged.
+
+Integrate over ordered pairs. For fixed relative marks each term
+translates the starting Lebesgue factor without changing it. After
+the conditional averaging, only the two independent sets of
+candidates and $\Lambda_M$ enter. Multiplication by $w(u)$ gives
+$du$ in the range needed, because $H(z_{AA})\ne0$ forces
+$|u|>R_0$. The integrated total variation is at most $4\|H\|_1$.
+For fixed candidates now substitute $z=u+A_j-A_i$, and write
+$V_i=B_i-A_i$. Equation~\eqref{eq:four} integrates to
+\[
+ \int H(z)\,\E[\delta_z-\delta_{z+V_j}
+                  -\delta_{z-V_i}+\delta_{z+V_j-V_i}]\,dz .
+\]
+The variables $V_i,V_j$ are independent with common even law $K$
+under this product integral. This proves the formula.
+
+For measurability assign each center an independent sequence of
+uniform variables. Use separate coordinates for its candidates,
+proposal coins and sign choices. Generate each edge coin at the
+lexicographically smaller endpoint, indexing neighbors by distance
+with ties broken by relative coordinates. Local finiteness makes each
+rank finite. This rule commutes with translation. Isolation is a
+countable intersection and its conditional probability is the limit
+of the corresponding integrated finite products. The entire output
+is a measurable equivariant image of an independent marking.
+Lemma~\ref{lem:averages} gives ergodicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:erglocal}]
+Use $H=\rho^2 h_t$ in Lemma~\ref{lem:spikes}. Its norms satisfy the
+hypothesis since $h$ vanishes on the core and $\rho<1$. The increment
+is $\rho^2(h-h_s)$ by \eqref{eq:pretail}. Adding it to the baseline
+measure gives \eqref{eq:pair}. The intensity remains $\rho$. Separation
+is preserved by the stored distance margins and contact is excluded
+by the final measure identity. Apply independent thinning and
+Lemma~\ref{lem:averages} for every smaller intensity. Necessity and
+hyperuniformity follow from \eqref{eq:spectral}.
+\end{proof}

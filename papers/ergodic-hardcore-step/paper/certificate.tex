@@ -1,0 +1,525 @@
+\appendix
+\section{Certification on the finite interval}\label{sec:finite}
+This appendix proves Lemma~\ref{lem:finite} and the bounds used to
+choose the transfer. The calculation uses integers, integer square
+roots and fractions. We give the formulas for regenerating the
+enclosures, including the two separate interpolations. The first is in
+$t=\pi k/r$ to reuse one integral table at many lags. The second is
+in $r$ to bound the error at every radius.
+
+\subsection{Spline coefficients and the drift}
+We use the truncated powers
+\begin{equation}\label{eq:spl}
+ M(x)=\frac1{120}\sum_{l=0}^6 c_l(x-l)_+^5,\quad
+ c_l=(-1)^l\binom6l,\qquad
+ B_j(y)=G_*^{-1}\sum_{u,q}v_{juq}(y-u)_+^q
+\end{equation}
+with $G_*=2764800$. Expand the recursion in Section~\ref{sec:law}
+at each knot and subtract the preceding polynomial shifted to that
+knot. This gives the integers $v_{juq}$, with the step taken on the
+right. On each piece the Bernstein coefficients verify $0\le B_j\le3$
+and $|B_j'|\le15$ using first differences. Integration gives unit mass.
+Write $w_i$ for the sum of $p+w$ at index $i$. The marginal
+$f(a)=\sum_i w_i M((a-1)/h_0-i)/(Wh_0)$ is supported in $(1.09,\pi)$.
+Since $h_0^{-1}<21$, the partition of unity and \eqref{eq:support} give
+\begin{align*}
+ \|f^{(q)}\|_\infty &\le F_q:=21^{q+1}\|\nabla^q w\|_\infty/W
+ <520000\qquad(0\le q\le5),\\
+ \|f^{(6)}\|_{\tv}&\le 21^6\|\nabla^6 w\|_1/W<3200000 .
+\end{align*}
+The sharper $F_0<1.11$ is used below. Here and below a highest
+derivative may be weak. The integer $p_0$ is certified by the
+alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$, with
+40 and 11 terms for the lower bound and 41 and 10 for the upper bound.
+
+For a record put $a_i=1+(i+3)h_0$, $X=x-i-3$. Repeated integration
+of the six uniforms gives
+\[
+ \E X^q=\frac{q!}{(q+6)!}\sum_{l=0}^6 c_l(3-l)^{q+6}.
+\]
+Expand $a^{-p}$ for $p=1,3$ about $a_i$ through degree 22 in $h_0X/a_i$.
+The ratio in absolute value is below $1/8$, so the discarded part is
+bounded by $\sum_{k\ge23}\binom{k+2}2 8^{-k}<10^{-18}$.
+For the moments of $z$, integrate \eqref{eq:spl} against
+$(t_{j+6}-y)^q$, $q=0,1,2$, by the beta integral. Then
+\[
+ \E(d^2/a)=
+ \begin{cases}
+  D^2\E(1/a)/3,&j=-1,\\
+  a_i-2\E z+\E(z^2)\E(1/a),&j\ge0 .
+ \end{cases}
+\]
+For $\zeta(3)$ use the rational approximation
+\[
+ \frac43\sum_{n=0}^{74}2^{-n-1}
+          \sum_{l=0}^n\frac{(-1)^l\binom nl}{(l+1)^3}.
+\]
+Indeed, integrate the expansion of $1/(1+x)$ in powers of $(1-x)/2$
+against $(\log x)^2/2$ on $[0,1]$. The integral is $3\zeta(3)/4$
+by the alternating series, and after scaling the tail is at most
+$(4/3)2^{-75}$. The rational value used in \texttt{params14.py}
+differs from this sum by less than $10^{-19}$. With $z<\pi$,
+these errors and truncation of each record at $10^{-20}$ together
+cost less than $10^{-16}$ even for the difference of two records.
+The computed values truncated after multiplication by $10^{15}$
+and $10^6$, respectively, are $8588$ and $283289$. This proves
+\eqref{eq:theta} with ample margin.
+
+\subsection{Cost of the transfer}
+The two affected components have the same marginal of $a$ and
+$d\le b:=2.1$. At each lag their distance distributions have equal
+mass and first moment, so their difference and both primitives are
+supported on
+\[
+ [k(1+34h_0)-b,\ k(1+40h_0)+b]\cap[k,\infty).
+\]
+On $r\ge A$ the difference of the densities per unit transferred mass
+is bounded by $42/k$. The centers cancel. For $j=-1$ each side
+is bounded by $21/k$ before multiplying by $1/4$. For $j=0$ use
+$21/(k\pm1)$, omitting the short side at $k=1$ since $z\le1+2h_0<A$.
+Subtracting the central distance law from either distribution gives a
+first primitive of modulus at most $\PP(|ka-r|\le b)/4$ and a second
+primitive $\E(d-|r-ka|)_+/4$. Bound these using $21/k$ as an upper bound on the density of $ka$. The total cost at lag $k$ is thus at most
+\[
+ \frac{42}k(1+\beta b/2+\lambda b^2/4)
+\]
+per unit mass. For each $[n,n+1]$ with $1\le n<520$ sum over
+$k\le n+1$ whose support interval intersects it, then sum over $n$.
+Multiplication by $5\cdot10^{-11}$ gives at most
+$11615911\cdot10^{-12}$. Below $A$ only the new short side at lag
+one contributes. Its density change is bounded by
+$3\theta/(4h_0)<10^{-9}$ and each primitive changes by less than
+$2\cdot10^{-11}$ there.
+
+\subsection{Distances within a row}
+For fixed $k$ use $X=(r-k)/h_0$ and write $w'=p+w$ in each record.
+By \eqref{eq:lag} the weights of the center and each side are
+$(w'+b_k)/(2W)$ and $(w'-b_k)/(4W)$. At $m=i+l$ the center $kx$
+has a density term
+\[
+ \frac{c_l}{120 k^6}(X-km)_+^5 .
+\]
+For $j\ge0$ the other variables are $(k-s)x+sy$ with $s=\pm1$.
+If $q=k-s>0$, the terms for a pair of knots are
+\[
+ \frac{c_l v_{juv}}{G_*q^6}\frac{v!}{(v+6)!}
+       s^{v+1}(X-qm-su)_+^{v+6}.
+\]
+This follows by integrating the product of two truncated powers.
+For the reflected variable, replacing a left truncated power by its
+polynomial part plus a right truncated power gives the factor
+$(-1)^{v+1}$, and the polynomial parts sum to zero by compact support.
+When $q=0$ use $B_j$ itself. For $j=-1$ the two sides combine to
+the convolution of the center density with $\ind_{[-5,5]}/5$,
+of mass two, times the single-side weight.
+
+The routine \texttt{events} in \texttt{row14.py} checks for each lag
+that the density polynomial after the last knot vanishes identically
+and the integrated mass is one. Integrate the truncated powers once
+and twice. In physical coordinates the density and its primitives
+acquire factors $1/h_0,1,h_0$ respectively. Beyond the last knot the
+primitives are $1$ and $r-k\E a$. The argument $X$ is rounded down
+to a multiple of $1/Q$, $Q=10^{27}$. For the center, differentiating
+one uniform factor gives a difference of translates with norm at most
+two, and convolution with another probability does not increase the
+bound. The exceptional side uses $|B_j'|\le15$ from the right.
+Thus rounding and final division cost less than $400/Q$ per lag
+for each of the three values on $1\le r\le520$.
+
+\subsection{The integral table for other rows}\label{sec:abel}
+At $t=\pi k/r$ the density and its two primitives are
+$G(t),rC_1(t),r^2C_2(t)$, where
+\begin{equation}\label{eq:C12}
+ C_1(t)=t\int_t^\infty G(u)u^{-2}\,du,\qquad
+ C_2(t)=C_1(t)-t^2\int_t^\infty G(u)u^{-3}\,du .
+\end{equation}
+Substitution of $u=\pi k/r'$ in the primitives proves both formulas
+since the integrands vanish below radius one. Put $K=32768$ and
+$\ell=1/K$. We first tabulate $G$ at $t=j/K$.
+
+\paragraph{Evaluation at a knot of the grid.}
+Writing the spline in left truncated powers gives coefficients
+$\nabla^6 w_i/(120Wh_0^6)$ at $1+ih_0$. For $v=\sqrt{a^2-t^2}$,
+antiderivatives of $a^m/v$ are
+\[
+ I_0=\log(a+v),\qquad I_1=v,\qquad
+ I_m=(va^{m-1}+(m-1)t^2 I_{m-2})/m .
+\]
+For each knot above $t$, integrate the expanded power from
+$\max(t,1.08)$ to that knot. The lower cutoff is legitimate since
+$f$ vanishes below $1.09$ and every contributing knot is above the cutoff.
+
+Here are error details for \texttt{tabulate} in \texttt{grid14.py}.
+The common denominator $D_*=44PK>10^{51}$ represents knots and
+arguments exactly. Integer square root rounds $v$ down by less than
+$1/D_*$. For the resulting $y=a+v$ split the logarithm into
+$\log(j/16)+\log(16y/j)$, $j=\lfloor16y\rfloor$. The change from
+rounding $v$ costs at most $1/D_*$ since $y\ge1$. In
+$\log x=2\sum_{l\ge0}u^{2l+1}/(2l+1)$, $u=(x-1)/(x+1)$,
+the parameters are at most $3/4$ and $1/32$ respectively because
+$16\le j\le100$. Use 450 and 21 terms. Each geometric tail is below
+$1/D_*$. Rounding the parameter and its square and then multiplying
+by the rounded square increases the power error by at most four
+units per step in units of $1/D_*$. Allowing one more per division
+gives an error below $3\cdot10^6$ units in $I_0$. For $m\le5$,
+the power recursion for $a^j$ increases its error by a factor at most
+four plus one unit per step. In the recursion for $I_m$ the multiplier
+on the previous error is at most $\pi^2<10$, with only two steps of
+each parity. All $I_m$ errors are below $10^{11}$ units.
+The total absolute coefficient sum is at most
+$64\cdot21^6\cdot5^5/60<10^{12}$ by $\|\nabla^6 w\|_1\le64W$.
+Accounting for both endpoints and final flooring gives error $<2/Q$.
+
+\paragraph{Interpolation with a measure as sixth derivative.}
+For $0\le t\le0.8$, expansion of
+$(a-t)^{-1/2}(a+t)^{-1/2}$ about $t$ gives
+\[
+ |G^{(q)}(t)|\le 2q!/(1.09-t)^{q+1},\qquad |G^{(6)}(t)|<9\cdot10^6 .
+\]
+Indeed the absolute coefficient majorant is obtained by using $a-t$
+in both factors. For $t\ge0.8$ differentiate the hyperbolic
+representation following \eqref{eq:poisson}. The integral of $\cosh^5 v$
+up to $\arcosh(\pi/0.8)$ is bounded by
+$\int_0^4(1+u^2)^2\,du<260$ on substituting $u=\sinh v$.
+Through order five the derivatives are bounded by
+$2\cdot260\cdot520000<3\cdot10^8$. At order six the change of
+variable from $t$ to $t\cosh v$ absorbs one power of $\cosh v$.
+It follows that
+\[
+ |G^{(6)}|((0,\infty))\le9\cdot10^6+2\cdot260\cdot3200000
+ <1.7\cdot10^9 .
+\]
+One can smooth $f$ first, using the strict support margins and then
+weak lower semicontinuity of variation. The two formulas agree on a
+neighborhood of $0.8$. We also have $G<5$, by
+$2/\sqrt{1.09^2-0.8^2}$ on the lower range and
+$2F_0\arcosh(\pi/0.8)$ on the upper range.
+
+Interpolate on each cell using its two endpoints and two more nodes
+on either side. The product of distances to the six nodes is at most
+$9\ell^6$, since the central pair contributes at most $\ell^2/4$.
+For a smooth function the divided difference of order six at these
+nodes and the evaluation point is $1/6!$ times the expected sixth
+derivative at a uniform simplex combination of the seven arguments.
+This follows by induction from the divided difference recursion,
+integrating the derivative along the segment between the two extreme
+arguments. More explicitly, integrating along the weight of the last
+argument with the middle weights fixed gives the difference of the
+two face integrals divided by the extreme separation. The simplex
+has volume $1/6!$.
+
+The two extreme weights have sum $s$ of density $30s(1-s)^4$.
+Conditional on the middle weights, the combination is uniform over
+a segment of length $5s\ell$. Hence its density is at most
+$\E(1/s)/(5\ell)=6/(5\ell)$. The pointwise interpolation error is
+therefore bounded by
+\[
+ \frac9{600}\ell^5\,|G^{(6)}|(\text{closed span of the six nodes}).
+\]
+For the integrated absolute error sum first on smooth approximations,
+where a point belongs to at most five such spans almost everywhere.
+Then take the limit, using an even mollification of $G$ to retain the
+one-sided variation bound. The resulting pointwise and integrated
+bounds for exact node values are respectively
+\begin{equation}\label{eq:interr}
+ \frac9{600}\ell^5(1.7\cdot10^9)<10^{-15},\qquad
+ \frac{45}{600}\ell^6(1.7\cdot10^9)<1.1\cdot10^{-19}.
+\end{equation}
+The factor $\ell$ gained in the second estimate is needed for
+the second primitive.
+
+\paragraph{Integrating the interpolants.}
+If the six nodes lie below $0.8$, the ordinary remainder
+$9\ell^6(9\cdot10^6)/720$ is below $10^{-21}$.
+The kernels $t/u^2,t^2/u^3$ on $u\ge t$ have masses $1,1/2$.
+All other cells have $u>0.79$, so either kernel is at most $1/0.79$,
+and the integral bound in \eqref{eq:interr} applies. The amplification
+of errors in the six samples is below three, as checked below.
+The upper grid index $\lfloor22K/7\rfloor+6$ leaves more than three
+cells beyond the support.
+
+In grid units $u=(j-s)/K$, $0\le s\le1$, the matrix \texttt{CP}
+takes the six samples at indices $j-3,\ldots,j+2$ to 120 times the
+power coefficients of the interpolant in $s$. Expand $(j-s)^{-p}$
+for $p=2,3$ through degree twelve in $s/j$, using coefficients
+$l+1$ and $\binom{l+2}2$ respectively. Polynomial integration uses
+denominators 1 through 18. For $j\ge160$ the relative remainder
+in units of $j^{-p}$ is at most $220/160^{13}$, since the first
+omitted coefficient is at most 105 and successive terms have ratio
+below $1/2$. The interpolant has modulus at most six by the bounds
+on $G$ and its interpolation error. Thus the weighted error from
+this expansion is below $10^{-24}$ per integral.
+
+The routine \texttt{cumulative} sums from the top in grid units,
+storing the tail before adding the cell to the left of each node.
+It uses denominator $Q\cdot10^{45}$ and multiplies the two sums by
+the node index and its square respectively. Even $110000$ successive
+roundings amplified by $110000^2$ cost less than $1/Q$ before final
+flooring to $1/Q$. Together these estimates give errors below
+$2\cdot10^{-18}$ in each $C_i$ at every node used.
+
+\paragraph{Evaluation between grid nodes.}
+Differentiating \eqref{eq:C12} gives
+$t C_1'=C_1-G$ and $t C_2'=2C_2-C_1$.
+For $t\ge0.8$ start with $a_0=b_0=8$. Absolute derivative bounds
+through order six follow from
+\[
+ a_q=(|2-q|a_{q-1}+3\cdot10^8)/0.79,\qquad
+ b_q=(|3-q|b_{q-1}+a_{q-1})/0.79 .
+\]
+For smaller $t$ use $C_1''=-G'/t$ and $C_2'''=G'/t^2$.
+Since $G'/t=\int_0^1G''(vt)\,dv$, on either $[l,u]=[0.005,0.2]$
+or $[0.2,0.8]$ put $h_j=2(j+2)!/(1.09-u)^{j+3}$. Then
+\[
+ |C_1^{(6)}|\le h_4,\qquad
+ |C_2^{(6)}|\le\sum_{j=0}^3\binom3j h_j(3-j)!/l^{4-j}.
+\]
+All sixth derivative bounds are below $10^{12}$, as checked in
+\texttt{algebra14.py}. The smallest argument in any actual stencil
+is above $0.005$ because $\pi/520-3\ell>0.005$.
+Thus the additional interpolation error is below
+$9\ell^6\,10^{12}/720<11\cdot10^{-18}$. Replacing $\pi$ by $p_0/P$
+in the argument costs below $10^{-30}$, by the first derivative
+bounds and $k\le r$ (on the small range use the two differential
+identities directly). Including three times the node errors yields
+the following per-lag tolerances before scaling by $1,r,r^2$,
+\begin{equation}\label{eq:tol}
+ G:\ 10^{-14},\qquad C_1:\ 2\cdot10^{-17},\qquad
+ C_2:\ 2\cdot10^{-17}.
+\end{equation}
+
+\subsection{Coverage of the entire radius interval}\label{sec:radius}
+Subtract the two sets of contributions from
+$r,(r^2-1)/2,(r^3-3r+2)/6$ to obtain $E_0,H_{E_0},J_{E_0}$.
+There are at most $b=n+1$ terms of each kind on $[n,n+1]$.
+At a radius node the program truncates $E_0$ and $\B E_0$ in units
+of $10^{-12}$. By \eqref{eq:tol}, multiplying the primitive errors
+by $r$ and $r^2$ and using $\beta<10,\lambda<51$ gives a bound in
+these units of
+\begin{equation}\label{eq:allow}
+ 2+\left\lceil b/100+b^2/5000+51b^3/50000\right\rceil .
+\end{equation}
+The two extra units cover truncation, the row errors and the last
+divisions for the other rows. At the near nodes the uncombined
+primitive errors are each below $10^{-12}$.
+
+We detail the derivative bounds in \texttt{row14.py} to specify the
+radius mesh. Write $T_l$ for the bound on $|E_0^{(l)}|$ on this interval,
+$l=3,4,5$. For lag $k$ form the vectors over $i$ of total weights
+$w'+b_k$ and, separately by column $j$, of $w'-b_k$. Let $g$ and $s_j$
+be the respective maximum absolute $l$th backward differences.
+For $k>1$ the contribution to $T_l$ from this row lag is at most
+\[
+ \frac{21^{l+1}}{4W}\left[
+ \frac{2(g+s_{-1})}{k^{l+1}}+
+ \sum_{j\ge0}s_j\left(\frac1{(k-1)^{l+1}}+\frac1{(k+1)^{l+1}}\right)\right].
+\]
+This follows from \eqref{eq:support} and convolution with probability
+densities. At $k=1$ replace the singular term by a bound on the
+$l$th derivative of $\sum_{j\ge0}(\sum_i(w'-b_1)_{ij})B_j$.
+On each piece expand at the left knot, take absolute coefficients
+and evaluate at length two. Only lags from
+$\max(1,\lfloor7(n+1)/22\rfloor-1)$ through $n+1$ need be included,
+since every distance at lag $k$ is between $k$ and $(k+1)\pi-1$.
+
+For $G(\pi k/r)$ differentiate $2\int f(\pi k\cosh v/r)\,dv$.
+The terms are $a^j f^{(j)}(a)/r^l$ at $a=\pi k\cosh v/r$ with
+absolute coefficients $d_{lj}$ for $1\le j\le l$ given by
+\[
+ (6,6,1),\qquad (24,36,12,1),\qquad (120,240,120,20,1)
+\]
+in order of increasing $l$. The range of $v$ has length at most
+$\arcosh(\pi/1.09)<2$. When both endpoints are positive, the
+difference of the two inverse hyperbolic cosines increases with
+$\pi k/r$ up to $1.09$. Thus add
+$4(n+1)n^{-l}\sum_j d_{lj}(22/7)^j F_j$ to $T_l$.
+
+Put $T=T_5+\beta T_4+\lambda T_3$. It bounds the weak fifth
+derivative of either $E_0$ or $\B E_0$. Divide each unit interval
+into the least number $d\ge5$ of equal cells satisfying
+\[
+ 10^{12}T\le20d^5\left\lfloor
+             3000000/\lfloor\sqrt{n^3}\rfloor\right\rfloor .
+\]
+Use five consecutive nodes for quartic interpolation, starting two
+nodes left of the cell's left endpoint when possible and clamping
+the start to $[0,d-4]$ in local node indices. The nodal product is at
+most $6/d^5$ since the bracketing pair contributes at most $1/(4d^2)$
+and the other three factors at most $24/d^3$. The remainder is bounded
+by $T/(20d^5)$. Smooth approximation suffices for weak derivatives.
+At radius one continue the right Taylor polynomial of degree four
+to the left for this argument, avoiding a spurious jump.
+
+For clarity, both interpolation steps propagate sample errors with
+factor at most three. For each Lagrange basis polynomial on the cell,
+restrict it in turn to each quarter and convert to Bernstein coefficients
+using \eqref{eq:bern}. At each Bernstein index sum absolute values over
+the basis polynomials. The maximum is below three for both stencils
+and all cell positions used, by \texttt{algebra14.py}. That script also
+checks the matrices on monomials. The radius routine \texttt{oninterval}
+bounds the interpolating polynomial over the full cell by the largest
+absolute Bernstein coefficient. It rounds up and adds the rounded
+remainder and three times \eqref{eq:allow}. Thus no assumption on
+the location of an extremum between nodes is needed.
+
+\paragraph{Outputs.}
+There are 47509 radius evaluations including repeated endpoints.
+The first interval has $d=491$ and $1+215/491=A$.
+In units of $10^{-12}$ the computation gives the following values,
+with primitive entries rounded up in modulus before error allowances,
+\[
+ \begin{array}{lr}
+ \text{Bound on } |E_0|\text{ through the first 215 cells}&16842196\\
+ |H_{E_0}(A)|,\ |J_{E_0}(A)|\text{ at the node}&24199,\quad1488\\
+ \text{Largest }|H_{E_0}|\text{ at the first 216 nodes}&131492\\
+ \text{Sum of bounds on }\B E_0\text{ over }[A,520)&165494752
+ \end{array}
+\]
+The last row uses one maximum per unit interval, with the first
+restricted to $[A,2)$. Including the transfer gives the first,
+third, fourth and fifth entries of Lemma~\ref{lem:finite}.
+Every near radius is within $1/(2\cdot491)$ of a near node, so
+in units of $10^{-9}$ the bound for $H_E$ is
+$132+17000/(2\cdot491)+1<160$. This proves the remaining entry.
+
+
+\clearpage
+\ifdefined\StepOnly\endinput\fi
+\input{transport}
+\section{One explicit uniform radius}\label{app:radius}
+Here we verify that $\varepsilon=10^{-220}$ suffices in
+Theorem~\ref{th:local}. This quantitative construction uses the
+\emph{uncompressed} law at index 38. The qualitative proof above
+allows a continuous compression and does not use the following bounds.
+No effort is made to maximize the radius.
+
+\subsection{Geometry and auxiliary probabilities}
+We have $|b-1|\le\varepsilon$ and $\rho<1$.
+The Machin bounds in \texttt{radius15.py} give
+$\pi-(1+44h_0)>10^{-47}$, so even at the last knot $ba<\pi$.
+To obtain $p$ take $a$ equal to two plus six independent uniforms on
+$[-0.015,0.015]$ and a smooth noise on $[-0.01,0.01]$.
+Independently let $d$ equal $0.15$ plus a uniform on $[-0.04,0.04]$
+and another such smooth noise. Take both noise densities smooth,
+supported on the indicated interval and positive in its interior.
+Then $p\le1/(0.03\cdot0.08)<500$. If $|a-2|\le0.05$, condition on
+the noise. The required sum $y$ of the six uniforms satisfies
+$|y|\le0.06$. Restrict each of the first five to $y/6\pm0.0009$.
+The remaining value has modulus at most $0.01+5\cdot0.0009<0.015$,
+so the density is at least $0.06^5/0.03$. For $0.12\le d\le0.18$
+the other density equals $12.5$. Thus $p\ge10^{-4}$ on the inner
+rectangle of Appendix~\ref{app:transport}. Take the separate point
+jitters uniform on $[-0.05,0.05]$ and $\tau=10^{-100}$. Then
+$3\tau\|p\|_\infty<0.000063$.
+
+\subsection{Radial bounds}
+For the fixed table we claim
+\begin{equation}\label{eq:rough}
+ \xn Q,\ \xn J\le10^{30},\qquad
+ \xn{R_b-R_1}\le10^{30}|b-1|.
+\end{equation}
+All $a$ laws in use are supported in $[1,4]$ and their derivatives
+of order $q\le6$ have variation at most $100^q$, by differentiating
+$q$ uniform factors. For $Q,J$ the component laws use independent
+signs. Below radius ten at most fifteen lags occur and each density
+is bounded by 100, using $\|B_0\|_\infty/h_0\le3/h_0$ for the
+degenerate short side and the density of $a$ for the other terms.
+Independent shifts preserve these bounds. For $r\ge10$ the starting-row
+calculation in Section~\ref{sec:tail} applies with shifted radius
+at least $r/2$. In the order-zero recurrence the coefficient sum
+increases by at most a factor 14 per differentiation. The deviation
+of each component density from its constant is bounded by
+\[
+       4\cdot14^6\,4^{11}10^{12}/(3r)^6 .
+\]
+The constants cancel in $Q$ and $J$. Use
+$\sum_{j\ge1}(j+1)^2/j^6<8$ for the first part of \eqref{eq:rough}.
+
+Only the cross-row argument changes in $R_b$. Write $C=C_1$ for
+$C_b$ at $b=1$ in Section~\ref{sec:local}. By \eqref{eq:poisson},
+\[
+ C'(v)-1=2\sum_{\ell\ge1}\int f(a)
+  [J_0(2\ell va)-2\ell va J_1(2\ell va)]\,da .
+\]
+For $(m,p)=(0,0),(-1,1)$ in the Bessel recurrence the sum of
+absolute coefficients increases by at most $2q+2\le12$ at step
+$q+1$. Each integral of $fJ_0$ or $afJ_1$ has modulus at most
+$4\cdot14^6\,10^{12}/(2\ell v)^6$, including the possible factor
+$a\le4$. This justifies differentiation on $v\ge0.9$ and gives
+$|C'(v)-1|\le10^{22}v^{-5}$. Apply the mean value theorem to
+$C(v)-v$ between $r$ and $br$ and use
+$\sum_{j\ge1}(j+1)^2/j^4<8$ to finish \eqref{eq:rough}.
+
+\subsection{The two transports}
+Here $\delta\le2\varepsilon$. For $r=|z|>1000$ each summand in
+\eqref{eq:kernel} has density at most $10^3/r$, and at most $2r$
+distinct indices occur over all angles. The allowed angles have
+probability greater than $0.1$ since each quadrant contains an
+arc of length at least $0.25$. The inner rectangle gives at least
+$0.01r$ integers at each allowed angle, including the rounding loss.
+Thus $W\ge10^{-10}$, and the projected kernel has density at most 2000.
+
+For each $\ell$ the singular integral sum in \eqref{eq:average}
+is at most $100\delta$. Indeed the far multiplicity is at most
+$2|y|$, the small discs cost at most
+$2\pi\sum_{j\ne0}|j|^{-2}<22$ times the uniform norm and the
+intermediate multiplicity is at most three. Allowing both polar
+preimages and a $d$-interval of length $0.1$ gives
+$\int L\,dK_z\le10^7\delta$. Take $C_0=10^{20}$, so
+$W_G\ge10^{-10}/2$. Both projected conditional densities are below
+$10^{17}$. For $B_1$ the left side of \eqref{eq:line} is bounded by
+$2\cdot10^{10}(1+10^{20})\delta<10^{33}\delta$.
+
+In \eqref{eq:smooth} take $C=10^{18}$ using $d\ge0.1$.
+Shifts of length at most $0.2$ give $L_2(H_1)\le4L_2(H)$.
+For $B_2$ use at most five hits per point, $W^{-1}\le10^{10}$,
+a maximum chord of $0.4$ and $m(z)^2\le2(1+|y|^2)$ when
+$|y-z|\le0.2$. The bound in \eqref{eq:line} is then at most
+$(5\cdot2+0.4\cdot2)10^{28}\delta<10^{32}\delta$.
+Both bounds are below $\tau/160$, as required for $C_\xi=10$.
+Since $m(z)\ge |z|/2$ on the contributing set, the final area
+kernel is bounded by $10^{19}/|y|^2$. On shell $j$ the weighted
+factor is at most $4\cdot10^{19}j$. Using
+$\sum_{j\le1.2|z|}j\le4(1+|z|^2)$ gives $C=10^{22}$ in
+\eqref{eq:H2}. The bounded-radius term of \eqref{eq:F} costs at most
+$\pi\varepsilon\,2001^4$. Thus $\xn F\le10^{26}\varepsilon$.
+
+\subsection{The angular inverse and final inequalities}
+Restrict \eqref{eq:angular} to $|a-2|,|x|\le0.001$ and $v=d$.
+Then $1.56<s<1.58$ and for $0\le d\le0.18$ the modulus of the
+offset derivative lies between $0.60$ and $0.65$. The image of
+$[0.12,0.18]$ covers $[-0.10,-0.08]$. The offset density there
+with respect to length is at least $0.5(0.002)^2 10^{-4}/2.1$.
+Write $K=\alpha U_0+(1-\alpha)K'$ with $\alpha=10^{-14}$,
+$U_0$ uniform convolution on this arc and $K'$ a probability convolution.
+
+On mean-zero $L^2(d\psi/\pi)$ the multipliers of $U_0$ have moduli
+$|\sin(0.02n)/(0.02n)|$, $n\ne0$, at most $1-10^{-5}$ by monotonicity
+up to two, the alternating expansion at $0.02$ and the bound $1/2$
+beyond two. Thus $v=(I-K)^{-1}u$ satisfies
+$\|v\|_2\le10^{19}\|u\|_\infty$. The arc argument of
+Section~\ref{sec:balance} already gives boundedness for this law.
+From $v=u+\alpha U_0 v+(1-\alpha)K'v$ we obtain
+\[
+ \|v\|_\infty\le
+ (\alpha^{-1}+\sqrt{\pi/0.02}\,10^{19})\|u\|_\infty
+ <10^{21}\|u\|_\infty
+\]
+for nonzero $u$. Hence $\|w\|_\infty\le8\cdot10^{21}\xn F/\tau<1$.
+The Jacobian in \eqref{eq:adj} gives density $p(a,d)/s\le500$.
+Integrating in $d$ and the polar angle with $r\le3$ and summing the
+finitely many shell weights gives
+$\xn{T_w}\le10^8\tau\|w\|_\infty\le10^{57}\varepsilon$.
+
+Combining the estimates,
+\[
+ \xn{U-R_1}\le10^{30}\varepsilon+2\tau10^{30}
+             +10^{26}\varepsilon+10^{57}\varepsilon<10^{-60}.
+\]
+The common $a$ marginal gives $\Delta<10$ directly from
+\eqref{eq:mom}. Hence $8\cdot10^{-13}<\theta_0<4.5\cdot10^{-11}$,
+$\|\theta-\theta_0\|_\infty\le5\cdot10^{-60}$ and
+$\xn{E-E_*}<10^{-28}$. By Lemma~\ref{lem:stable} the near and far
+bounds in \eqref{eq:room} increase by at most $10^{-28}$ and
+$62\cdot201\cdot10^{-28}$, respectively. Both strict inequalities
+survive, proving the stated radius.

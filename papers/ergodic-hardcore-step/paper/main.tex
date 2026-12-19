@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Translation-ergodic realizations of the planar\\[3pt]hard-core step and nearby pair correlations\par}
+\vspace{10pt}
+\input{status}
+\end{center}
+\begin{abstract}
+We prove that the largest intensity of a stationary, translation-ergodic
+point process in the plane with pair correlation
+$\mathbf 1_{\{|z|>1\}}$ is $1/\pi$.
+Adding a real even measurable perturbation $h$ that vanishes on the
+closed unit disc changes the maximum to $(\pi-\int h)^{-1}$ whenever
+$\|h\|_\infty+\int |z|^2|h(z)|\,dz<10^{-220}$.
+No smaller moment power gives such a uniform guarantee.
+A computer-assisted row construction supplies the stationary inputs.
+Integer fluxes across hexagon edges preserve the total pair deficit
+when independent blocks are joined. Control of spatial averages
+then gives an ergodic limit. We treat distant concentrations by
+coupling displacements of marked points. For the step the two-point
+measure is isotropic. Rotation invariance of the ergodic process
+law remains a separate question.
+\end{abstract}
+
+\section{The endpoint under translation ergodicity}\label{sec:statement}
+A random orientation can make a pair measure isotropic while remaining
+visible in almost every sample. This happens in the stationary row
+construction below. Its row direction is a translation-invariant
+observable. Passing to an ergodic component fixes that direction and
+leaves a singular part in the pair measure. We seek one ergodic law
+with the prescribed pair measure on the entire plane.
+
+Let $\Xi$ be a stationary simple locally finite point process in
+$\R^2$ of intensity $\rho>0$. We say that it realizes $g$ if
+\begin{equation}\label{eq:pair}
+ \E\sum_{x,y\in\Xi,\,x\ne y}\ind_C(x,y)
+ =\rho^2\int_C g(y-x)\,dx\,dy
+\end{equation}
+for all Borel $C\subset\R^2\times\R^2$. The pairs are ordered.
+Translation ergodicity means that any event invariant modulo null
+sets under each translation has probability zero or one.
+Write $\bd=\{z:|z|\le1\}$ and $g_0=\ind_{\R^2\setminus\bd}$.
+We impose no restrictions on higher factorial moments.
+
+\begin{theorem}[The step]\label{th:ergstep}
+Among stationary, translation-ergodic simple point processes on
+$\R^2$, the intensity range for $g_0$ is $0<\rho\le1/\pi$.
+In particular the endpoint has ordered second factorial moment
+$\pi^{-2}\ind_{\{|x-y|>1\}}\,dx\,dy$.
+\end{theorem}
+
+For $g=g_0+h$ take $h$ real, even, measurable and zero on $\bd$. Set
+\[
+ \yn h=\|h\|_{L^\infty(\R^2)}
+     +\int_{\R^2}|z|^2|h(z)|\,dz,\qquad
+ \rho_*(h)=\left(\pi-\int_{\R^2}h(z)\,dz\right)^{-1}
+\]
+when the denominator is positive.
+
+\begin{theorem}[Local optimality]\label{th:erglocal}
+If $\yn h<10^{-220}$, the positive intensities of stationary,
+translation-ergodic simple processes realizing $g_0+h$ are exactly
+\[
+                         0<\rho\le\rho_*(h).
+\]
+At equality the process is hyperuniform in square windows.
+\end{theorem}
+
+Both proofs use the same computer-assisted certificate and the same
+method of joining independent blocks. The radius in
+Theorem~\ref{th:erglocal} is a sufficient one.
+All equalities are measure identities. In particular there is no
+singular part at contact. The expected number of offending pairs in
+each bounded square is zero, so all distances are strictly greater
+than one almost surely. For the step, the packing fraction of discs
+of diameter one at the endpoint is $1/4$.
+
+\paragraph{Symmetries.}
+For radial $g$, simultaneous rotation preserves \eqref{eq:pair}.
+This says nothing by itself about the distribution of triples or the
+law of the configuration. Averaging a law over rotations gives a
+rotation-invariant realization for such data, but may lose translation
+ergodicity. Our ergodic argument makes no assertion of simultaneous
+rotation invariance, mixing or an exact finite sampling procedure.
+
+\begin{theorem}[Sharp moment power]\label{th:sharp}
+For each real $p<2$ and each $\varepsilon>0$ there is a nonnegative
+radial $h$ of compact support outside $\bd$ with
+$\|h\|_\infty+\int |z|^p|h(z)|\,dz<\varepsilon$ for which every
+realization has intensity strictly below $\rho_*(h)$.
+The same conclusion holds for any nonnegative radial weight $o(r^2)$
+at infinity.
+\end{theorem}
+
+The power restriction concerns a uniform guarantee of attainment for
+every perturbation in a ball. It does not impose a necessary moment
+hypothesis on each individual realizable target.
+
+\subsection{The spectral obstruction and the endpoint reduction}
+Let $Q_R=[0,R]^2$. For $q\in\R^2$ center the sum of
+$e^{iq\cdot x}$ over $x\in\Xi\cap Q_R$ and take its expected squared
+modulus divided by $\rho R^2$. By \eqref{eq:pair} this gives
+\begin{align}
+ 0&\le1+\rho\int (g(z)-1)\cos(q\cdot z)
+               \frac{|Q_R\cap(Q_R-z)|}{R^2}\,dz \notag\\
+ &\longrightarrow S(q):=1+\rho\int (g(z)-1)\cos(q\cdot z)\,dz .
+ \label{eq:spectral}
+\end{align}
+The diagonal gives the initial one. Dominated convergence applies
+whenever $g-1$ is integrable. At $q=0$ the limit is
+$1-\rho(\pi-\int h)$. This proves necessity in both theorems
+and the vanishing of $\operatorname{Var}\Xi(Q_R)/R^2$ at equality.
+For the exact step at $1/\pi$ the overlap formula even gives
+$\operatorname{Var}\Xi(Q_R)=(8R/3-1/2)/\pi^2$ for $R\ge1$.
+Indeed integrate $R(|z_1|+|z_2|)-|z_1z_2|$ over $\bd$.
+Independent retention with probability $p$ multiplies the intensity
+by $p$ and the second factorial moment by $p^2$. The proof that thinning preserves ergodicity appears in
+Lemma~\ref{lem:averages}. Thus it suffices to construct the endpoints.
+
+\subsection{Context and proof outline}
+Kuna, Lebowitz and Speer discuss the step as a realizability problem
+in \cite[Appendix A]{KLS07}. Their Theorem~3.1 gives, for example,
+a sufficient range $\pi\rho\le 1/e$ by taking $b=1$ and $C(g)=\pi$.
+The same appendix discusses an improvement based on the
+hard-sphere activity criterion of Fern\'andez, Procacci and Scoppola
+\cite{FPS}. Its planar evaluation $0.5107$ uses Monte Carlo estimates
+of configuration integrals. The hard-core moment criterion of Kuna,
+Lebowitz and Speer \cite[Theorem~3.4]{KLS11} tests
+positivity on all quadratic polynomials nonnegative on the admissible
+configurations. Evaluating all these inequalities at the spectral bound
+would itself require a substantial argument.
+
+Torquato and Stillinger compute the terminal packing fraction
+$2^{-d}$ for the step under the pair and structure factor constraints
+\cite[Sec.~5.2]{TS06}. Their large-dimensional conjecture has a different
+quantifier from the planar problem. In dimension two Wang, Stillinger
+and Torquato report a numerical realization at $\phi=1/4$ using
+effective interactions \cite[Sec.~IV.B and Fig.~4]{WST22}.
+Their reported discrepancy is $0.053$ in the metric of that paper.
+Our question concerns exact equality of measures in infinite volume.
+A Gibbs realization by an effective pair potential would address a
+further question discussed in \cite[Sec.~VII]{ZT}. Also, independence
+of restrictions to sets separated by more than one is a stronger
+requirement than pair decorrelation. See Hofer-Temmel \cite{HT}
+for the corresponding one-dependent hard-core problem.
+Invariance of a realization for invariant data, as in
+\cite[Proposition~4.6(a)]{KLS11}, leaves the ergodicity requirement
+to be proved.
+
+Koralov \cite[Theorem~2.2]{Kor} constructs hard-core Gibbs fields
+at small density under a uniform bound on sums of absolute deviations
+over finite unit-separated sets. This allows anisotropy. The hypotheses
+here control an area integral instead. For instance, a fixed small
+height on discs of radii $2^{-j-3}$ centered at $\pm(3j,0)$ has small
+$\mathcal Y$ norm, while the sums over separated points are unbounded.
+Conversely, a small multiple of $|z|^{-3}$ outside the disc has a
+bounded separated sum by packing in unit annuli, but infinite second
+absolute moment.
+
+\paragraph{How the proof is organized.}
+Begin with rows whose horizontal and vertical spacings have fixed
+product. Binary displacements can change the pair measure by second
+differences while keeping the intensity fixed. A bounded inverse and
+a table of 274 records give enough freedom to restore small errors.
+The stationary input law itself retains a global direction.
+
+To remove that obstruction, cut independent copies into blocks.
+At the endpoint, adding even a small positive variance per cell can
+change the total pair deficit. We instead realize each cell discrepancy
+as a divergence of bounded integer fluxes, so that internal edges cancel.
+The defect of the joined law has integral exactly zero. A small mixture
+corrects it, while estimates on spatial averages select an ergodic
+limit. The extension to long tails uses two colors of points and
+couples the displacements of one color only after taking a limit.
+
+\paragraph{Independent route for the step.}
+For Theorem~\ref{th:ergstep}, use the spectral bound above,
+Sections~\ref{sec:rows}--\ref{sec:ergstep} and Appendix~\ref{sec:finite}.
+In particular, the step proof uses an adjacent-row matching for
+compact errors, without any of the long-range transports or the
+explicit perturbation radius. Section~\ref{sec:sharp} is a separate
+spectral argument. Appendix~\ref{sec:formal} identifies the computational
+dependencies.
+
+\input{rows}
+\input{seams}
+\input{flow}
+\input{endpoint}
+\input{nearby}
+\input{centers}
+\input{limit}
+\section{Why the second moment is sharp}\label{sec:sharp}
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For $R>2$ take $h_R(z)=R^{-4}\ind_{\{R<|z|<2R\}}$.
+Then $\int h_R=3\pi/R^2$ and $\int |z|^p h_R=O_p(R^{p-2})$.
+For any weight $w(r)=o(r^2)$ the corresponding integral tends to
+zero as well, since $\int |z|^2h_R$ is constant.
+
+In \eqref{eq:spectral} take $q=(1/R,0)$. The loss from the unit disc
+is at most $\int_{\bd} z_1^2/(2R^2)\,dz=\pi/(8R^2)$.
+On the annulus $|z_1/R|\le2$, so $1-\cos t\ge t^2/2-t^4/24\ge t^2/3$.
+Since $\int z_1^2h_R(z)\,dz=15\pi/4$, the annular loss is at least
+$5\pi/(4R^2)$. Together these give
+\[
+ \rho\le\frac1{\pi(1-15/(8R^2))}
+       <\frac1{\pi(1-3/R^2)}=\rho_*(h_R).
+\]
+Taking $R$ arbitrarily large proves the result.
+\end{proof}
+
+There is also a directional restriction on the size of any uniform
+neighborhood. At the spectral bound $S(0)=0$. If $\yn h<\infty$,
+twice differentiating \eqref{eq:spectral} along a unit vector $u$
+at this minimum gives
+\[
+                 \int (u\cdot z)^2h(z)\,dz\le\pi/4 .
+\]
+Set $h=1/(8R^2)$ on the two unit discs centered at $\pm Ru$ and
+zero elsewhere. For $R>2$ the left side is
+$\pi/4+\pi/(16R^2)$ and $\yn h\to\pi/4$. Thus the best possible
+uniform radius in Theorem~\ref{th:local} is at most $\pi/4$.
+Its precise value is unknown. The obstruction applies equally under translation ergodicity.
+
+\clearpage
+
+\input{certificate}
+\section{Reproduction and scope of formal verification}\label{sec:formal}
+The supplement provides the numerical certificate, its inputs, and
+independent checks. The 274 records are in
+\texttt{repro/frozen/TwoPoint\_A/experiments/mixA14.json},
+with SHA-256 digest
+\begin{center}
+\small\texttt{ca14fa9d79e22d224fbb172b094f038337528596ae89a2be5596dcc45286bb54}.
+\end{center}
+To check Theorem~\ref{th:main} separately, run the following from the
+supplement root using Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+    python -B repro/verify_freeze.py
+    cd repro/frozen
+    python -B TwoPoint_A/auditA14.py
+\end{verbatim}
+This computation uses only the standard library. It regenerates the
+bounds from the table and checks the reported integers, disregarding
+timings. The preceding full run agreed with the archived record. No fitted arrays
+or search procedures enter this proof.
+
+\paragraph{Independent comparison.}
+A second implementation uses the same records with exact rational
+arguments for the row integrals, a grid with $K=40000$ for the other
+rows, and an expansion from the left end of each integration cell.
+Both calculations cover 519 unit intervals with 46990 subintervals.
+In units of $10^{-12}$ the original upper sum on $[A,520)$ is
+$165494752$, the independent one $165494750$. Truncation differs
+at 150 of the 47509 entries. Only the intervals starting at 399 and
+451 change their maxima, by one unit each. Both computations include
+their own numerical and interpolation allowances. We use the larger
+bound. The combined check recomputed the comparison from the four
+stored node arrays. Instructions for rebuilding the arrays and the
+independent error analysis accompany the code.
+
+For the ergodic constructions, a separate project review reran
+the full grid using the original algorithm. Two further programs
+read only the table. They check the drift and transfer by rational
+enclosures, and one also bounds the half-line inverse by integrating
+squared polynomials on each piece. The proofs for the flow, the block construction and the marked
+limit are given in the text.
+
+\paragraph{Combined checks.}
+From \texttt{repro/}, run \texttt{python -B replay.py}. The A15
+checks include the frozen inputs, selected rational inequalities
+for Appendix~\ref{app:radius} and a finite example with two competing
+edges sharing a third point. The proof on the infinite graph is
+in Appendix~\ref{app:transport}. The A16 and A17 checks include finite
+examples of divergence cancellation, conditional joint survival,
+the four signed terms of \eqref{eq:four}, and the iteration bounds.
+The run with \texttt{--quick --lean} used the stored arrays and
+earlier full A14 computation. Reproduction instructions and checksums accompany the code.
+
+\paragraph{Lean.}
+Add \texttt{--lean} to the combined command with Lean 4.19.0 and
+Lake available. The following twelve row and transport declarations have been checked
+over the natural numbers and integers.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.38\linewidth}p{.55\linewidth}@{}}
+\hline
+\multicolumn{2}{@{}l}{\texttt{TP.EndpointA14}}\\[2pt]
+\texttt{interval}, \texttt{multiplicity}
+ & Eligibility and the factor two bound.\\[3pt]
+\raggedright\texttt{charges}, \texttt{far\_budget}, \texttt{short\_budget}
+ & Finite charges and budget implications conditional on the input bounds.\\[3pt]
+\texttt{moments}, \texttt{residual}
+ & Affine cancellation and the degree-nine identity.\\[3pt]
+\texttt{inverse\_budget}
+ & Arithmetic assuming the two bounds in \eqref{eq:inverse}.\\ \hline
+\multicolumn{2}{@{}l}{\texttt{TP.TransportA15}}\\[2pt]
+\texttt{long\_step}, \texttt{total\_cost}
+ & The coefficients in \eqref{eq:triangle} and the sum of the triangular weights.\\[3pt]
+\texttt{fair\_pair}, \texttt{isolation}
+ & Sign-pair mass algebra and isolation arithmetic with denominators cleared.\\ \hline
+\end{tabular}
+\end{center}
+The remaining thirteen declarations are in \texttt{TP.ErgodicA16}
+and \texttt{TP.ErgodicA17}. The former covers hexagon and count
+arithmetic, the corner inequality, a centering identity, internal
+cancellation and the restoration identity. The latter covers the
+fair-pair square, the convolution polynomial, the target update,
+the variance and two retention inequalities, and the final budget.
+These are algebraic or finite statements. The axiom reports use subsets of \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The formalization
+does not cover the numerical inputs or algorithms, analytic estimates,
+conditional probabilities, infinite sums, stationarity, construction
+of the process, the flow estimates or the ergodic limits.
+The endpoint arguments rely on the mathematical proofs and the
+specified computations. The sharpness theorem uses only the
+spectral inequality.
+\clearpage
+\input{endmatter}
+\end{document}
